@@ -7,7 +7,6 @@ import { compare } from "bcrypt";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../utils/env";
 import { verifyActivationToken } from "../utils/jwt";
-import { omit } from "zod/mini";
 
 type activationParams = {
 	token: string;

@@ -14,6 +14,21 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model Location
+ * 
+ */
+export type Location = $Result.DefaultSelection<Prisma.$LocationPayload>
+/**
+ * Model WeatherLog
+ * 
+ */
+export type WeatherLog = $Result.DefaultSelection<Prisma.$WeatherLogPayload>
+/**
+ * Model TourismSite
+ * 
+ */
+export type TourismSite = $Result.DefaultSelection<Prisma.$TourismSitePayload>
+/**
  * Model User
  * 
  */
@@ -23,7 +38,33 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * Enums
  */
 export namespace $Enums {
-  export const UserRole: {
+  export const OperationalStatus: {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  MAINTENANCE: 'MAINTENANCE'
+};
+
+export type OperationalStatus = (typeof OperationalStatus)[keyof typeof OperationalStatus]
+
+
+export const WeatherDataType: {
+  FORECAST: 'FORECAST',
+  HISTORICAL: 'HISTORICAL'
+};
+
+export type WeatherDataType = (typeof WeatherDataType)[keyof typeof WeatherDataType]
+
+
+export const TourismStatus: {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+};
+
+export type TourismStatus = (typeof TourismStatus)[keyof typeof TourismStatus]
+
+
+export const UserRole: {
   ADMIN: 'ADMIN',
   GUIDE: 'GUIDE',
   WISATAWAN: 'WISATAWAN'
@@ -32,6 +73,18 @@ export namespace $Enums {
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 }
+
+export type OperationalStatus = $Enums.OperationalStatus
+
+export const OperationalStatus: typeof $Enums.OperationalStatus
+
+export type WeatherDataType = $Enums.WeatherDataType
+
+export const WeatherDataType: typeof $Enums.WeatherDataType
+
+export type TourismStatus = $Enums.TourismStatus
+
+export const TourismStatus: typeof $Enums.TourismStatus
 
 export type UserRole = $Enums.UserRole
 
@@ -44,8 +97,8 @@ export const UserRole: typeof $Enums.UserRole
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Locations
+ * const locations = await prisma.location.findMany()
  * ```
  *
  *
@@ -65,8 +118,8 @@ export class PrismaClient<
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more Locations
+   * const locations = await prisma.location.findMany()
    * ```
    *
    *
@@ -156,6 +209,36 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.location`: Exposes CRUD operations for the **Location** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Locations
+    * const locations = await prisma.location.findMany()
+    * ```
+    */
+  get location(): Prisma.LocationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.weatherLog`: Exposes CRUD operations for the **WeatherLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WeatherLogs
+    * const weatherLogs = await prisma.weatherLog.findMany()
+    * ```
+    */
+  get weatherLog(): Prisma.WeatherLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tourismSite`: Exposes CRUD operations for the **TourismSite** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TourismSites
+    * const tourismSites = await prisma.tourismSite.findMany()
+    * ```
+    */
+  get tourismSite(): Prisma.TourismSiteDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.user`: Exposes CRUD operations for the **User** model.
     * Example usage:
     * ```ts
@@ -605,6 +688,9 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    Location: 'Location',
+    WeatherLog: 'WeatherLog',
+    TourismSite: 'TourismSite',
     User: 'User'
   };
 
@@ -624,10 +710,232 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user"
+      modelProps: "location" | "weatherLog" | "tourismSite" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      Location: {
+        payload: Prisma.$LocationPayload<ExtArgs>
+        fields: Prisma.LocationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LocationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LocationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>
+          }
+          findFirst: {
+            args: Prisma.LocationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LocationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>
+          }
+          findMany: {
+            args: Prisma.LocationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>[]
+          }
+          create: {
+            args: Prisma.LocationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>
+          }
+          createMany: {
+            args: Prisma.LocationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LocationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>[]
+          }
+          delete: {
+            args: Prisma.LocationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>
+          }
+          update: {
+            args: Prisma.LocationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>
+          }
+          deleteMany: {
+            args: Prisma.LocationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LocationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LocationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>[]
+          }
+          upsert: {
+            args: Prisma.LocationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LocationPayload>
+          }
+          aggregate: {
+            args: Prisma.LocationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLocation>
+          }
+          groupBy: {
+            args: Prisma.LocationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LocationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LocationCountArgs<ExtArgs>
+            result: $Utils.Optional<LocationCountAggregateOutputType> | number
+          }
+        }
+      }
+      WeatherLog: {
+        payload: Prisma.$WeatherLogPayload<ExtArgs>
+        fields: Prisma.WeatherLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WeatherLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WeatherLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>
+          }
+          findFirst: {
+            args: Prisma.WeatherLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WeatherLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>
+          }
+          findMany: {
+            args: Prisma.WeatherLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>[]
+          }
+          create: {
+            args: Prisma.WeatherLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>
+          }
+          createMany: {
+            args: Prisma.WeatherLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WeatherLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>[]
+          }
+          delete: {
+            args: Prisma.WeatherLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>
+          }
+          update: {
+            args: Prisma.WeatherLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.WeatherLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WeatherLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WeatherLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.WeatherLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WeatherLogPayload>
+          }
+          aggregate: {
+            args: Prisma.WeatherLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWeatherLog>
+          }
+          groupBy: {
+            args: Prisma.WeatherLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WeatherLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WeatherLogCountArgs<ExtArgs>
+            result: $Utils.Optional<WeatherLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      TourismSite: {
+        payload: Prisma.$TourismSitePayload<ExtArgs>
+        fields: Prisma.TourismSiteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TourismSiteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TourismSiteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>
+          }
+          findFirst: {
+            args: Prisma.TourismSiteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TourismSiteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>
+          }
+          findMany: {
+            args: Prisma.TourismSiteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>[]
+          }
+          create: {
+            args: Prisma.TourismSiteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>
+          }
+          createMany: {
+            args: Prisma.TourismSiteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TourismSiteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>[]
+          }
+          delete: {
+            args: Prisma.TourismSiteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>
+          }
+          update: {
+            args: Prisma.TourismSiteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>
+          }
+          deleteMany: {
+            args: Prisma.TourismSiteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TourismSiteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TourismSiteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>[]
+          }
+          upsert: {
+            args: Prisma.TourismSiteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TourismSitePayload>
+          }
+          aggregate: {
+            args: Prisma.TourismSiteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTourismSite>
+          }
+          groupBy: {
+            args: Prisma.TourismSiteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TourismSiteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TourismSiteCountArgs<ExtArgs>
+            result: $Utils.Optional<TourismSiteCountAggregateOutputType> | number
+          }
+        }
+      }
       User: {
         payload: Prisma.$UserPayload<ExtArgs>
         fields: Prisma.UserFieldRefs
@@ -798,6 +1106,9 @@ export namespace Prisma {
     omit?: Prisma.GlobalOmitConfig
   }
   export type GlobalOmitConfig = {
+    location?: LocationOmit
+    weatherLog?: WeatherLogOmit
+    tourismSite?: TourismSiteOmit
     user?: UserOmit
   }
 
@@ -875,6 +1186,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type LocationCountOutputType
+   */
+
+  export type LocationCountOutputType = {
+    weatherLogs: number
+    tourismSites: number
+  }
+
+  export type LocationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    weatherLogs?: boolean | LocationCountOutputTypeCountWeatherLogsArgs
+    tourismSites?: boolean | LocationCountOutputTypeCountTourismSitesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LocationCountOutputType
+     */
+    select?: LocationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountWeatherLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeatherLogWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountTourismSitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TourismSiteWhereInput
+  }
+
+
+  /**
    * Count Type UserCountOutputType
    */
 
@@ -917,6 +1268,3667 @@ export namespace Prisma {
   /**
    * Models
    */
+
+  /**
+   * Model Location
+   */
+
+  export type AggregateLocation = {
+    _count: LocationCountAggregateOutputType | null
+    _avg: LocationAvgAggregateOutputType | null
+    _sum: LocationSumAggregateOutputType | null
+    _min: LocationMinAggregateOutputType | null
+    _max: LocationMaxAggregateOutputType | null
+  }
+
+  export type LocationAvgAggregateOutputType = {
+    latitude: Decimal | null
+    longitude: Decimal | null
+    capacityLimit: number | null
+  }
+
+  export type LocationSumAggregateOutputType = {
+    latitude: Decimal | null
+    longitude: Decimal | null
+    capacityLimit: number | null
+  }
+
+  export type LocationMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    address: string | null
+    latitude: Decimal | null
+    longitude: Decimal | null
+    capacityLimit: number | null
+    operationalStatus: $Enums.OperationalStatus | null
+    lastStatusUpdate: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LocationMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    address: string | null
+    latitude: Decimal | null
+    longitude: Decimal | null
+    capacityLimit: number | null
+    operationalStatus: $Enums.OperationalStatus | null
+    lastStatusUpdate: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LocationCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    address: number
+    latitude: number
+    longitude: number
+    capacityLimit: number
+    operationalStatus: number
+    lastStatusUpdate: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LocationAvgAggregateInputType = {
+    latitude?: true
+    longitude?: true
+    capacityLimit?: true
+  }
+
+  export type LocationSumAggregateInputType = {
+    latitude?: true
+    longitude?: true
+    capacityLimit?: true
+  }
+
+  export type LocationMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    address?: true
+    latitude?: true
+    longitude?: true
+    capacityLimit?: true
+    operationalStatus?: true
+    lastStatusUpdate?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LocationMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    address?: true
+    latitude?: true
+    longitude?: true
+    capacityLimit?: true
+    operationalStatus?: true
+    lastStatusUpdate?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LocationCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    address?: true
+    latitude?: true
+    longitude?: true
+    capacityLimit?: true
+    operationalStatus?: true
+    lastStatusUpdate?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LocationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Location to aggregate.
+     */
+    where?: LocationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Locations to fetch.
+     */
+    orderBy?: LocationOrderByWithRelationInput | LocationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LocationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Locations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Locations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Locations
+    **/
+    _count?: true | LocationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LocationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LocationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LocationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LocationMaxAggregateInputType
+  }
+
+  export type GetLocationAggregateType<T extends LocationAggregateArgs> = {
+        [P in keyof T & keyof AggregateLocation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLocation[P]>
+      : GetScalarType<T[P], AggregateLocation[P]>
+  }
+
+
+
+
+  export type LocationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LocationWhereInput
+    orderBy?: LocationOrderByWithAggregationInput | LocationOrderByWithAggregationInput[]
+    by: LocationScalarFieldEnum[] | LocationScalarFieldEnum
+    having?: LocationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LocationCountAggregateInputType | true
+    _avg?: LocationAvgAggregateInputType
+    _sum?: LocationSumAggregateInputType
+    _min?: LocationMinAggregateInputType
+    _max?: LocationMaxAggregateInputType
+  }
+
+  export type LocationGroupByOutputType = {
+    id: string
+    name: string
+    description: string | null
+    address: string | null
+    latitude: Decimal
+    longitude: Decimal
+    capacityLimit: number | null
+    operationalStatus: $Enums.OperationalStatus
+    lastStatusUpdate: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: LocationCountAggregateOutputType | null
+    _avg: LocationAvgAggregateOutputType | null
+    _sum: LocationSumAggregateOutputType | null
+    _min: LocationMinAggregateOutputType | null
+    _max: LocationMaxAggregateOutputType | null
+  }
+
+  type GetLocationGroupByPayload<T extends LocationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LocationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LocationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LocationGroupByOutputType[P]>
+            : GetScalarType<T[P], LocationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LocationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    address?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    capacityLimit?: boolean
+    operationalStatus?: boolean
+    lastStatusUpdate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    weatherLogs?: boolean | Location$weatherLogsArgs<ExtArgs>
+    tourismSites?: boolean | Location$tourismSitesArgs<ExtArgs>
+    _count?: boolean | LocationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["location"]>
+
+  export type LocationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    address?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    capacityLimit?: boolean
+    operationalStatus?: boolean
+    lastStatusUpdate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["location"]>
+
+  export type LocationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    address?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    capacityLimit?: boolean
+    operationalStatus?: boolean
+    lastStatusUpdate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["location"]>
+
+  export type LocationSelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    address?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    capacityLimit?: boolean
+    operationalStatus?: boolean
+    lastStatusUpdate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "address" | "latitude" | "longitude" | "capacityLimit" | "operationalStatus" | "lastStatusUpdate" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+  export type LocationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    weatherLogs?: boolean | Location$weatherLogsArgs<ExtArgs>
+    tourismSites?: boolean | Location$tourismSitesArgs<ExtArgs>
+    _count?: boolean | LocationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type LocationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type LocationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $LocationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Location"
+    objects: {
+      weatherLogs: Prisma.$WeatherLogPayload<ExtArgs>[]
+      tourismSites: Prisma.$TourismSitePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      description: string | null
+      address: string | null
+      latitude: Prisma.Decimal
+      longitude: Prisma.Decimal
+      capacityLimit: number | null
+      operationalStatus: $Enums.OperationalStatus
+      lastStatusUpdate: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["location"]>
+    composites: {}
+  }
+
+  type LocationGetPayload<S extends boolean | null | undefined | LocationDefaultArgs> = $Result.GetResult<Prisma.$LocationPayload, S>
+
+  type LocationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LocationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LocationCountAggregateInputType | true
+    }
+
+  export interface LocationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Location'], meta: { name: 'Location' } }
+    /**
+     * Find zero or one Location that matches the filter.
+     * @param {LocationFindUniqueArgs} args - Arguments to find a Location
+     * @example
+     * // Get one Location
+     * const location = await prisma.location.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LocationFindUniqueArgs>(args: SelectSubset<T, LocationFindUniqueArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Location that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LocationFindUniqueOrThrowArgs} args - Arguments to find a Location
+     * @example
+     * // Get one Location
+     * const location = await prisma.location.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LocationFindUniqueOrThrowArgs>(args: SelectSubset<T, LocationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Location that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocationFindFirstArgs} args - Arguments to find a Location
+     * @example
+     * // Get one Location
+     * const location = await prisma.location.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LocationFindFirstArgs>(args?: SelectSubset<T, LocationFindFirstArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Location that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocationFindFirstOrThrowArgs} args - Arguments to find a Location
+     * @example
+     * // Get one Location
+     * const location = await prisma.location.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LocationFindFirstOrThrowArgs>(args?: SelectSubset<T, LocationFindFirstOrThrowArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Locations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Locations
+     * const locations = await prisma.location.findMany()
+     * 
+     * // Get first 10 Locations
+     * const locations = await prisma.location.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const locationWithIdOnly = await prisma.location.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LocationFindManyArgs>(args?: SelectSubset<T, LocationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Location.
+     * @param {LocationCreateArgs} args - Arguments to create a Location.
+     * @example
+     * // Create one Location
+     * const Location = await prisma.location.create({
+     *   data: {
+     *     // ... data to create a Location
+     *   }
+     * })
+     * 
+     */
+    create<T extends LocationCreateArgs>(args: SelectSubset<T, LocationCreateArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Locations.
+     * @param {LocationCreateManyArgs} args - Arguments to create many Locations.
+     * @example
+     * // Create many Locations
+     * const location = await prisma.location.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LocationCreateManyArgs>(args?: SelectSubset<T, LocationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Locations and returns the data saved in the database.
+     * @param {LocationCreateManyAndReturnArgs} args - Arguments to create many Locations.
+     * @example
+     * // Create many Locations
+     * const location = await prisma.location.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Locations and only return the `id`
+     * const locationWithIdOnly = await prisma.location.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LocationCreateManyAndReturnArgs>(args?: SelectSubset<T, LocationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Location.
+     * @param {LocationDeleteArgs} args - Arguments to delete one Location.
+     * @example
+     * // Delete one Location
+     * const Location = await prisma.location.delete({
+     *   where: {
+     *     // ... filter to delete one Location
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LocationDeleteArgs>(args: SelectSubset<T, LocationDeleteArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Location.
+     * @param {LocationUpdateArgs} args - Arguments to update one Location.
+     * @example
+     * // Update one Location
+     * const location = await prisma.location.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LocationUpdateArgs>(args: SelectSubset<T, LocationUpdateArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Locations.
+     * @param {LocationDeleteManyArgs} args - Arguments to filter Locations to delete.
+     * @example
+     * // Delete a few Locations
+     * const { count } = await prisma.location.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LocationDeleteManyArgs>(args?: SelectSubset<T, LocationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Locations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Locations
+     * const location = await prisma.location.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LocationUpdateManyArgs>(args: SelectSubset<T, LocationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Locations and returns the data updated in the database.
+     * @param {LocationUpdateManyAndReturnArgs} args - Arguments to update many Locations.
+     * @example
+     * // Update many Locations
+     * const location = await prisma.location.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Locations and only return the `id`
+     * const locationWithIdOnly = await prisma.location.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LocationUpdateManyAndReturnArgs>(args: SelectSubset<T, LocationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Location.
+     * @param {LocationUpsertArgs} args - Arguments to update or create a Location.
+     * @example
+     * // Update or create a Location
+     * const location = await prisma.location.upsert({
+     *   create: {
+     *     // ... data to create a Location
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Location we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LocationUpsertArgs>(args: SelectSubset<T, LocationUpsertArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Locations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocationCountArgs} args - Arguments to filter Locations to count.
+     * @example
+     * // Count the number of Locations
+     * const count = await prisma.location.count({
+     *   where: {
+     *     // ... the filter for the Locations we want to count
+     *   }
+     * })
+    **/
+    count<T extends LocationCountArgs>(
+      args?: Subset<T, LocationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LocationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Location.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LocationAggregateArgs>(args: Subset<T, LocationAggregateArgs>): Prisma.PrismaPromise<GetLocationAggregateType<T>>
+
+    /**
+     * Group by Location.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LocationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LocationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LocationGroupByArgs['orderBy'] }
+        : { orderBy?: LocationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LocationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLocationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Location model
+   */
+  readonly fields: LocationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Location.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LocationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    weatherLogs<T extends Location$weatherLogsArgs<ExtArgs> = {}>(args?: Subset<T, Location$weatherLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tourismSites<T extends Location$tourismSitesArgs<ExtArgs> = {}>(args?: Subset<T, Location$tourismSitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Location model
+   */
+  interface LocationFieldRefs {
+    readonly id: FieldRef<"Location", 'String'>
+    readonly name: FieldRef<"Location", 'String'>
+    readonly description: FieldRef<"Location", 'String'>
+    readonly address: FieldRef<"Location", 'String'>
+    readonly latitude: FieldRef<"Location", 'Decimal'>
+    readonly longitude: FieldRef<"Location", 'Decimal'>
+    readonly capacityLimit: FieldRef<"Location", 'Int'>
+    readonly operationalStatus: FieldRef<"Location", 'OperationalStatus'>
+    readonly lastStatusUpdate: FieldRef<"Location", 'DateTime'>
+    readonly createdAt: FieldRef<"Location", 'DateTime'>
+    readonly updatedAt: FieldRef<"Location", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Location findUnique
+   */
+  export type LocationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * Filter, which Location to fetch.
+     */
+    where: LocationWhereUniqueInput
+  }
+
+  /**
+   * Location findUniqueOrThrow
+   */
+  export type LocationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * Filter, which Location to fetch.
+     */
+    where: LocationWhereUniqueInput
+  }
+
+  /**
+   * Location findFirst
+   */
+  export type LocationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * Filter, which Location to fetch.
+     */
+    where?: LocationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Locations to fetch.
+     */
+    orderBy?: LocationOrderByWithRelationInput | LocationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Locations.
+     */
+    cursor?: LocationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Locations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Locations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Locations.
+     */
+    distinct?: LocationScalarFieldEnum | LocationScalarFieldEnum[]
+  }
+
+  /**
+   * Location findFirstOrThrow
+   */
+  export type LocationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * Filter, which Location to fetch.
+     */
+    where?: LocationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Locations to fetch.
+     */
+    orderBy?: LocationOrderByWithRelationInput | LocationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Locations.
+     */
+    cursor?: LocationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Locations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Locations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Locations.
+     */
+    distinct?: LocationScalarFieldEnum | LocationScalarFieldEnum[]
+  }
+
+  /**
+   * Location findMany
+   */
+  export type LocationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * Filter, which Locations to fetch.
+     */
+    where?: LocationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Locations to fetch.
+     */
+    orderBy?: LocationOrderByWithRelationInput | LocationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Locations.
+     */
+    cursor?: LocationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Locations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Locations.
+     */
+    skip?: number
+    distinct?: LocationScalarFieldEnum | LocationScalarFieldEnum[]
+  }
+
+  /**
+   * Location create
+   */
+  export type LocationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Location.
+     */
+    data: XOR<LocationCreateInput, LocationUncheckedCreateInput>
+  }
+
+  /**
+   * Location createMany
+   */
+  export type LocationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Locations.
+     */
+    data: LocationCreateManyInput | LocationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Location createManyAndReturn
+   */
+  export type LocationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Locations.
+     */
+    data: LocationCreateManyInput | LocationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Location update
+   */
+  export type LocationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Location.
+     */
+    data: XOR<LocationUpdateInput, LocationUncheckedUpdateInput>
+    /**
+     * Choose, which Location to update.
+     */
+    where: LocationWhereUniqueInput
+  }
+
+  /**
+   * Location updateMany
+   */
+  export type LocationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Locations.
+     */
+    data: XOR<LocationUpdateManyMutationInput, LocationUncheckedUpdateManyInput>
+    /**
+     * Filter which Locations to update
+     */
+    where?: LocationWhereInput
+    /**
+     * Limit how many Locations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Location updateManyAndReturn
+   */
+  export type LocationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * The data used to update Locations.
+     */
+    data: XOR<LocationUpdateManyMutationInput, LocationUncheckedUpdateManyInput>
+    /**
+     * Filter which Locations to update
+     */
+    where?: LocationWhereInput
+    /**
+     * Limit how many Locations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Location upsert
+   */
+  export type LocationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Location to update in case it exists.
+     */
+    where: LocationWhereUniqueInput
+    /**
+     * In case the Location found by the `where` argument doesn't exist, create a new Location with this data.
+     */
+    create: XOR<LocationCreateInput, LocationUncheckedCreateInput>
+    /**
+     * In case the Location was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LocationUpdateInput, LocationUncheckedUpdateInput>
+  }
+
+  /**
+   * Location delete
+   */
+  export type LocationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+    /**
+     * Filter which Location to delete.
+     */
+    where: LocationWhereUniqueInput
+  }
+
+  /**
+   * Location deleteMany
+   */
+  export type LocationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Locations to delete
+     */
+    where?: LocationWhereInput
+    /**
+     * Limit how many Locations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Location.weatherLogs
+   */
+  export type Location$weatherLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    where?: WeatherLogWhereInput
+    orderBy?: WeatherLogOrderByWithRelationInput | WeatherLogOrderByWithRelationInput[]
+    cursor?: WeatherLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WeatherLogScalarFieldEnum | WeatherLogScalarFieldEnum[]
+  }
+
+  /**
+   * Location.tourismSites
+   */
+  export type Location$tourismSitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    where?: TourismSiteWhereInput
+    orderBy?: TourismSiteOrderByWithRelationInput | TourismSiteOrderByWithRelationInput[]
+    cursor?: TourismSiteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TourismSiteScalarFieldEnum | TourismSiteScalarFieldEnum[]
+  }
+
+  /**
+   * Location without action
+   */
+  export type LocationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Location
+     */
+    select?: LocationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Location
+     */
+    omit?: LocationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WeatherLog
+   */
+
+  export type AggregateWeatherLog = {
+    _count: WeatherLogCountAggregateOutputType | null
+    _avg: WeatherLogAvgAggregateOutputType | null
+    _sum: WeatherLogSumAggregateOutputType | null
+    _min: WeatherLogMinAggregateOutputType | null
+    _max: WeatherLogMaxAggregateOutputType | null
+  }
+
+  export type WeatherLogAvgAggregateOutputType = {
+    temperature: Decimal | null
+    humidity: Decimal | null
+    windSpeed: Decimal | null
+    waveHeight: Decimal | null
+  }
+
+  export type WeatherLogSumAggregateOutputType = {
+    temperature: Decimal | null
+    humidity: Decimal | null
+    windSpeed: Decimal | null
+    waveHeight: Decimal | null
+  }
+
+  export type WeatherLogMinAggregateOutputType = {
+    id: string | null
+    locationId: string | null
+    temperature: Decimal | null
+    humidity: Decimal | null
+    windSpeed: Decimal | null
+    weatherCondition: string | null
+    waveHeight: Decimal | null
+    recordedAt: Date | null
+    source: string | null
+    createdAt: Date | null
+    dataType: $Enums.WeatherDataType | null
+    provider: string | null
+    issuedAt: Date | null
+    validAt: Date | null
+    fetchedAt: Date | null
+  }
+
+  export type WeatherLogMaxAggregateOutputType = {
+    id: string | null
+    locationId: string | null
+    temperature: Decimal | null
+    humidity: Decimal | null
+    windSpeed: Decimal | null
+    weatherCondition: string | null
+    waveHeight: Decimal | null
+    recordedAt: Date | null
+    source: string | null
+    createdAt: Date | null
+    dataType: $Enums.WeatherDataType | null
+    provider: string | null
+    issuedAt: Date | null
+    validAt: Date | null
+    fetchedAt: Date | null
+  }
+
+  export type WeatherLogCountAggregateOutputType = {
+    id: number
+    locationId: number
+    temperature: number
+    humidity: number
+    windSpeed: number
+    weatherCondition: number
+    waveHeight: number
+    recordedAt: number
+    source: number
+    createdAt: number
+    dataType: number
+    provider: number
+    issuedAt: number
+    validAt: number
+    fetchedAt: number
+    _all: number
+  }
+
+
+  export type WeatherLogAvgAggregateInputType = {
+    temperature?: true
+    humidity?: true
+    windSpeed?: true
+    waveHeight?: true
+  }
+
+  export type WeatherLogSumAggregateInputType = {
+    temperature?: true
+    humidity?: true
+    windSpeed?: true
+    waveHeight?: true
+  }
+
+  export type WeatherLogMinAggregateInputType = {
+    id?: true
+    locationId?: true
+    temperature?: true
+    humidity?: true
+    windSpeed?: true
+    weatherCondition?: true
+    waveHeight?: true
+    recordedAt?: true
+    source?: true
+    createdAt?: true
+    dataType?: true
+    provider?: true
+    issuedAt?: true
+    validAt?: true
+    fetchedAt?: true
+  }
+
+  export type WeatherLogMaxAggregateInputType = {
+    id?: true
+    locationId?: true
+    temperature?: true
+    humidity?: true
+    windSpeed?: true
+    weatherCondition?: true
+    waveHeight?: true
+    recordedAt?: true
+    source?: true
+    createdAt?: true
+    dataType?: true
+    provider?: true
+    issuedAt?: true
+    validAt?: true
+    fetchedAt?: true
+  }
+
+  export type WeatherLogCountAggregateInputType = {
+    id?: true
+    locationId?: true
+    temperature?: true
+    humidity?: true
+    windSpeed?: true
+    weatherCondition?: true
+    waveHeight?: true
+    recordedAt?: true
+    source?: true
+    createdAt?: true
+    dataType?: true
+    provider?: true
+    issuedAt?: true
+    validAt?: true
+    fetchedAt?: true
+    _all?: true
+  }
+
+  export type WeatherLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeatherLog to aggregate.
+     */
+    where?: WeatherLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeatherLogs to fetch.
+     */
+    orderBy?: WeatherLogOrderByWithRelationInput | WeatherLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WeatherLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeatherLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeatherLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WeatherLogs
+    **/
+    _count?: true | WeatherLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WeatherLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WeatherLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WeatherLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WeatherLogMaxAggregateInputType
+  }
+
+  export type GetWeatherLogAggregateType<T extends WeatherLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateWeatherLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWeatherLog[P]>
+      : GetScalarType<T[P], AggregateWeatherLog[P]>
+  }
+
+
+
+
+  export type WeatherLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WeatherLogWhereInput
+    orderBy?: WeatherLogOrderByWithAggregationInput | WeatherLogOrderByWithAggregationInput[]
+    by: WeatherLogScalarFieldEnum[] | WeatherLogScalarFieldEnum
+    having?: WeatherLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WeatherLogCountAggregateInputType | true
+    _avg?: WeatherLogAvgAggregateInputType
+    _sum?: WeatherLogSumAggregateInputType
+    _min?: WeatherLogMinAggregateInputType
+    _max?: WeatherLogMaxAggregateInputType
+  }
+
+  export type WeatherLogGroupByOutputType = {
+    id: string
+    locationId: string
+    temperature: Decimal | null
+    humidity: Decimal | null
+    windSpeed: Decimal | null
+    weatherCondition: string | null
+    waveHeight: Decimal | null
+    recordedAt: Date
+    source: string | null
+    createdAt: Date
+    dataType: $Enums.WeatherDataType
+    provider: string
+    issuedAt: Date | null
+    validAt: Date | null
+    fetchedAt: Date
+    _count: WeatherLogCountAggregateOutputType | null
+    _avg: WeatherLogAvgAggregateOutputType | null
+    _sum: WeatherLogSumAggregateOutputType | null
+    _min: WeatherLogMinAggregateOutputType | null
+    _max: WeatherLogMaxAggregateOutputType | null
+  }
+
+  type GetWeatherLogGroupByPayload<T extends WeatherLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WeatherLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WeatherLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WeatherLogGroupByOutputType[P]>
+            : GetScalarType<T[P], WeatherLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WeatherLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    locationId?: boolean
+    temperature?: boolean
+    humidity?: boolean
+    windSpeed?: boolean
+    weatherCondition?: boolean
+    waveHeight?: boolean
+    recordedAt?: boolean
+    source?: boolean
+    createdAt?: boolean
+    dataType?: boolean
+    provider?: boolean
+    issuedAt?: boolean
+    validAt?: boolean
+    fetchedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weatherLog"]>
+
+  export type WeatherLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    locationId?: boolean
+    temperature?: boolean
+    humidity?: boolean
+    windSpeed?: boolean
+    weatherCondition?: boolean
+    waveHeight?: boolean
+    recordedAt?: boolean
+    source?: boolean
+    createdAt?: boolean
+    dataType?: boolean
+    provider?: boolean
+    issuedAt?: boolean
+    validAt?: boolean
+    fetchedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weatherLog"]>
+
+  export type WeatherLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    locationId?: boolean
+    temperature?: boolean
+    humidity?: boolean
+    windSpeed?: boolean
+    weatherCondition?: boolean
+    waveHeight?: boolean
+    recordedAt?: boolean
+    source?: boolean
+    createdAt?: boolean
+    dataType?: boolean
+    provider?: boolean
+    issuedAt?: boolean
+    validAt?: boolean
+    fetchedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["weatherLog"]>
+
+  export type WeatherLogSelectScalar = {
+    id?: boolean
+    locationId?: boolean
+    temperature?: boolean
+    humidity?: boolean
+    windSpeed?: boolean
+    weatherCondition?: boolean
+    waveHeight?: boolean
+    recordedAt?: boolean
+    source?: boolean
+    createdAt?: boolean
+    dataType?: boolean
+    provider?: boolean
+    issuedAt?: boolean
+    validAt?: boolean
+    fetchedAt?: boolean
+  }
+
+  export type WeatherLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "locationId" | "temperature" | "humidity" | "windSpeed" | "weatherCondition" | "waveHeight" | "recordedAt" | "source" | "createdAt" | "dataType" | "provider" | "issuedAt" | "validAt" | "fetchedAt", ExtArgs["result"]["weatherLog"]>
+  export type WeatherLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type WeatherLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type WeatherLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+
+  export type $WeatherLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WeatherLog"
+    objects: {
+      location: Prisma.$LocationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      locationId: string
+      temperature: Prisma.Decimal | null
+      humidity: Prisma.Decimal | null
+      windSpeed: Prisma.Decimal | null
+      weatherCondition: string | null
+      waveHeight: Prisma.Decimal | null
+      recordedAt: Date
+      source: string | null
+      createdAt: Date
+      dataType: $Enums.WeatherDataType
+      provider: string
+      issuedAt: Date | null
+      validAt: Date | null
+      fetchedAt: Date
+    }, ExtArgs["result"]["weatherLog"]>
+    composites: {}
+  }
+
+  type WeatherLogGetPayload<S extends boolean | null | undefined | WeatherLogDefaultArgs> = $Result.GetResult<Prisma.$WeatherLogPayload, S>
+
+  type WeatherLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WeatherLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WeatherLogCountAggregateInputType | true
+    }
+
+  export interface WeatherLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WeatherLog'], meta: { name: 'WeatherLog' } }
+    /**
+     * Find zero or one WeatherLog that matches the filter.
+     * @param {WeatherLogFindUniqueArgs} args - Arguments to find a WeatherLog
+     * @example
+     * // Get one WeatherLog
+     * const weatherLog = await prisma.weatherLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WeatherLogFindUniqueArgs>(args: SelectSubset<T, WeatherLogFindUniqueArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WeatherLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WeatherLogFindUniqueOrThrowArgs} args - Arguments to find a WeatherLog
+     * @example
+     * // Get one WeatherLog
+     * const weatherLog = await prisma.weatherLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WeatherLogFindUniqueOrThrowArgs>(args: SelectSubset<T, WeatherLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeatherLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeatherLogFindFirstArgs} args - Arguments to find a WeatherLog
+     * @example
+     * // Get one WeatherLog
+     * const weatherLog = await prisma.weatherLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WeatherLogFindFirstArgs>(args?: SelectSubset<T, WeatherLogFindFirstArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WeatherLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeatherLogFindFirstOrThrowArgs} args - Arguments to find a WeatherLog
+     * @example
+     * // Get one WeatherLog
+     * const weatherLog = await prisma.weatherLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WeatherLogFindFirstOrThrowArgs>(args?: SelectSubset<T, WeatherLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WeatherLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeatherLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WeatherLogs
+     * const weatherLogs = await prisma.weatherLog.findMany()
+     * 
+     * // Get first 10 WeatherLogs
+     * const weatherLogs = await prisma.weatherLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const weatherLogWithIdOnly = await prisma.weatherLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WeatherLogFindManyArgs>(args?: SelectSubset<T, WeatherLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WeatherLog.
+     * @param {WeatherLogCreateArgs} args - Arguments to create a WeatherLog.
+     * @example
+     * // Create one WeatherLog
+     * const WeatherLog = await prisma.weatherLog.create({
+     *   data: {
+     *     // ... data to create a WeatherLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends WeatherLogCreateArgs>(args: SelectSubset<T, WeatherLogCreateArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WeatherLogs.
+     * @param {WeatherLogCreateManyArgs} args - Arguments to create many WeatherLogs.
+     * @example
+     * // Create many WeatherLogs
+     * const weatherLog = await prisma.weatherLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WeatherLogCreateManyArgs>(args?: SelectSubset<T, WeatherLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WeatherLogs and returns the data saved in the database.
+     * @param {WeatherLogCreateManyAndReturnArgs} args - Arguments to create many WeatherLogs.
+     * @example
+     * // Create many WeatherLogs
+     * const weatherLog = await prisma.weatherLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WeatherLogs and only return the `id`
+     * const weatherLogWithIdOnly = await prisma.weatherLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WeatherLogCreateManyAndReturnArgs>(args?: SelectSubset<T, WeatherLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WeatherLog.
+     * @param {WeatherLogDeleteArgs} args - Arguments to delete one WeatherLog.
+     * @example
+     * // Delete one WeatherLog
+     * const WeatherLog = await prisma.weatherLog.delete({
+     *   where: {
+     *     // ... filter to delete one WeatherLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WeatherLogDeleteArgs>(args: SelectSubset<T, WeatherLogDeleteArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WeatherLog.
+     * @param {WeatherLogUpdateArgs} args - Arguments to update one WeatherLog.
+     * @example
+     * // Update one WeatherLog
+     * const weatherLog = await prisma.weatherLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WeatherLogUpdateArgs>(args: SelectSubset<T, WeatherLogUpdateArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WeatherLogs.
+     * @param {WeatherLogDeleteManyArgs} args - Arguments to filter WeatherLogs to delete.
+     * @example
+     * // Delete a few WeatherLogs
+     * const { count } = await prisma.weatherLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WeatherLogDeleteManyArgs>(args?: SelectSubset<T, WeatherLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeatherLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeatherLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WeatherLogs
+     * const weatherLog = await prisma.weatherLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WeatherLogUpdateManyArgs>(args: SelectSubset<T, WeatherLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WeatherLogs and returns the data updated in the database.
+     * @param {WeatherLogUpdateManyAndReturnArgs} args - Arguments to update many WeatherLogs.
+     * @example
+     * // Update many WeatherLogs
+     * const weatherLog = await prisma.weatherLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WeatherLogs and only return the `id`
+     * const weatherLogWithIdOnly = await prisma.weatherLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WeatherLogUpdateManyAndReturnArgs>(args: SelectSubset<T, WeatherLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WeatherLog.
+     * @param {WeatherLogUpsertArgs} args - Arguments to update or create a WeatherLog.
+     * @example
+     * // Update or create a WeatherLog
+     * const weatherLog = await prisma.weatherLog.upsert({
+     *   create: {
+     *     // ... data to create a WeatherLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WeatherLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WeatherLogUpsertArgs>(args: SelectSubset<T, WeatherLogUpsertArgs<ExtArgs>>): Prisma__WeatherLogClient<$Result.GetResult<Prisma.$WeatherLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WeatherLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeatherLogCountArgs} args - Arguments to filter WeatherLogs to count.
+     * @example
+     * // Count the number of WeatherLogs
+     * const count = await prisma.weatherLog.count({
+     *   where: {
+     *     // ... the filter for the WeatherLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends WeatherLogCountArgs>(
+      args?: Subset<T, WeatherLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WeatherLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WeatherLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeatherLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WeatherLogAggregateArgs>(args: Subset<T, WeatherLogAggregateArgs>): Prisma.PrismaPromise<GetWeatherLogAggregateType<T>>
+
+    /**
+     * Group by WeatherLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WeatherLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WeatherLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WeatherLogGroupByArgs['orderBy'] }
+        : { orderBy?: WeatherLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WeatherLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWeatherLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WeatherLog model
+   */
+  readonly fields: WeatherLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WeatherLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WeatherLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WeatherLog model
+   */
+  interface WeatherLogFieldRefs {
+    readonly id: FieldRef<"WeatherLog", 'String'>
+    readonly locationId: FieldRef<"WeatherLog", 'String'>
+    readonly temperature: FieldRef<"WeatherLog", 'Decimal'>
+    readonly humidity: FieldRef<"WeatherLog", 'Decimal'>
+    readonly windSpeed: FieldRef<"WeatherLog", 'Decimal'>
+    readonly weatherCondition: FieldRef<"WeatherLog", 'String'>
+    readonly waveHeight: FieldRef<"WeatherLog", 'Decimal'>
+    readonly recordedAt: FieldRef<"WeatherLog", 'DateTime'>
+    readonly source: FieldRef<"WeatherLog", 'String'>
+    readonly createdAt: FieldRef<"WeatherLog", 'DateTime'>
+    readonly dataType: FieldRef<"WeatherLog", 'WeatherDataType'>
+    readonly provider: FieldRef<"WeatherLog", 'String'>
+    readonly issuedAt: FieldRef<"WeatherLog", 'DateTime'>
+    readonly validAt: FieldRef<"WeatherLog", 'DateTime'>
+    readonly fetchedAt: FieldRef<"WeatherLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WeatherLog findUnique
+   */
+  export type WeatherLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * Filter, which WeatherLog to fetch.
+     */
+    where: WeatherLogWhereUniqueInput
+  }
+
+  /**
+   * WeatherLog findUniqueOrThrow
+   */
+  export type WeatherLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * Filter, which WeatherLog to fetch.
+     */
+    where: WeatherLogWhereUniqueInput
+  }
+
+  /**
+   * WeatherLog findFirst
+   */
+  export type WeatherLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * Filter, which WeatherLog to fetch.
+     */
+    where?: WeatherLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeatherLogs to fetch.
+     */
+    orderBy?: WeatherLogOrderByWithRelationInput | WeatherLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeatherLogs.
+     */
+    cursor?: WeatherLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeatherLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeatherLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeatherLogs.
+     */
+    distinct?: WeatherLogScalarFieldEnum | WeatherLogScalarFieldEnum[]
+  }
+
+  /**
+   * WeatherLog findFirstOrThrow
+   */
+  export type WeatherLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * Filter, which WeatherLog to fetch.
+     */
+    where?: WeatherLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeatherLogs to fetch.
+     */
+    orderBy?: WeatherLogOrderByWithRelationInput | WeatherLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WeatherLogs.
+     */
+    cursor?: WeatherLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeatherLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeatherLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WeatherLogs.
+     */
+    distinct?: WeatherLogScalarFieldEnum | WeatherLogScalarFieldEnum[]
+  }
+
+  /**
+   * WeatherLog findMany
+   */
+  export type WeatherLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * Filter, which WeatherLogs to fetch.
+     */
+    where?: WeatherLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WeatherLogs to fetch.
+     */
+    orderBy?: WeatherLogOrderByWithRelationInput | WeatherLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WeatherLogs.
+     */
+    cursor?: WeatherLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WeatherLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WeatherLogs.
+     */
+    skip?: number
+    distinct?: WeatherLogScalarFieldEnum | WeatherLogScalarFieldEnum[]
+  }
+
+  /**
+   * WeatherLog create
+   */
+  export type WeatherLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WeatherLog.
+     */
+    data: XOR<WeatherLogCreateInput, WeatherLogUncheckedCreateInput>
+  }
+
+  /**
+   * WeatherLog createMany
+   */
+  export type WeatherLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WeatherLogs.
+     */
+    data: WeatherLogCreateManyInput | WeatherLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WeatherLog createManyAndReturn
+   */
+  export type WeatherLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many WeatherLogs.
+     */
+    data: WeatherLogCreateManyInput | WeatherLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WeatherLog update
+   */
+  export type WeatherLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WeatherLog.
+     */
+    data: XOR<WeatherLogUpdateInput, WeatherLogUncheckedUpdateInput>
+    /**
+     * Choose, which WeatherLog to update.
+     */
+    where: WeatherLogWhereUniqueInput
+  }
+
+  /**
+   * WeatherLog updateMany
+   */
+  export type WeatherLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WeatherLogs.
+     */
+    data: XOR<WeatherLogUpdateManyMutationInput, WeatherLogUncheckedUpdateManyInput>
+    /**
+     * Filter which WeatherLogs to update
+     */
+    where?: WeatherLogWhereInput
+    /**
+     * Limit how many WeatherLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeatherLog updateManyAndReturn
+   */
+  export type WeatherLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * The data used to update WeatherLogs.
+     */
+    data: XOR<WeatherLogUpdateManyMutationInput, WeatherLogUncheckedUpdateManyInput>
+    /**
+     * Filter which WeatherLogs to update
+     */
+    where?: WeatherLogWhereInput
+    /**
+     * Limit how many WeatherLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WeatherLog upsert
+   */
+  export type WeatherLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WeatherLog to update in case it exists.
+     */
+    where: WeatherLogWhereUniqueInput
+    /**
+     * In case the WeatherLog found by the `where` argument doesn't exist, create a new WeatherLog with this data.
+     */
+    create: XOR<WeatherLogCreateInput, WeatherLogUncheckedCreateInput>
+    /**
+     * In case the WeatherLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WeatherLogUpdateInput, WeatherLogUncheckedUpdateInput>
+  }
+
+  /**
+   * WeatherLog delete
+   */
+  export type WeatherLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+    /**
+     * Filter which WeatherLog to delete.
+     */
+    where: WeatherLogWhereUniqueInput
+  }
+
+  /**
+   * WeatherLog deleteMany
+   */
+  export type WeatherLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WeatherLogs to delete
+     */
+    where?: WeatherLogWhereInput
+    /**
+     * Limit how many WeatherLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WeatherLog without action
+   */
+  export type WeatherLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WeatherLog
+     */
+    select?: WeatherLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WeatherLog
+     */
+    omit?: WeatherLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WeatherLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TourismSite
+   */
+
+  export type AggregateTourismSite = {
+    _count: TourismSiteCountAggregateOutputType | null
+    _avg: TourismSiteAvgAggregateOutputType | null
+    _sum: TourismSiteSumAggregateOutputType | null
+    _min: TourismSiteMinAggregateOutputType | null
+    _max: TourismSiteMaxAggregateOutputType | null
+  }
+
+  export type TourismSiteAvgAggregateOutputType = {
+    capacityLimit: number | null
+  }
+
+  export type TourismSiteSumAggregateOutputType = {
+    capacityLimit: number | null
+  }
+
+  export type TourismSiteMinAggregateOutputType = {
+    id: string | null
+    locationId: string | null
+    name: string | null
+    description: string | null
+    category: string | null
+    address: string | null
+    imageUrl: string | null
+    status: $Enums.TourismStatus | null
+    operationalStatus: $Enums.OperationalStatus | null
+    capacityLimit: number | null
+    openingTime: Date | null
+    closingTime: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TourismSiteMaxAggregateOutputType = {
+    id: string | null
+    locationId: string | null
+    name: string | null
+    description: string | null
+    category: string | null
+    address: string | null
+    imageUrl: string | null
+    status: $Enums.TourismStatus | null
+    operationalStatus: $Enums.OperationalStatus | null
+    capacityLimit: number | null
+    openingTime: Date | null
+    closingTime: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TourismSiteCountAggregateOutputType = {
+    id: number
+    locationId: number
+    name: number
+    description: number
+    category: number
+    address: number
+    imageUrl: number
+    status: number
+    operationalStatus: number
+    capacityLimit: number
+    openingTime: number
+    closingTime: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TourismSiteAvgAggregateInputType = {
+    capacityLimit?: true
+  }
+
+  export type TourismSiteSumAggregateInputType = {
+    capacityLimit?: true
+  }
+
+  export type TourismSiteMinAggregateInputType = {
+    id?: true
+    locationId?: true
+    name?: true
+    description?: true
+    category?: true
+    address?: true
+    imageUrl?: true
+    status?: true
+    operationalStatus?: true
+    capacityLimit?: true
+    openingTime?: true
+    closingTime?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TourismSiteMaxAggregateInputType = {
+    id?: true
+    locationId?: true
+    name?: true
+    description?: true
+    category?: true
+    address?: true
+    imageUrl?: true
+    status?: true
+    operationalStatus?: true
+    capacityLimit?: true
+    openingTime?: true
+    closingTime?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TourismSiteCountAggregateInputType = {
+    id?: true
+    locationId?: true
+    name?: true
+    description?: true
+    category?: true
+    address?: true
+    imageUrl?: true
+    status?: true
+    operationalStatus?: true
+    capacityLimit?: true
+    openingTime?: true
+    closingTime?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TourismSiteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TourismSite to aggregate.
+     */
+    where?: TourismSiteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TourismSites to fetch.
+     */
+    orderBy?: TourismSiteOrderByWithRelationInput | TourismSiteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TourismSiteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TourismSites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TourismSites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TourismSites
+    **/
+    _count?: true | TourismSiteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TourismSiteAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TourismSiteSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TourismSiteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TourismSiteMaxAggregateInputType
+  }
+
+  export type GetTourismSiteAggregateType<T extends TourismSiteAggregateArgs> = {
+        [P in keyof T & keyof AggregateTourismSite]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTourismSite[P]>
+      : GetScalarType<T[P], AggregateTourismSite[P]>
+  }
+
+
+
+
+  export type TourismSiteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TourismSiteWhereInput
+    orderBy?: TourismSiteOrderByWithAggregationInput | TourismSiteOrderByWithAggregationInput[]
+    by: TourismSiteScalarFieldEnum[] | TourismSiteScalarFieldEnum
+    having?: TourismSiteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TourismSiteCountAggregateInputType | true
+    _avg?: TourismSiteAvgAggregateInputType
+    _sum?: TourismSiteSumAggregateInputType
+    _min?: TourismSiteMinAggregateInputType
+    _max?: TourismSiteMaxAggregateInputType
+  }
+
+  export type TourismSiteGroupByOutputType = {
+    id: string
+    locationId: string
+    name: string
+    description: string | null
+    category: string
+    address: string | null
+    imageUrl: string | null
+    status: $Enums.TourismStatus
+    operationalStatus: $Enums.OperationalStatus
+    capacityLimit: number | null
+    openingTime: Date | null
+    closingTime: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: TourismSiteCountAggregateOutputType | null
+    _avg: TourismSiteAvgAggregateOutputType | null
+    _sum: TourismSiteSumAggregateOutputType | null
+    _min: TourismSiteMinAggregateOutputType | null
+    _max: TourismSiteMaxAggregateOutputType | null
+  }
+
+  type GetTourismSiteGroupByPayload<T extends TourismSiteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TourismSiteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TourismSiteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TourismSiteGroupByOutputType[P]>
+            : GetScalarType<T[P], TourismSiteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TourismSiteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    locationId?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    address?: boolean
+    imageUrl?: boolean
+    status?: boolean
+    operationalStatus?: boolean
+    capacityLimit?: boolean
+    openingTime?: boolean
+    closingTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tourismSite"]>
+
+  export type TourismSiteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    locationId?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    address?: boolean
+    imageUrl?: boolean
+    status?: boolean
+    operationalStatus?: boolean
+    capacityLimit?: boolean
+    openingTime?: boolean
+    closingTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tourismSite"]>
+
+  export type TourismSiteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    locationId?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    address?: boolean
+    imageUrl?: boolean
+    status?: boolean
+    operationalStatus?: boolean
+    capacityLimit?: boolean
+    openingTime?: boolean
+    closingTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tourismSite"]>
+
+  export type TourismSiteSelectScalar = {
+    id?: boolean
+    locationId?: boolean
+    name?: boolean
+    description?: boolean
+    category?: boolean
+    address?: boolean
+    imageUrl?: boolean
+    status?: boolean
+    operationalStatus?: boolean
+    capacityLimit?: boolean
+    openingTime?: boolean
+    closingTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TourismSiteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "locationId" | "name" | "description" | "category" | "address" | "imageUrl" | "status" | "operationalStatus" | "capacityLimit" | "openingTime" | "closingTime" | "createdAt" | "updatedAt", ExtArgs["result"]["tourismSite"]>
+  export type TourismSiteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type TourismSiteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type TourismSiteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+
+  export type $TourismSitePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TourismSite"
+    objects: {
+      location: Prisma.$LocationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      locationId: string
+      name: string
+      description: string | null
+      category: string
+      address: string | null
+      imageUrl: string | null
+      status: $Enums.TourismStatus
+      operationalStatus: $Enums.OperationalStatus
+      capacityLimit: number | null
+      openingTime: Date | null
+      closingTime: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tourismSite"]>
+    composites: {}
+  }
+
+  type TourismSiteGetPayload<S extends boolean | null | undefined | TourismSiteDefaultArgs> = $Result.GetResult<Prisma.$TourismSitePayload, S>
+
+  type TourismSiteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TourismSiteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TourismSiteCountAggregateInputType | true
+    }
+
+  export interface TourismSiteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TourismSite'], meta: { name: 'TourismSite' } }
+    /**
+     * Find zero or one TourismSite that matches the filter.
+     * @param {TourismSiteFindUniqueArgs} args - Arguments to find a TourismSite
+     * @example
+     * // Get one TourismSite
+     * const tourismSite = await prisma.tourismSite.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TourismSiteFindUniqueArgs>(args: SelectSubset<T, TourismSiteFindUniqueArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TourismSite that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TourismSiteFindUniqueOrThrowArgs} args - Arguments to find a TourismSite
+     * @example
+     * // Get one TourismSite
+     * const tourismSite = await prisma.tourismSite.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TourismSiteFindUniqueOrThrowArgs>(args: SelectSubset<T, TourismSiteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TourismSite that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TourismSiteFindFirstArgs} args - Arguments to find a TourismSite
+     * @example
+     * // Get one TourismSite
+     * const tourismSite = await prisma.tourismSite.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TourismSiteFindFirstArgs>(args?: SelectSubset<T, TourismSiteFindFirstArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TourismSite that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TourismSiteFindFirstOrThrowArgs} args - Arguments to find a TourismSite
+     * @example
+     * // Get one TourismSite
+     * const tourismSite = await prisma.tourismSite.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TourismSiteFindFirstOrThrowArgs>(args?: SelectSubset<T, TourismSiteFindFirstOrThrowArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TourismSites that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TourismSiteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TourismSites
+     * const tourismSites = await prisma.tourismSite.findMany()
+     * 
+     * // Get first 10 TourismSites
+     * const tourismSites = await prisma.tourismSite.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tourismSiteWithIdOnly = await prisma.tourismSite.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TourismSiteFindManyArgs>(args?: SelectSubset<T, TourismSiteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TourismSite.
+     * @param {TourismSiteCreateArgs} args - Arguments to create a TourismSite.
+     * @example
+     * // Create one TourismSite
+     * const TourismSite = await prisma.tourismSite.create({
+     *   data: {
+     *     // ... data to create a TourismSite
+     *   }
+     * })
+     * 
+     */
+    create<T extends TourismSiteCreateArgs>(args: SelectSubset<T, TourismSiteCreateArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TourismSites.
+     * @param {TourismSiteCreateManyArgs} args - Arguments to create many TourismSites.
+     * @example
+     * // Create many TourismSites
+     * const tourismSite = await prisma.tourismSite.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TourismSiteCreateManyArgs>(args?: SelectSubset<T, TourismSiteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TourismSites and returns the data saved in the database.
+     * @param {TourismSiteCreateManyAndReturnArgs} args - Arguments to create many TourismSites.
+     * @example
+     * // Create many TourismSites
+     * const tourismSite = await prisma.tourismSite.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TourismSites and only return the `id`
+     * const tourismSiteWithIdOnly = await prisma.tourismSite.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TourismSiteCreateManyAndReturnArgs>(args?: SelectSubset<T, TourismSiteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TourismSite.
+     * @param {TourismSiteDeleteArgs} args - Arguments to delete one TourismSite.
+     * @example
+     * // Delete one TourismSite
+     * const TourismSite = await prisma.tourismSite.delete({
+     *   where: {
+     *     // ... filter to delete one TourismSite
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TourismSiteDeleteArgs>(args: SelectSubset<T, TourismSiteDeleteArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TourismSite.
+     * @param {TourismSiteUpdateArgs} args - Arguments to update one TourismSite.
+     * @example
+     * // Update one TourismSite
+     * const tourismSite = await prisma.tourismSite.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TourismSiteUpdateArgs>(args: SelectSubset<T, TourismSiteUpdateArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TourismSites.
+     * @param {TourismSiteDeleteManyArgs} args - Arguments to filter TourismSites to delete.
+     * @example
+     * // Delete a few TourismSites
+     * const { count } = await prisma.tourismSite.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TourismSiteDeleteManyArgs>(args?: SelectSubset<T, TourismSiteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TourismSites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TourismSiteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TourismSites
+     * const tourismSite = await prisma.tourismSite.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TourismSiteUpdateManyArgs>(args: SelectSubset<T, TourismSiteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TourismSites and returns the data updated in the database.
+     * @param {TourismSiteUpdateManyAndReturnArgs} args - Arguments to update many TourismSites.
+     * @example
+     * // Update many TourismSites
+     * const tourismSite = await prisma.tourismSite.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TourismSites and only return the `id`
+     * const tourismSiteWithIdOnly = await prisma.tourismSite.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TourismSiteUpdateManyAndReturnArgs>(args: SelectSubset<T, TourismSiteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TourismSite.
+     * @param {TourismSiteUpsertArgs} args - Arguments to update or create a TourismSite.
+     * @example
+     * // Update or create a TourismSite
+     * const tourismSite = await prisma.tourismSite.upsert({
+     *   create: {
+     *     // ... data to create a TourismSite
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TourismSite we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TourismSiteUpsertArgs>(args: SelectSubset<T, TourismSiteUpsertArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TourismSites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TourismSiteCountArgs} args - Arguments to filter TourismSites to count.
+     * @example
+     * // Count the number of TourismSites
+     * const count = await prisma.tourismSite.count({
+     *   where: {
+     *     // ... the filter for the TourismSites we want to count
+     *   }
+     * })
+    **/
+    count<T extends TourismSiteCountArgs>(
+      args?: Subset<T, TourismSiteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TourismSiteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TourismSite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TourismSiteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TourismSiteAggregateArgs>(args: Subset<T, TourismSiteAggregateArgs>): Prisma.PrismaPromise<GetTourismSiteAggregateType<T>>
+
+    /**
+     * Group by TourismSite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TourismSiteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TourismSiteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TourismSiteGroupByArgs['orderBy'] }
+        : { orderBy?: TourismSiteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TourismSiteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTourismSiteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TourismSite model
+   */
+  readonly fields: TourismSiteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TourismSite.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TourismSiteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TourismSite model
+   */
+  interface TourismSiteFieldRefs {
+    readonly id: FieldRef<"TourismSite", 'String'>
+    readonly locationId: FieldRef<"TourismSite", 'String'>
+    readonly name: FieldRef<"TourismSite", 'String'>
+    readonly description: FieldRef<"TourismSite", 'String'>
+    readonly category: FieldRef<"TourismSite", 'String'>
+    readonly address: FieldRef<"TourismSite", 'String'>
+    readonly imageUrl: FieldRef<"TourismSite", 'String'>
+    readonly status: FieldRef<"TourismSite", 'TourismStatus'>
+    readonly operationalStatus: FieldRef<"TourismSite", 'OperationalStatus'>
+    readonly capacityLimit: FieldRef<"TourismSite", 'Int'>
+    readonly openingTime: FieldRef<"TourismSite", 'DateTime'>
+    readonly closingTime: FieldRef<"TourismSite", 'DateTime'>
+    readonly createdAt: FieldRef<"TourismSite", 'DateTime'>
+    readonly updatedAt: FieldRef<"TourismSite", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TourismSite findUnique
+   */
+  export type TourismSiteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * Filter, which TourismSite to fetch.
+     */
+    where: TourismSiteWhereUniqueInput
+  }
+
+  /**
+   * TourismSite findUniqueOrThrow
+   */
+  export type TourismSiteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * Filter, which TourismSite to fetch.
+     */
+    where: TourismSiteWhereUniqueInput
+  }
+
+  /**
+   * TourismSite findFirst
+   */
+  export type TourismSiteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * Filter, which TourismSite to fetch.
+     */
+    where?: TourismSiteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TourismSites to fetch.
+     */
+    orderBy?: TourismSiteOrderByWithRelationInput | TourismSiteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TourismSites.
+     */
+    cursor?: TourismSiteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TourismSites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TourismSites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TourismSites.
+     */
+    distinct?: TourismSiteScalarFieldEnum | TourismSiteScalarFieldEnum[]
+  }
+
+  /**
+   * TourismSite findFirstOrThrow
+   */
+  export type TourismSiteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * Filter, which TourismSite to fetch.
+     */
+    where?: TourismSiteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TourismSites to fetch.
+     */
+    orderBy?: TourismSiteOrderByWithRelationInput | TourismSiteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TourismSites.
+     */
+    cursor?: TourismSiteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TourismSites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TourismSites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TourismSites.
+     */
+    distinct?: TourismSiteScalarFieldEnum | TourismSiteScalarFieldEnum[]
+  }
+
+  /**
+   * TourismSite findMany
+   */
+  export type TourismSiteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * Filter, which TourismSites to fetch.
+     */
+    where?: TourismSiteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TourismSites to fetch.
+     */
+    orderBy?: TourismSiteOrderByWithRelationInput | TourismSiteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TourismSites.
+     */
+    cursor?: TourismSiteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TourismSites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TourismSites.
+     */
+    skip?: number
+    distinct?: TourismSiteScalarFieldEnum | TourismSiteScalarFieldEnum[]
+  }
+
+  /**
+   * TourismSite create
+   */
+  export type TourismSiteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TourismSite.
+     */
+    data: XOR<TourismSiteCreateInput, TourismSiteUncheckedCreateInput>
+  }
+
+  /**
+   * TourismSite createMany
+   */
+  export type TourismSiteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TourismSites.
+     */
+    data: TourismSiteCreateManyInput | TourismSiteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TourismSite createManyAndReturn
+   */
+  export type TourismSiteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * The data used to create many TourismSites.
+     */
+    data: TourismSiteCreateManyInput | TourismSiteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TourismSite update
+   */
+  export type TourismSiteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TourismSite.
+     */
+    data: XOR<TourismSiteUpdateInput, TourismSiteUncheckedUpdateInput>
+    /**
+     * Choose, which TourismSite to update.
+     */
+    where: TourismSiteWhereUniqueInput
+  }
+
+  /**
+   * TourismSite updateMany
+   */
+  export type TourismSiteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TourismSites.
+     */
+    data: XOR<TourismSiteUpdateManyMutationInput, TourismSiteUncheckedUpdateManyInput>
+    /**
+     * Filter which TourismSites to update
+     */
+    where?: TourismSiteWhereInput
+    /**
+     * Limit how many TourismSites to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TourismSite updateManyAndReturn
+   */
+  export type TourismSiteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * The data used to update TourismSites.
+     */
+    data: XOR<TourismSiteUpdateManyMutationInput, TourismSiteUncheckedUpdateManyInput>
+    /**
+     * Filter which TourismSites to update
+     */
+    where?: TourismSiteWhereInput
+    /**
+     * Limit how many TourismSites to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TourismSite upsert
+   */
+  export type TourismSiteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TourismSite to update in case it exists.
+     */
+    where: TourismSiteWhereUniqueInput
+    /**
+     * In case the TourismSite found by the `where` argument doesn't exist, create a new TourismSite with this data.
+     */
+    create: XOR<TourismSiteCreateInput, TourismSiteUncheckedCreateInput>
+    /**
+     * In case the TourismSite was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TourismSiteUpdateInput, TourismSiteUncheckedUpdateInput>
+  }
+
+  /**
+   * TourismSite delete
+   */
+  export type TourismSiteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    /**
+     * Filter which TourismSite to delete.
+     */
+    where: TourismSiteWhereUniqueInput
+  }
+
+  /**
+   * TourismSite deleteMany
+   */
+  export type TourismSiteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TourismSites to delete
+     */
+    where?: TourismSiteWhereInput
+    /**
+     * Limit how many TourismSites to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TourismSite without action
+   */
+  export type TourismSiteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+  }
+
 
   /**
    * Model User
@@ -2211,6 +6223,64 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+  export const LocationScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    address: 'address',
+    latitude: 'latitude',
+    longitude: 'longitude',
+    capacityLimit: 'capacityLimit',
+    operationalStatus: 'operationalStatus',
+    lastStatusUpdate: 'lastStatusUpdate',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
+
+
+  export const WeatherLogScalarFieldEnum: {
+    id: 'id',
+    locationId: 'locationId',
+    temperature: 'temperature',
+    humidity: 'humidity',
+    windSpeed: 'windSpeed',
+    weatherCondition: 'weatherCondition',
+    waveHeight: 'waveHeight',
+    recordedAt: 'recordedAt',
+    source: 'source',
+    createdAt: 'createdAt',
+    dataType: 'dataType',
+    provider: 'provider',
+    issuedAt: 'issuedAt',
+    validAt: 'validAt',
+    fetchedAt: 'fetchedAt'
+  };
+
+  export type WeatherLogScalarFieldEnum = (typeof WeatherLogScalarFieldEnum)[keyof typeof WeatherLogScalarFieldEnum]
+
+
+  export const TourismSiteScalarFieldEnum: {
+    id: 'id',
+    locationId: 'locationId',
+    name: 'name',
+    description: 'description',
+    category: 'category',
+    address: 'address',
+    imageUrl: 'imageUrl',
+    status: 'status',
+    operationalStatus: 'operationalStatus',
+    capacityLimit: 'capacityLimit',
+    openingTime: 'openingTime',
+    closingTime: 'closingTime',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TourismSiteScalarFieldEnum = (typeof TourismSiteScalarFieldEnum)[keyof typeof TourismSiteScalarFieldEnum]
+
+
   export const UserScalarFieldEnum: {
     id: 'id',
     role: 'role',
@@ -2275,6 +6345,90 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Decimal'
+   */
+  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal[]'
+   */
+  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'OperationalStatus'
+   */
+  export type EnumOperationalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperationalStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'OperationalStatus[]'
+   */
+  export type ListEnumOperationalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperationalStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime'
+   */
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WeatherDataType'
+   */
+  export type EnumWeatherDataTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WeatherDataType'>
+    
+
+
+  /**
+   * Reference to a field of type 'WeatherDataType[]'
+   */
+  export type ListEnumWeatherDataTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WeatherDataType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TourismStatus'
+   */
+  export type EnumTourismStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TourismStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'TourismStatus[]'
+   */
+  export type ListEnumTourismStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TourismStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'UserRole'
    */
   export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
@@ -2296,35 +6450,320 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime'
+   * Reference to a field of type 'Float'
    */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
   /**
-   * Reference to a field of type 'DateTime[]'
+   * Reference to a field of type 'Float[]'
    */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
   /**
    * Deep Input Types
    */
 
+
+  export type LocationWhereInput = {
+    AND?: LocationWhereInput | LocationWhereInput[]
+    OR?: LocationWhereInput[]
+    NOT?: LocationWhereInput | LocationWhereInput[]
+    id?: UuidFilter<"Location"> | string
+    name?: StringFilter<"Location"> | string
+    description?: StringNullableFilter<"Location"> | string | null
+    address?: StringNullableFilter<"Location"> | string | null
+    latitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
+    capacityLimit?: IntNullableFilter<"Location"> | number | null
+    operationalStatus?: EnumOperationalStatusFilter<"Location"> | $Enums.OperationalStatus
+    lastStatusUpdate?: DateTimeNullableFilter<"Location"> | Date | string | null
+    createdAt?: DateTimeFilter<"Location"> | Date | string
+    updatedAt?: DateTimeFilter<"Location"> | Date | string
+    weatherLogs?: WeatherLogListRelationFilter
+    tourismSites?: TourismSiteListRelationFilter
+  }
+
+  export type LocationOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    capacityLimit?: SortOrderInput | SortOrder
+    operationalStatus?: SortOrder
+    lastStatusUpdate?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    weatherLogs?: WeatherLogOrderByRelationAggregateInput
+    tourismSites?: TourismSiteOrderByRelationAggregateInput
+  }
+
+  export type LocationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LocationWhereInput | LocationWhereInput[]
+    OR?: LocationWhereInput[]
+    NOT?: LocationWhereInput | LocationWhereInput[]
+    name?: StringFilter<"Location"> | string
+    description?: StringNullableFilter<"Location"> | string | null
+    address?: StringNullableFilter<"Location"> | string | null
+    latitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
+    capacityLimit?: IntNullableFilter<"Location"> | number | null
+    operationalStatus?: EnumOperationalStatusFilter<"Location"> | $Enums.OperationalStatus
+    lastStatusUpdate?: DateTimeNullableFilter<"Location"> | Date | string | null
+    createdAt?: DateTimeFilter<"Location"> | Date | string
+    updatedAt?: DateTimeFilter<"Location"> | Date | string
+    weatherLogs?: WeatherLogListRelationFilter
+    tourismSites?: TourismSiteListRelationFilter
+  }, "id">
+
+  export type LocationOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    capacityLimit?: SortOrderInput | SortOrder
+    operationalStatus?: SortOrder
+    lastStatusUpdate?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LocationCountOrderByAggregateInput
+    _avg?: LocationAvgOrderByAggregateInput
+    _max?: LocationMaxOrderByAggregateInput
+    _min?: LocationMinOrderByAggregateInput
+    _sum?: LocationSumOrderByAggregateInput
+  }
+
+  export type LocationScalarWhereWithAggregatesInput = {
+    AND?: LocationScalarWhereWithAggregatesInput | LocationScalarWhereWithAggregatesInput[]
+    OR?: LocationScalarWhereWithAggregatesInput[]
+    NOT?: LocationScalarWhereWithAggregatesInput | LocationScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Location"> | string
+    name?: StringWithAggregatesFilter<"Location"> | string
+    description?: StringNullableWithAggregatesFilter<"Location"> | string | null
+    address?: StringNullableWithAggregatesFilter<"Location"> | string | null
+    latitude?: DecimalWithAggregatesFilter<"Location"> | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalWithAggregatesFilter<"Location"> | Decimal | DecimalJsLike | number | string
+    capacityLimit?: IntNullableWithAggregatesFilter<"Location"> | number | null
+    operationalStatus?: EnumOperationalStatusWithAggregatesFilter<"Location"> | $Enums.OperationalStatus
+    lastStatusUpdate?: DateTimeNullableWithAggregatesFilter<"Location"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
+  }
+
+  export type WeatherLogWhereInput = {
+    AND?: WeatherLogWhereInput | WeatherLogWhereInput[]
+    OR?: WeatherLogWhereInput[]
+    NOT?: WeatherLogWhereInput | WeatherLogWhereInput[]
+    id?: UuidFilter<"WeatherLog"> | string
+    locationId?: UuidFilter<"WeatherLog"> | string
+    temperature?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    humidity?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: StringNullableFilter<"WeatherLog"> | string | null
+    waveHeight?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    source?: StringNullableFilter<"WeatherLog"> | string | null
+    createdAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    dataType?: EnumWeatherDataTypeFilter<"WeatherLog"> | $Enums.WeatherDataType
+    provider?: StringFilter<"WeatherLog"> | string
+    issuedAt?: DateTimeNullableFilter<"WeatherLog"> | Date | string | null
+    validAt?: DateTimeNullableFilter<"WeatherLog"> | Date | string | null
+    fetchedAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }
+
+  export type WeatherLogOrderByWithRelationInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    temperature?: SortOrderInput | SortOrder
+    humidity?: SortOrderInput | SortOrder
+    windSpeed?: SortOrderInput | SortOrder
+    weatherCondition?: SortOrderInput | SortOrder
+    waveHeight?: SortOrderInput | SortOrder
+    recordedAt?: SortOrder
+    source?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    dataType?: SortOrder
+    provider?: SortOrder
+    issuedAt?: SortOrderInput | SortOrder
+    validAt?: SortOrderInput | SortOrder
+    fetchedAt?: SortOrder
+    location?: LocationOrderByWithRelationInput
+  }
+
+  export type WeatherLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: WeatherLogWhereInput | WeatherLogWhereInput[]
+    OR?: WeatherLogWhereInput[]
+    NOT?: WeatherLogWhereInput | WeatherLogWhereInput[]
+    locationId?: UuidFilter<"WeatherLog"> | string
+    temperature?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    humidity?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: StringNullableFilter<"WeatherLog"> | string | null
+    waveHeight?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    source?: StringNullableFilter<"WeatherLog"> | string | null
+    createdAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    dataType?: EnumWeatherDataTypeFilter<"WeatherLog"> | $Enums.WeatherDataType
+    provider?: StringFilter<"WeatherLog"> | string
+    issuedAt?: DateTimeNullableFilter<"WeatherLog"> | Date | string | null
+    validAt?: DateTimeNullableFilter<"WeatherLog"> | Date | string | null
+    fetchedAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }, "id">
+
+  export type WeatherLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    temperature?: SortOrderInput | SortOrder
+    humidity?: SortOrderInput | SortOrder
+    windSpeed?: SortOrderInput | SortOrder
+    weatherCondition?: SortOrderInput | SortOrder
+    waveHeight?: SortOrderInput | SortOrder
+    recordedAt?: SortOrder
+    source?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    dataType?: SortOrder
+    provider?: SortOrder
+    issuedAt?: SortOrderInput | SortOrder
+    validAt?: SortOrderInput | SortOrder
+    fetchedAt?: SortOrder
+    _count?: WeatherLogCountOrderByAggregateInput
+    _avg?: WeatherLogAvgOrderByAggregateInput
+    _max?: WeatherLogMaxOrderByAggregateInput
+    _min?: WeatherLogMinOrderByAggregateInput
+    _sum?: WeatherLogSumOrderByAggregateInput
+  }
+
+  export type WeatherLogScalarWhereWithAggregatesInput = {
+    AND?: WeatherLogScalarWhereWithAggregatesInput | WeatherLogScalarWhereWithAggregatesInput[]
+    OR?: WeatherLogScalarWhereWithAggregatesInput[]
+    NOT?: WeatherLogScalarWhereWithAggregatesInput | WeatherLogScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"WeatherLog"> | string
+    locationId?: UuidWithAggregatesFilter<"WeatherLog"> | string
+    temperature?: DecimalNullableWithAggregatesFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    humidity?: DecimalNullableWithAggregatesFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: DecimalNullableWithAggregatesFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: StringNullableWithAggregatesFilter<"WeatherLog"> | string | null
+    waveHeight?: DecimalNullableWithAggregatesFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeWithAggregatesFilter<"WeatherLog"> | Date | string
+    source?: StringNullableWithAggregatesFilter<"WeatherLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"WeatherLog"> | Date | string
+    dataType?: EnumWeatherDataTypeWithAggregatesFilter<"WeatherLog"> | $Enums.WeatherDataType
+    provider?: StringWithAggregatesFilter<"WeatherLog"> | string
+    issuedAt?: DateTimeNullableWithAggregatesFilter<"WeatherLog"> | Date | string | null
+    validAt?: DateTimeNullableWithAggregatesFilter<"WeatherLog"> | Date | string | null
+    fetchedAt?: DateTimeWithAggregatesFilter<"WeatherLog"> | Date | string
+  }
+
+  export type TourismSiteWhereInput = {
+    AND?: TourismSiteWhereInput | TourismSiteWhereInput[]
+    OR?: TourismSiteWhereInput[]
+    NOT?: TourismSiteWhereInput | TourismSiteWhereInput[]
+    id?: UuidFilter<"TourismSite"> | string
+    locationId?: UuidFilter<"TourismSite"> | string
+    name?: StringFilter<"TourismSite"> | string
+    description?: StringNullableFilter<"TourismSite"> | string | null
+    category?: StringFilter<"TourismSite"> | string
+    address?: StringNullableFilter<"TourismSite"> | string | null
+    imageUrl?: StringNullableFilter<"TourismSite"> | string | null
+    status?: EnumTourismStatusFilter<"TourismSite"> | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFilter<"TourismSite"> | $Enums.OperationalStatus
+    capacityLimit?: IntNullableFilter<"TourismSite"> | number | null
+    openingTime?: DateTimeNullableFilter<"TourismSite"> | Date | string | null
+    closingTime?: DateTimeNullableFilter<"TourismSite"> | Date | string | null
+    createdAt?: DateTimeFilter<"TourismSite"> | Date | string
+    updatedAt?: DateTimeFilter<"TourismSite"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }
+
+  export type TourismSiteOrderByWithRelationInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    category?: SortOrder
+    address?: SortOrderInput | SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    status?: SortOrder
+    operationalStatus?: SortOrder
+    capacityLimit?: SortOrderInput | SortOrder
+    openingTime?: SortOrderInput | SortOrder
+    closingTime?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    location?: LocationOrderByWithRelationInput
+  }
+
+  export type TourismSiteWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TourismSiteWhereInput | TourismSiteWhereInput[]
+    OR?: TourismSiteWhereInput[]
+    NOT?: TourismSiteWhereInput | TourismSiteWhereInput[]
+    locationId?: UuidFilter<"TourismSite"> | string
+    name?: StringFilter<"TourismSite"> | string
+    description?: StringNullableFilter<"TourismSite"> | string | null
+    category?: StringFilter<"TourismSite"> | string
+    address?: StringNullableFilter<"TourismSite"> | string | null
+    imageUrl?: StringNullableFilter<"TourismSite"> | string | null
+    status?: EnumTourismStatusFilter<"TourismSite"> | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFilter<"TourismSite"> | $Enums.OperationalStatus
+    capacityLimit?: IntNullableFilter<"TourismSite"> | number | null
+    openingTime?: DateTimeNullableFilter<"TourismSite"> | Date | string | null
+    closingTime?: DateTimeNullableFilter<"TourismSite"> | Date | string | null
+    createdAt?: DateTimeFilter<"TourismSite"> | Date | string
+    updatedAt?: DateTimeFilter<"TourismSite"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }, "id">
+
+  export type TourismSiteOrderByWithAggregationInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    category?: SortOrder
+    address?: SortOrderInput | SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    status?: SortOrder
+    operationalStatus?: SortOrder
+    capacityLimit?: SortOrderInput | SortOrder
+    openingTime?: SortOrderInput | SortOrder
+    closingTime?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TourismSiteCountOrderByAggregateInput
+    _avg?: TourismSiteAvgOrderByAggregateInput
+    _max?: TourismSiteMaxOrderByAggregateInput
+    _min?: TourismSiteMinOrderByAggregateInput
+    _sum?: TourismSiteSumOrderByAggregateInput
+  }
+
+  export type TourismSiteScalarWhereWithAggregatesInput = {
+    AND?: TourismSiteScalarWhereWithAggregatesInput | TourismSiteScalarWhereWithAggregatesInput[]
+    OR?: TourismSiteScalarWhereWithAggregatesInput[]
+    NOT?: TourismSiteScalarWhereWithAggregatesInput | TourismSiteScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"TourismSite"> | string
+    locationId?: UuidWithAggregatesFilter<"TourismSite"> | string
+    name?: StringWithAggregatesFilter<"TourismSite"> | string
+    description?: StringNullableWithAggregatesFilter<"TourismSite"> | string | null
+    category?: StringWithAggregatesFilter<"TourismSite"> | string
+    address?: StringNullableWithAggregatesFilter<"TourismSite"> | string | null
+    imageUrl?: StringNullableWithAggregatesFilter<"TourismSite"> | string | null
+    status?: EnumTourismStatusWithAggregatesFilter<"TourismSite"> | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusWithAggregatesFilter<"TourismSite"> | $Enums.OperationalStatus
+    capacityLimit?: IntNullableWithAggregatesFilter<"TourismSite"> | number | null
+    openingTime?: DateTimeNullableWithAggregatesFilter<"TourismSite"> | Date | string | null
+    closingTime?: DateTimeNullableWithAggregatesFilter<"TourismSite"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TourismSite"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TourismSite"> | Date | string
+  }
 
   export type UserWhereInput = {
     AND?: UserWhereInput | UserWhereInput[]
@@ -2433,6 +6872,355 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     createdBy?: StringNullableWithAggregatesFilter<"User"> | string | null
     updatedBy?: StringNullableWithAggregatesFilter<"User"> | string | null
+  }
+
+  export type LocationCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    address?: string | null
+    latitude: Decimal | DecimalJsLike | number | string
+    longitude: Decimal | DecimalJsLike | number | string
+    capacityLimit?: number | null
+    operationalStatus?: $Enums.OperationalStatus
+    lastStatusUpdate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    weatherLogs?: WeatherLogCreateNestedManyWithoutLocationInput
+    tourismSites?: TourismSiteCreateNestedManyWithoutLocationInput
+  }
+
+  export type LocationUncheckedCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    address?: string | null
+    latitude: Decimal | DecimalJsLike | number | string
+    longitude: Decimal | DecimalJsLike | number | string
+    capacityLimit?: number | null
+    operationalStatus?: $Enums.OperationalStatus
+    lastStatusUpdate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    weatherLogs?: WeatherLogUncheckedCreateNestedManyWithoutLocationInput
+    tourismSites?: TourismSiteUncheckedCreateNestedManyWithoutLocationInput
+  }
+
+  export type LocationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    weatherLogs?: WeatherLogUpdateManyWithoutLocationNestedInput
+    tourismSites?: TourismSiteUpdateManyWithoutLocationNestedInput
+  }
+
+  export type LocationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    weatherLogs?: WeatherLogUncheckedUpdateManyWithoutLocationNestedInput
+    tourismSites?: TourismSiteUncheckedUpdateManyWithoutLocationNestedInput
+  }
+
+  export type LocationCreateManyInput = {
+    id?: string
+    name: string
+    description?: string | null
+    address?: string | null
+    latitude: Decimal | DecimalJsLike | number | string
+    longitude: Decimal | DecimalJsLike | number | string
+    capacityLimit?: number | null
+    operationalStatus?: $Enums.OperationalStatus
+    lastStatusUpdate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LocationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LocationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeatherLogCreateInput = {
+    id?: string
+    temperature?: Decimal | DecimalJsLike | number | string | null
+    humidity?: Decimal | DecimalJsLike | number | string | null
+    windSpeed?: Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: string | null
+    waveHeight?: Decimal | DecimalJsLike | number | string | null
+    recordedAt: Date | string
+    source?: string | null
+    createdAt?: Date | string
+    dataType?: $Enums.WeatherDataType
+    provider: string
+    issuedAt?: Date | string | null
+    validAt?: Date | string | null
+    fetchedAt?: Date | string
+    location: LocationCreateNestedOneWithoutWeatherLogsInput
+  }
+
+  export type WeatherLogUncheckedCreateInput = {
+    id?: string
+    locationId: string
+    temperature?: Decimal | DecimalJsLike | number | string | null
+    humidity?: Decimal | DecimalJsLike | number | string | null
+    windSpeed?: Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: string | null
+    waveHeight?: Decimal | DecimalJsLike | number | string | null
+    recordedAt: Date | string
+    source?: string | null
+    createdAt?: Date | string
+    dataType?: $Enums.WeatherDataType
+    provider: string
+    issuedAt?: Date | string | null
+    validAt?: Date | string | null
+    fetchedAt?: Date | string
+  }
+
+  export type WeatherLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    temperature?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    humidity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataType?: EnumWeatherDataTypeFieldUpdateOperationsInput | $Enums.WeatherDataType
+    provider?: StringFieldUpdateOperationsInput | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutWeatherLogsNestedInput
+  }
+
+  export type WeatherLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    locationId?: StringFieldUpdateOperationsInput | string
+    temperature?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    humidity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataType?: EnumWeatherDataTypeFieldUpdateOperationsInput | $Enums.WeatherDataType
+    provider?: StringFieldUpdateOperationsInput | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeatherLogCreateManyInput = {
+    id?: string
+    locationId: string
+    temperature?: Decimal | DecimalJsLike | number | string | null
+    humidity?: Decimal | DecimalJsLike | number | string | null
+    windSpeed?: Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: string | null
+    waveHeight?: Decimal | DecimalJsLike | number | string | null
+    recordedAt: Date | string
+    source?: string | null
+    createdAt?: Date | string
+    dataType?: $Enums.WeatherDataType
+    provider: string
+    issuedAt?: Date | string | null
+    validAt?: Date | string | null
+    fetchedAt?: Date | string
+  }
+
+  export type WeatherLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    temperature?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    humidity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataType?: EnumWeatherDataTypeFieldUpdateOperationsInput | $Enums.WeatherDataType
+    provider?: StringFieldUpdateOperationsInput | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeatherLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    locationId?: StringFieldUpdateOperationsInput | string
+    temperature?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    humidity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataType?: EnumWeatherDataTypeFieldUpdateOperationsInput | $Enums.WeatherDataType
+    provider?: StringFieldUpdateOperationsInput | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TourismSiteCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutTourismSitesInput
+  }
+
+  export type TourismSiteUncheckedCreateInput = {
+    id?: string
+    locationId: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TourismSiteUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
+  }
+
+  export type TourismSiteUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    locationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TourismSiteCreateManyInput = {
+    id?: string
+    locationId: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TourismSiteUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TourismSiteUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    locationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserCreateInput = {
@@ -2560,6 +7348,18 @@ export namespace Prisma {
     updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type UuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -2573,13 +7373,6 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type EnumUserRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -2597,9 +7390,33 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
+  export type DecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type EnumOperationalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusFilter<$PrismaModel> | $Enums.OperationalStatus
   }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
@@ -2624,6 +7441,411 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type WeatherLogListRelationFilter = {
+    every?: WeatherLogWhereInput
+    some?: WeatherLogWhereInput
+    none?: WeatherLogWhereInput
+  }
+
+  export type TourismSiteListRelationFilter = {
+    every?: TourismSiteWhereInput
+    some?: TourismSiteWhereInput
+    none?: TourismSiteWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type WeatherLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TourismSiteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LocationCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    address?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    capacityLimit?: SortOrder
+    operationalStatus?: SortOrder
+    lastStatusUpdate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LocationAvgOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+    capacityLimit?: SortOrder
+  }
+
+  export type LocationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    address?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    capacityLimit?: SortOrder
+    operationalStatus?: SortOrder
+    lastStatusUpdate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LocationMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    address?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    capacityLimit?: SortOrder
+    operationalStatus?: SortOrder
+    lastStatusUpdate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LocationSumOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+    capacityLimit?: SortOrder
+  }
+
+  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type EnumOperationalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel> | $Enums.OperationalStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOperationalStatusFilter<$PrismaModel>
+    _max?: NestedEnumOperationalStatusFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type EnumWeatherDataTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherDataType | EnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherDataTypeFilter<$PrismaModel> | $Enums.WeatherDataType
+  }
+
+  export type LocationScalarRelationFilter = {
+    is?: LocationWhereInput
+    isNot?: LocationWhereInput
+  }
+
+  export type WeatherLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    temperature?: SortOrder
+    humidity?: SortOrder
+    windSpeed?: SortOrder
+    weatherCondition?: SortOrder
+    waveHeight?: SortOrder
+    recordedAt?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    dataType?: SortOrder
+    provider?: SortOrder
+    issuedAt?: SortOrder
+    validAt?: SortOrder
+    fetchedAt?: SortOrder
+  }
+
+  export type WeatherLogAvgOrderByAggregateInput = {
+    temperature?: SortOrder
+    humidity?: SortOrder
+    windSpeed?: SortOrder
+    waveHeight?: SortOrder
+  }
+
+  export type WeatherLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    temperature?: SortOrder
+    humidity?: SortOrder
+    windSpeed?: SortOrder
+    weatherCondition?: SortOrder
+    waveHeight?: SortOrder
+    recordedAt?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    dataType?: SortOrder
+    provider?: SortOrder
+    issuedAt?: SortOrder
+    validAt?: SortOrder
+    fetchedAt?: SortOrder
+  }
+
+  export type WeatherLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    temperature?: SortOrder
+    humidity?: SortOrder
+    windSpeed?: SortOrder
+    weatherCondition?: SortOrder
+    waveHeight?: SortOrder
+    recordedAt?: SortOrder
+    source?: SortOrder
+    createdAt?: SortOrder
+    dataType?: SortOrder
+    provider?: SortOrder
+    issuedAt?: SortOrder
+    validAt?: SortOrder
+    fetchedAt?: SortOrder
+  }
+
+  export type WeatherLogSumOrderByAggregateInput = {
+    temperature?: SortOrder
+    humidity?: SortOrder
+    windSpeed?: SortOrder
+    waveHeight?: SortOrder
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type EnumWeatherDataTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherDataType | EnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherDataTypeWithAggregatesFilter<$PrismaModel> | $Enums.WeatherDataType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
+    _max?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
+  }
+
+  export type EnumTourismStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTourismStatusFilter<$PrismaModel> | $Enums.TourismStatus
+  }
+
+  export type TourismSiteCountOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    address?: SortOrder
+    imageUrl?: SortOrder
+    status?: SortOrder
+    operationalStatus?: SortOrder
+    capacityLimit?: SortOrder
+    openingTime?: SortOrder
+    closingTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TourismSiteAvgOrderByAggregateInput = {
+    capacityLimit?: SortOrder
+  }
+
+  export type TourismSiteMaxOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    address?: SortOrder
+    imageUrl?: SortOrder
+    status?: SortOrder
+    operationalStatus?: SortOrder
+    capacityLimit?: SortOrder
+    openingTime?: SortOrder
+    closingTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TourismSiteMinOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    category?: SortOrder
+    address?: SortOrder
+    imageUrl?: SortOrder
+    status?: SortOrder
+    operationalStatus?: SortOrder
+    capacityLimit?: SortOrder
+    openingTime?: SortOrder
+    closingTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TourismSiteSumOrderByAggregateInput = {
+    capacityLimit?: SortOrder
+  }
+
+  export type EnumTourismStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTourismStatusWithAggregatesFilter<$PrismaModel> | $Enums.TourismStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTourismStatusFilter<$PrismaModel>
+    _max?: NestedEnumTourismStatusFilter<$PrismaModel>
+  }
+
+  export type EnumUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type UserNullableScalarRelationFilter = {
     is?: UserWhereInput | null
     isNot?: UserWhereInput | null
@@ -2633,11 +7855,6 @@ export namespace Prisma {
     every?: UserWhereInput
     some?: UserWhereInput
     none?: UserWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type UserOrderByRelationAggregateInput = {
@@ -2695,24 +7912,6 @@ export namespace Prisma {
     updatedBy?: SortOrder
   }
 
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
   export type EnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
     in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
@@ -2723,24 +7922,6 @@ export namespace Prisma {
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
   }
 
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type BoolWithAggregatesFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
@@ -2749,32 +7930,168 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  export type WeatherLogCreateNestedManyWithoutLocationInput = {
+    create?: XOR<WeatherLogCreateWithoutLocationInput, WeatherLogUncheckedCreateWithoutLocationInput> | WeatherLogCreateWithoutLocationInput[] | WeatherLogUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: WeatherLogCreateOrConnectWithoutLocationInput | WeatherLogCreateOrConnectWithoutLocationInput[]
+    createMany?: WeatherLogCreateManyLocationInputEnvelope
+    connect?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
   }
 
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
+  export type TourismSiteCreateNestedManyWithoutLocationInput = {
+    create?: XOR<TourismSiteCreateWithoutLocationInput, TourismSiteUncheckedCreateWithoutLocationInput> | TourismSiteCreateWithoutLocationInput[] | TourismSiteUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutLocationInput | TourismSiteCreateOrConnectWithoutLocationInput[]
+    createMany?: TourismSiteCreateManyLocationInputEnvelope
+    connect?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+  }
+
+  export type WeatherLogUncheckedCreateNestedManyWithoutLocationInput = {
+    create?: XOR<WeatherLogCreateWithoutLocationInput, WeatherLogUncheckedCreateWithoutLocationInput> | WeatherLogCreateWithoutLocationInput[] | WeatherLogUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: WeatherLogCreateOrConnectWithoutLocationInput | WeatherLogCreateOrConnectWithoutLocationInput[]
+    createMany?: WeatherLogCreateManyLocationInputEnvelope
+    connect?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+  }
+
+  export type TourismSiteUncheckedCreateNestedManyWithoutLocationInput = {
+    create?: XOR<TourismSiteCreateWithoutLocationInput, TourismSiteUncheckedCreateWithoutLocationInput> | TourismSiteCreateWithoutLocationInput[] | TourismSiteUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutLocationInput | TourismSiteCreateOrConnectWithoutLocationInput[]
+    createMany?: TourismSiteCreateManyLocationInputEnvelope
+    connect?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+  }
+
+  export type StringFieldUpdateOperationsInput = {
+    set?: string
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
+  export type DecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EnumOperationalStatusFieldUpdateOperationsInput = {
+    set?: $Enums.OperationalStatus
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type WeatherLogUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<WeatherLogCreateWithoutLocationInput, WeatherLogUncheckedCreateWithoutLocationInput> | WeatherLogCreateWithoutLocationInput[] | WeatherLogUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: WeatherLogCreateOrConnectWithoutLocationInput | WeatherLogCreateOrConnectWithoutLocationInput[]
+    upsert?: WeatherLogUpsertWithWhereUniqueWithoutLocationInput | WeatherLogUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: WeatherLogCreateManyLocationInputEnvelope
+    set?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    disconnect?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    delete?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    connect?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    update?: WeatherLogUpdateWithWhereUniqueWithoutLocationInput | WeatherLogUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: WeatherLogUpdateManyWithWhereWithoutLocationInput | WeatherLogUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: WeatherLogScalarWhereInput | WeatherLogScalarWhereInput[]
+  }
+
+  export type TourismSiteUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<TourismSiteCreateWithoutLocationInput, TourismSiteUncheckedCreateWithoutLocationInput> | TourismSiteCreateWithoutLocationInput[] | TourismSiteUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutLocationInput | TourismSiteCreateOrConnectWithoutLocationInput[]
+    upsert?: TourismSiteUpsertWithWhereUniqueWithoutLocationInput | TourismSiteUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: TourismSiteCreateManyLocationInputEnvelope
+    set?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    disconnect?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    delete?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    connect?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    update?: TourismSiteUpdateWithWhereUniqueWithoutLocationInput | TourismSiteUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: TourismSiteUpdateManyWithWhereWithoutLocationInput | TourismSiteUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: TourismSiteScalarWhereInput | TourismSiteScalarWhereInput[]
+  }
+
+  export type WeatherLogUncheckedUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<WeatherLogCreateWithoutLocationInput, WeatherLogUncheckedCreateWithoutLocationInput> | WeatherLogCreateWithoutLocationInput[] | WeatherLogUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: WeatherLogCreateOrConnectWithoutLocationInput | WeatherLogCreateOrConnectWithoutLocationInput[]
+    upsert?: WeatherLogUpsertWithWhereUniqueWithoutLocationInput | WeatherLogUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: WeatherLogCreateManyLocationInputEnvelope
+    set?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    disconnect?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    delete?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    connect?: WeatherLogWhereUniqueInput | WeatherLogWhereUniqueInput[]
+    update?: WeatherLogUpdateWithWhereUniqueWithoutLocationInput | WeatherLogUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: WeatherLogUpdateManyWithWhereWithoutLocationInput | WeatherLogUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: WeatherLogScalarWhereInput | WeatherLogScalarWhereInput[]
+  }
+
+  export type TourismSiteUncheckedUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<TourismSiteCreateWithoutLocationInput, TourismSiteUncheckedCreateWithoutLocationInput> | TourismSiteCreateWithoutLocationInput[] | TourismSiteUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutLocationInput | TourismSiteCreateOrConnectWithoutLocationInput[]
+    upsert?: TourismSiteUpsertWithWhereUniqueWithoutLocationInput | TourismSiteUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: TourismSiteCreateManyLocationInputEnvelope
+    set?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    disconnect?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    delete?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    connect?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
+    update?: TourismSiteUpdateWithWhereUniqueWithoutLocationInput | TourismSiteUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: TourismSiteUpdateManyWithWhereWithoutLocationInput | TourismSiteUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: TourismSiteScalarWhereInput | TourismSiteScalarWhereInput[]
+  }
+
+  export type LocationCreateNestedOneWithoutWeatherLogsInput = {
+    create?: XOR<LocationCreateWithoutWeatherLogsInput, LocationUncheckedCreateWithoutWeatherLogsInput>
+    connectOrCreate?: LocationCreateOrConnectWithoutWeatherLogsInput
+    connect?: LocationWhereUniqueInput
+  }
+
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type EnumWeatherDataTypeFieldUpdateOperationsInput = {
+    set?: $Enums.WeatherDataType
+  }
+
+  export type LocationUpdateOneRequiredWithoutWeatherLogsNestedInput = {
+    create?: XOR<LocationCreateWithoutWeatherLogsInput, LocationUncheckedCreateWithoutWeatherLogsInput>
+    connectOrCreate?: LocationCreateOrConnectWithoutWeatherLogsInput
+    upsert?: LocationUpsertWithoutWeatherLogsInput
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutWeatherLogsInput, LocationUpdateWithoutWeatherLogsInput>, LocationUncheckedUpdateWithoutWeatherLogsInput>
+  }
+
+  export type LocationCreateNestedOneWithoutTourismSitesInput = {
+    create?: XOR<LocationCreateWithoutTourismSitesInput, LocationUncheckedCreateWithoutTourismSitesInput>
+    connectOrCreate?: LocationCreateOrConnectWithoutTourismSitesInput
+    connect?: LocationWhereUniqueInput
+  }
+
+  export type EnumTourismStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TourismStatus
+  }
+
+  export type LocationUpdateOneRequiredWithoutTourismSitesNestedInput = {
+    create?: XOR<LocationCreateWithoutTourismSitesInput, LocationUncheckedCreateWithoutTourismSitesInput>
+    connectOrCreate?: LocationCreateOrConnectWithoutTourismSitesInput
+    upsert?: LocationUpsertWithoutTourismSitesInput
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutTourismSitesInput, LocationUpdateWithoutTourismSitesInput>, LocationUncheckedUpdateWithoutTourismSitesInput>
   }
 
   export type UserCreateNestedOneWithoutCreatedUsersInput = {
@@ -2817,28 +8134,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
   }
 
-  export type StringFieldUpdateOperationsInput = {
-    set?: string
-  }
-
   export type EnumUserRoleFieldUpdateOperationsInput = {
     set?: $Enums.UserRole
   }
 
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
-  }
-
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type UserUpdateOneWithoutCreatedUsersNestedInput = {
@@ -2917,6 +8218,17 @@ export namespace Prisma {
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
   }
 
+  export type NestedUuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -2929,13 +8241,6 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -2952,9 +8257,33 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
+  export type NestedDecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedEnumOperationalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusFilter<$PrismaModel> | $Enums.OperationalStatus
   }
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
@@ -2979,7 +8308,7 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
+  export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
     notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -2987,10 +8316,7 @@ export namespace Prisma {
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
     gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
@@ -3007,14 +8333,21 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type NestedEnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
+  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumUserRoleFilter<$PrismaModel>
-    _max?: NestedEnumUserRoleFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -3034,7 +8367,23 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
+  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -3042,15 +8391,33 @@ export namespace Prisma {
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel> | $Enums.OperationalStatus
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
+    _min?: NestedEnumOperationalStatusFilter<$PrismaModel>
+    _max?: NestedEnumOperationalStatusFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -3079,6 +8446,408 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type NestedEnumWeatherDataTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherDataType | EnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherDataTypeFilter<$PrismaModel> | $Enums.WeatherDataType
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWeatherDataTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherDataType | EnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherDataTypeWithAggregatesFilter<$PrismaModel> | $Enums.WeatherDataType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
+    _max?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTourismStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTourismStatusFilter<$PrismaModel> | $Enums.TourismStatus
+  }
+
+  export type NestedEnumTourismStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTourismStatusWithAggregatesFilter<$PrismaModel> | $Enums.TourismStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTourismStatusFilter<$PrismaModel>
+    _max?: NestedEnumTourismStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedEnumUserRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UserRole | EnumUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.UserRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumUserRoleFilter<$PrismaModel>
+    _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type WeatherLogCreateWithoutLocationInput = {
+    id?: string
+    temperature?: Decimal | DecimalJsLike | number | string | null
+    humidity?: Decimal | DecimalJsLike | number | string | null
+    windSpeed?: Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: string | null
+    waveHeight?: Decimal | DecimalJsLike | number | string | null
+    recordedAt: Date | string
+    source?: string | null
+    createdAt?: Date | string
+    dataType?: $Enums.WeatherDataType
+    provider: string
+    issuedAt?: Date | string | null
+    validAt?: Date | string | null
+    fetchedAt?: Date | string
+  }
+
+  export type WeatherLogUncheckedCreateWithoutLocationInput = {
+    id?: string
+    temperature?: Decimal | DecimalJsLike | number | string | null
+    humidity?: Decimal | DecimalJsLike | number | string | null
+    windSpeed?: Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: string | null
+    waveHeight?: Decimal | DecimalJsLike | number | string | null
+    recordedAt: Date | string
+    source?: string | null
+    createdAt?: Date | string
+    dataType?: $Enums.WeatherDataType
+    provider: string
+    issuedAt?: Date | string | null
+    validAt?: Date | string | null
+    fetchedAt?: Date | string
+  }
+
+  export type WeatherLogCreateOrConnectWithoutLocationInput = {
+    where: WeatherLogWhereUniqueInput
+    create: XOR<WeatherLogCreateWithoutLocationInput, WeatherLogUncheckedCreateWithoutLocationInput>
+  }
+
+  export type WeatherLogCreateManyLocationInputEnvelope = {
+    data: WeatherLogCreateManyLocationInput | WeatherLogCreateManyLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TourismSiteCreateWithoutLocationInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TourismSiteUncheckedCreateWithoutLocationInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TourismSiteCreateOrConnectWithoutLocationInput = {
+    where: TourismSiteWhereUniqueInput
+    create: XOR<TourismSiteCreateWithoutLocationInput, TourismSiteUncheckedCreateWithoutLocationInput>
+  }
+
+  export type TourismSiteCreateManyLocationInputEnvelope = {
+    data: TourismSiteCreateManyLocationInput | TourismSiteCreateManyLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WeatherLogUpsertWithWhereUniqueWithoutLocationInput = {
+    where: WeatherLogWhereUniqueInput
+    update: XOR<WeatherLogUpdateWithoutLocationInput, WeatherLogUncheckedUpdateWithoutLocationInput>
+    create: XOR<WeatherLogCreateWithoutLocationInput, WeatherLogUncheckedCreateWithoutLocationInput>
+  }
+
+  export type WeatherLogUpdateWithWhereUniqueWithoutLocationInput = {
+    where: WeatherLogWhereUniqueInput
+    data: XOR<WeatherLogUpdateWithoutLocationInput, WeatherLogUncheckedUpdateWithoutLocationInput>
+  }
+
+  export type WeatherLogUpdateManyWithWhereWithoutLocationInput = {
+    where: WeatherLogScalarWhereInput
+    data: XOR<WeatherLogUpdateManyMutationInput, WeatherLogUncheckedUpdateManyWithoutLocationInput>
+  }
+
+  export type WeatherLogScalarWhereInput = {
+    AND?: WeatherLogScalarWhereInput | WeatherLogScalarWhereInput[]
+    OR?: WeatherLogScalarWhereInput[]
+    NOT?: WeatherLogScalarWhereInput | WeatherLogScalarWhereInput[]
+    id?: UuidFilter<"WeatherLog"> | string
+    locationId?: UuidFilter<"WeatherLog"> | string
+    temperature?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    humidity?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: StringNullableFilter<"WeatherLog"> | string | null
+    waveHeight?: DecimalNullableFilter<"WeatherLog"> | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    source?: StringNullableFilter<"WeatherLog"> | string | null
+    createdAt?: DateTimeFilter<"WeatherLog"> | Date | string
+    dataType?: EnumWeatherDataTypeFilter<"WeatherLog"> | $Enums.WeatherDataType
+    provider?: StringFilter<"WeatherLog"> | string
+    issuedAt?: DateTimeNullableFilter<"WeatherLog"> | Date | string | null
+    validAt?: DateTimeNullableFilter<"WeatherLog"> | Date | string | null
+    fetchedAt?: DateTimeFilter<"WeatherLog"> | Date | string
+  }
+
+  export type TourismSiteUpsertWithWhereUniqueWithoutLocationInput = {
+    where: TourismSiteWhereUniqueInput
+    update: XOR<TourismSiteUpdateWithoutLocationInput, TourismSiteUncheckedUpdateWithoutLocationInput>
+    create: XOR<TourismSiteCreateWithoutLocationInput, TourismSiteUncheckedCreateWithoutLocationInput>
+  }
+
+  export type TourismSiteUpdateWithWhereUniqueWithoutLocationInput = {
+    where: TourismSiteWhereUniqueInput
+    data: XOR<TourismSiteUpdateWithoutLocationInput, TourismSiteUncheckedUpdateWithoutLocationInput>
+  }
+
+  export type TourismSiteUpdateManyWithWhereWithoutLocationInput = {
+    where: TourismSiteScalarWhereInput
+    data: XOR<TourismSiteUpdateManyMutationInput, TourismSiteUncheckedUpdateManyWithoutLocationInput>
+  }
+
+  export type TourismSiteScalarWhereInput = {
+    AND?: TourismSiteScalarWhereInput | TourismSiteScalarWhereInput[]
+    OR?: TourismSiteScalarWhereInput[]
+    NOT?: TourismSiteScalarWhereInput | TourismSiteScalarWhereInput[]
+    id?: UuidFilter<"TourismSite"> | string
+    locationId?: UuidFilter<"TourismSite"> | string
+    name?: StringFilter<"TourismSite"> | string
+    description?: StringNullableFilter<"TourismSite"> | string | null
+    category?: StringFilter<"TourismSite"> | string
+    address?: StringNullableFilter<"TourismSite"> | string | null
+    imageUrl?: StringNullableFilter<"TourismSite"> | string | null
+    status?: EnumTourismStatusFilter<"TourismSite"> | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFilter<"TourismSite"> | $Enums.OperationalStatus
+    capacityLimit?: IntNullableFilter<"TourismSite"> | number | null
+    openingTime?: DateTimeNullableFilter<"TourismSite"> | Date | string | null
+    closingTime?: DateTimeNullableFilter<"TourismSite"> | Date | string | null
+    createdAt?: DateTimeFilter<"TourismSite"> | Date | string
+    updatedAt?: DateTimeFilter<"TourismSite"> | Date | string
+  }
+
+  export type LocationCreateWithoutWeatherLogsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    address?: string | null
+    latitude: Decimal | DecimalJsLike | number | string
+    longitude: Decimal | DecimalJsLike | number | string
+    capacityLimit?: number | null
+    operationalStatus?: $Enums.OperationalStatus
+    lastStatusUpdate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tourismSites?: TourismSiteCreateNestedManyWithoutLocationInput
+  }
+
+  export type LocationUncheckedCreateWithoutWeatherLogsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    address?: string | null
+    latitude: Decimal | DecimalJsLike | number | string
+    longitude: Decimal | DecimalJsLike | number | string
+    capacityLimit?: number | null
+    operationalStatus?: $Enums.OperationalStatus
+    lastStatusUpdate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tourismSites?: TourismSiteUncheckedCreateNestedManyWithoutLocationInput
+  }
+
+  export type LocationCreateOrConnectWithoutWeatherLogsInput = {
+    where: LocationWhereUniqueInput
+    create: XOR<LocationCreateWithoutWeatherLogsInput, LocationUncheckedCreateWithoutWeatherLogsInput>
+  }
+
+  export type LocationUpsertWithoutWeatherLogsInput = {
+    update: XOR<LocationUpdateWithoutWeatherLogsInput, LocationUncheckedUpdateWithoutWeatherLogsInput>
+    create: XOR<LocationCreateWithoutWeatherLogsInput, LocationUncheckedCreateWithoutWeatherLogsInput>
+    where?: LocationWhereInput
+  }
+
+  export type LocationUpdateToOneWithWhereWithoutWeatherLogsInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutWeatherLogsInput, LocationUncheckedUpdateWithoutWeatherLogsInput>
+  }
+
+  export type LocationUpdateWithoutWeatherLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tourismSites?: TourismSiteUpdateManyWithoutLocationNestedInput
+  }
+
+  export type LocationUncheckedUpdateWithoutWeatherLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tourismSites?: TourismSiteUncheckedUpdateManyWithoutLocationNestedInput
+  }
+
+  export type LocationCreateWithoutTourismSitesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    address?: string | null
+    latitude: Decimal | DecimalJsLike | number | string
+    longitude: Decimal | DecimalJsLike | number | string
+    capacityLimit?: number | null
+    operationalStatus?: $Enums.OperationalStatus
+    lastStatusUpdate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    weatherLogs?: WeatherLogCreateNestedManyWithoutLocationInput
+  }
+
+  export type LocationUncheckedCreateWithoutTourismSitesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    address?: string | null
+    latitude: Decimal | DecimalJsLike | number | string
+    longitude: Decimal | DecimalJsLike | number | string
+    capacityLimit?: number | null
+    operationalStatus?: $Enums.OperationalStatus
+    lastStatusUpdate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    weatherLogs?: WeatherLogUncheckedCreateNestedManyWithoutLocationInput
+  }
+
+  export type LocationCreateOrConnectWithoutTourismSitesInput = {
+    where: LocationWhereUniqueInput
+    create: XOR<LocationCreateWithoutTourismSitesInput, LocationUncheckedCreateWithoutTourismSitesInput>
+  }
+
+  export type LocationUpsertWithoutTourismSitesInput = {
+    update: XOR<LocationUpdateWithoutTourismSitesInput, LocationUncheckedUpdateWithoutTourismSitesInput>
+    create: XOR<LocationCreateWithoutTourismSitesInput, LocationUncheckedCreateWithoutTourismSitesInput>
+    where?: LocationWhereInput
+  }
+
+  export type LocationUpdateToOneWithWhereWithoutTourismSitesInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutTourismSitesInput, LocationUncheckedUpdateWithoutTourismSitesInput>
+  }
+
+  export type LocationUpdateWithoutTourismSitesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    weatherLogs?: WeatherLogUpdateManyWithoutLocationNestedInput
+  }
+
+  export type LocationUncheckedUpdateWithoutTourismSitesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    weatherLogs?: WeatherLogUncheckedUpdateManyWithoutLocationNestedInput
   }
 
   export type UserCreateWithoutCreatedUsersInput = {
@@ -3399,6 +9168,138 @@ export namespace Prisma {
   export type UserUpdateManyWithWhereWithoutUpdaterInput = {
     where: UserScalarWhereInput
     data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutUpdaterInput>
+  }
+
+  export type WeatherLogCreateManyLocationInput = {
+    id?: string
+    temperature?: Decimal | DecimalJsLike | number | string | null
+    humidity?: Decimal | DecimalJsLike | number | string | null
+    windSpeed?: Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: string | null
+    waveHeight?: Decimal | DecimalJsLike | number | string | null
+    recordedAt: Date | string
+    source?: string | null
+    createdAt?: Date | string
+    dataType?: $Enums.WeatherDataType
+    provider: string
+    issuedAt?: Date | string | null
+    validAt?: Date | string | null
+    fetchedAt?: Date | string
+  }
+
+  export type TourismSiteCreateManyLocationInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WeatherLogUpdateWithoutLocationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    temperature?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    humidity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataType?: EnumWeatherDataTypeFieldUpdateOperationsInput | $Enums.WeatherDataType
+    provider?: StringFieldUpdateOperationsInput | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeatherLogUncheckedUpdateWithoutLocationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    temperature?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    humidity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataType?: EnumWeatherDataTypeFieldUpdateOperationsInput | $Enums.WeatherDataType
+    provider?: StringFieldUpdateOperationsInput | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WeatherLogUncheckedUpdateManyWithoutLocationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    temperature?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    humidity?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    windSpeed?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weatherCondition?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataType?: EnumWeatherDataTypeFieldUpdateOperationsInput | $Enums.WeatherDataType
+    provider?: StringFieldUpdateOperationsInput | string
+    issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TourismSiteUpdateWithoutLocationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TourismSiteUncheckedUpdateWithoutLocationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TourismSiteUncheckedUpdateManyWithoutLocationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserCreateManyCreatorInput = {

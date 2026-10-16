@@ -121,6 +121,55 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.LocationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  address: 'address',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  capacityLimit: 'capacityLimit',
+  operationalStatus: 'operationalStatus',
+  lastStatusUpdate: 'lastStatusUpdate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WeatherLogScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  temperature: 'temperature',
+  humidity: 'humidity',
+  windSpeed: 'windSpeed',
+  weatherCondition: 'weatherCondition',
+  waveHeight: 'waveHeight',
+  recordedAt: 'recordedAt',
+  source: 'source',
+  createdAt: 'createdAt',
+  dataType: 'dataType',
+  provider: 'provider',
+  issuedAt: 'issuedAt',
+  validAt: 'validAt',
+  fetchedAt: 'fetchedAt'
+};
+
+exports.Prisma.TourismSiteScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  name: 'name',
+  description: 'description',
+  category: 'category',
+  address: 'address',
+  imageUrl: 'imageUrl',
+  status: 'status',
+  operationalStatus: 'operationalStatus',
+  capacityLimit: 'capacityLimit',
+  openingTime: 'openingTime',
+  closingTime: 'closingTime',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   role: 'role',
@@ -152,6 +201,23 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.OperationalStatus = exports.$Enums.OperationalStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  MAINTENANCE: 'MAINTENANCE'
+};
+
+exports.WeatherDataType = exports.$Enums.WeatherDataType = {
+  FORECAST: 'FORECAST',
+  HISTORICAL: 'HISTORICAL'
+};
+
+exports.TourismStatus = exports.$Enums.TourismStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+};
+
 exports.UserRole = exports.$Enums.UserRole = {
   ADMIN: 'ADMIN',
   GUIDE: 'GUIDE',
@@ -159,6 +225,9 @@ exports.UserRole = exports.$Enums.UserRole = {
 };
 
 exports.Prisma.ModelName = {
+  Location: 'Location',
+  WeatherLog: 'WeatherLog',
+  TourismSite: 'TourismSite',
   User: 'User'
 };
 

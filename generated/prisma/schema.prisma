@@ -1,3 +1,95 @@
+enum OperationalStatus {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+}
+
+enum WeatherDataType {
+  FORECAST
+  HISTORICAL
+}
+
+model Location {
+  id                String            @id @default(uuid()) @db.Uuid
+  name              String            @db.VarChar(150)
+  description       String?           @db.Text
+  address           String?           @db.Text
+  latitude          Decimal           @db.Decimal(10, 7)
+  longitude         Decimal           @db.Decimal(10, 7)
+  capacityLimit     Int?              @map("capacity_limit")
+  operationalStatus OperationalStatus @default(ACTIVE) @map("operational_status")
+  lastStatusUpdate  DateTime?         @map("last_status_update") @db.Timestamptz
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+
+  weatherLogs  WeatherLog[]
+  tourismSites TourismSite[]
+
+  @@map("locations")
+}
+
+model WeatherLog {
+  id               String          @id @default(uuid()) @db.Uuid
+  locationId       String          @map("location_id") @db.Uuid
+  temperature      Decimal?        @db.Decimal(5, 2)
+  humidity         Decimal?        @db.Decimal(5, 2)
+  windSpeed        Decimal?        @map("wind_speed") @db.Decimal(6, 2)
+  weatherCondition String?         @map("weather_condition") @db.VarChar(100)
+  waveHeight       Decimal?        @map("wave_height") @db.Decimal(5, 2)
+  recordedAt       DateTime        @map("recorded_at") @db.Timestamptz
+  source           String?         @db.VarChar(100)
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  dataType         WeatherDataType @default(HISTORICAL) @map("data_type")
+  provider         String          @db.VarChar(100)
+  issuedAt         DateTime?       @map("issued_at") @db.Timestamptz
+  validAt          DateTime?       @map("valid_at") @db.Timestamptz
+  fetchedAt        DateTime        @default(now()) @map("fetched_at") @db.Timestamptz
+
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@index([locationId, recordedAt])
+  @@map("weather_logs")
+}
+
+enum TourismStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+
+  @@map("tourism_status")
+}
+
+model TourismSite {
+  id String @id @default(uuid()) @db.Uuid
+
+  locationId String @map("location_id") @db.Uuid
+
+  name        String  @db.VarChar(150)
+  description String? @db.Text
+  category    String  @db.VarChar(100)
+  address     String? @db.Text
+  imageUrl    String? @map("image_url") @db.Text
+
+  status            TourismStatus     @default(DRAFT)
+  operationalStatus OperationalStatus @default(ACTIVE) @map("operational_status")
+
+  capacityLimit Int? @map("capacity_limit")
+
+  openingTime DateTime? @map("opening_time") @db.Time
+  closingTime DateTime? @map("closing_time") @db.Time
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  location Location @relation(fields: [locationId], references: [id])
+
+  @@index([locationId])
+  @@index([status])
+  @@index([operationalStatus])
+  @@map("tourismsite")
+}
+
 enum UserRole {
   ADMIN
   GUIDE
