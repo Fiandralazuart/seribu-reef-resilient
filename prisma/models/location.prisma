@@ -1,52 +1,52 @@
-enum OperationalStatus {
-  ACTIVE
-  INACTIVE
-  MAINTENANCE
-}
+	enum OperationalStatus {
+	ACTIVE
+	INACTIVE
+	MAINTENANCE
+	}
 
-enum WeatherDataType {
-  FORECAST
-  HISTORICAL
-}
+	enum WeatherDataType {
+	FORECAST
+	HISTORICAL
+	}
 
-model Location {
-  id                String            @id @default(uuid()) @db.Uuid
-  name              String            @db.VarChar(150)
-  description       String?           @db.Text
-  address           String?           @db.Text
-  latitude          Decimal           @db.Decimal(10, 7)
-  longitude         Decimal           @db.Decimal(10, 7)
-  capacityLimit     Int?              @map("capacity_limit")
-  operationalStatus OperationalStatus @default(ACTIVE) @map("operational_status")
-  lastStatusUpdate  DateTime?         @map("last_status_update") @db.Timestamptz
-  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+	model Location {
+	id                String            @id @default(uuid()) @db.Uuid
+	name              String            @db.VarChar(150)
+	description       String?           @db.Text
+	address           String?           @db.Text
+	latitude          Decimal           @db.Decimal(10, 7)
+	longitude         Decimal           @db.Decimal(10, 7)
+	capacityLimit     Int?              @map("capacity_limit")
+	operationalStatus OperationalStatus @default(ACTIVE) @map("operational_status")
+	lastStatusUpdate  DateTime?         @map("last_status_update") @db.Timestamptz
+	createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
+	updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz
 
-  weatherLogs       WeatherLog[]
-  tourismSites      TourismSite[]
+	weatherLogs       WeatherLog[]
+	tourismSites      TourismSite[]
 
-  @@map("locations")
-}
+	@@map("locations")
+	}
 
-model WeatherLog {
-  id               String           @id @default(uuid()) @db.Uuid
-  locationId       String           @map("location_id") @db.Uuid
-  temperature      Decimal?         @db.Decimal(5, 2)
-  humidity         Decimal?         @db.Decimal(5, 2)
-  windSpeed        Decimal?         @map("wind_speed") @db.Decimal(6, 2)
-  weatherCondition String?          @map("weather_condition") @db.VarChar(100)
-  waveHeight       Decimal?         @map("wave_height") @db.Decimal(5, 2)
-  recordedAt       DateTime         @map("recorded_at") @db.Timestamptz
-  source           String?          @db.VarChar(100)
-  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz
-  dataType         WeatherDataType  @default(HISTORICAL) @map("data_type")
-  provider         String           @db.VarChar(100)
-  issuedAt         DateTime?        @map("issued_at") @db.Timestamptz
-  validAt          DateTime?        @map("valid_at") @db.Timestamptz
-  fetchedAt        DateTime         @default(now()) @map("fetched_at") @db.Timestamptz
+	model WeatherLog {
+	id               String           @id @default(uuid()) @db.Uuid
+	locationId       String           @map("location_id") @db.Uuid
+	temperature      Decimal?         @db.Decimal(5, 2)
+	humidity         Decimal?         @db.Decimal(5, 2)
+	windSpeed        Decimal?         @map("wind_speed") @db.Decimal(6, 2)
+	weatherCondition String?          @map("weather_condition") @db.VarChar(100)
+	waveHeight       Decimal?         @map("wave_height") @db.Decimal(5, 2)
+	recordedAt       DateTime         @map("recorded_at") @db.Timestamptz
+	source           String?          @db.VarChar(100)
+	createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz
+	dataType         WeatherDataType  @default(HISTORICAL) @map("data_type")
+	provider         String           @db.VarChar(100)
+	issuedAt         DateTime?        @map("issued_at") @db.Timestamptz
+	validAt          DateTime?        @map("valid_at") @db.Timestamptz
+	fetchedAt        DateTime         @default(now()) @map("fetched_at") @db.Timestamptz
 
-  location         Location         @relation(fields: [locationId], references: [id], onDelete: Cascade)
+	location         Location         @relation(fields: [locationId], references: [id], onDelete: Cascade)
 
-  @@index([locationId, recordedAt])
-  @@map("weather_logs")
-}
+	@@index([locationId, recordedAt])
+	@@map("weather_logs")
+	}

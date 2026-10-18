@@ -12,7 +12,7 @@ type activationParams = {
 	token: string;
 };
 
-const USER_OMIT = {
+export const USER_OMIT = {
 	password: true,
 } as const;
 
