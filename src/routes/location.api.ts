@@ -1,17 +1,17 @@
 import express from "express";
-import sitesController from "../controller/sites.controller";
 import locationController from "../controller/location.controller";
+import authMiddleware from "../middleware/auth.middleware";
 
 const router = express.Router();
 
 router
 	.route("/location")
 	.get(locationController.getAllLocations)
-	.post(locationController.createLocation);
+	.post(authMiddleware, locationController.createLocation);
 router
 	.route("/location/:id")
-	.put(locationController.updateLocation)
+	.put(authMiddleware, locationController.updateLocation)
 	.get(locationController.getLocationById)
-	.delete(locationController.deleteLocation);
+	.delete(authMiddleware, locationController.deleteLocation);
 
 export default router;

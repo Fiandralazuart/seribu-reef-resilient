@@ -6,13 +6,13 @@ const router = express.Router();
 
 router
 	.route("/user")
-	.get(userController.findUser)
+	.get(authMiddleware, userController.findUser)
 	.post(authMiddleware, userController.createUser);
 router
 	.route("/user/:id")
-	.put(userController.updateUser)
-	.get(userController.findUserById)
-	.delete(userController.delete);
+	.put(authMiddleware, userController.updateUser)
+	.get(authMiddleware, userController.findUserById)
+	.delete(authMiddleware, userController.delete);
 
 export default router;
 

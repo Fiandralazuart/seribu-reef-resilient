@@ -18,8 +18,6 @@ export default {
                     address: data.address,
                     latitude: data.latitude,
                     longitude: data.longitude,
-                    capacityLimit: data.capacityLimit,
-                    operationalStatus: data.operationalStatus,
                 },
             });
 
@@ -195,16 +193,7 @@ export default {
             if (data.longitude !== undefined) {
                 updateData.longitude = data.longitude;
             }
-
-            if (data.capacityLimit !== undefined) {
-                updateData.capacityLimit = data.capacityLimit;
-            }
-
-            if (data.operationalStatus !== undefined) {
-                updateData.operationalStatus = data.operationalStatus;
-                updateData.lastStatusUpdate = new Date();
-            }
-
+			
             const result = await prisma.location.update({
                 where: {
                     id,

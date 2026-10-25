@@ -3,6 +3,7 @@ import z from "zod";
 const locationFields = {
     name: z
         .string()
+        .trim()
         .min(1, "Nama lokasi wajib diisi")
         .max(150, "Nama lokasi maksimal 150 karakter"),
 
@@ -19,17 +20,6 @@ const locationFields = {
         .number()
         .min(-180, "Longitude minimal -180")
         .max(180, "Longitude maksimal 180"),
-
-    capacityLimit: z
-        .number()
-        .int("Kapasitas harus berupa bilangan bulat")
-        .positive("Kapasitas harus lebih dari 0")
-        .nullable()
-        .optional(),
-
-    operationalStatus: z
-        .enum(["ACTIVE", "INACTIVE", "MAINTENANCE"])
-        .optional(),
 };
 
 // Validasi untuk membuat lokasi
