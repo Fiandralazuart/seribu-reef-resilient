@@ -123,16 +123,13 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 
 exports.Prisma.LocationScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  description: 'description',
   address: 'address',
   latitude: 'latitude',
   longitude: 'longitude',
-  capacityLimit: 'capacityLimit',
-  operationalStatus: 'operationalStatus',
-  lastStatusUpdate: 'lastStatusUpdate',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  bmkgAreaCode: 'bmkgAreaCode',
+  bmkgMarineCode: 'bmkgMarineCode'
 };
 
 exports.Prisma.WeatherLogScalarFieldEnum = {
@@ -151,6 +148,18 @@ exports.Prisma.WeatherLogScalarFieldEnum = {
   issuedAt: 'issuedAt',
   validAt: 'validAt',
   fetchedAt: 'fetchedAt'
+};
+
+exports.Prisma.BMKGAreaScalarFieldEnum = {
+  id: 'id',
+  adm1: 'adm1',
+  adm2: 'adm2',
+  adm3: 'adm3',
+  adm4: 'adm4',
+  province: 'province',
+  regency: 'regency',
+  district: 'district',
+  village: 'village'
 };
 
 exports.Prisma.TourismSiteScalarFieldEnum = {
@@ -201,12 +210,6 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.OperationalStatus = exports.$Enums.OperationalStatus = {
-  ACTIVE: 'ACTIVE',
-  INACTIVE: 'INACTIVE',
-  MAINTENANCE: 'MAINTENANCE'
-};
-
 exports.WeatherDataType = exports.$Enums.WeatherDataType = {
   FORECAST: 'FORECAST',
   HISTORICAL: 'HISTORICAL'
@@ -218,6 +221,12 @@ exports.TourismStatus = exports.$Enums.TourismStatus = {
   ARCHIVED: 'ARCHIVED'
 };
 
+exports.OperationalStatus = exports.$Enums.OperationalStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  MAINTENANCE: 'MAINTENANCE'
+};
+
 exports.UserRole = exports.$Enums.UserRole = {
   ADMIN: 'ADMIN',
   GUIDE: 'GUIDE',
@@ -227,6 +236,7 @@ exports.UserRole = exports.$Enums.UserRole = {
 exports.Prisma.ModelName = {
   Location: 'Location',
   WeatherLog: 'WeatherLog',
+  BMKGArea: 'BMKGArea',
   TourismSite: 'TourismSite',
   User: 'User'
 };

@@ -9,74 +9,65 @@ import { prisma } from "../utils/prisma";
 import { Prisma } from "../../generated/prisma";
 
 export default {
-    async createSites(req: IReqUser, res: Response) {
-        try {
-            const io = req.app.get("io");
-            const validation = createTourismSiteSchema.safeParse(req.body);
+	async createSites(req: IReqUser, res: Response) {
+		try {
+			const io = req.app.get("io");
+			const validation = createTourismSiteSchema.safeParse(req.body);
 
-            if (!validation.success) {
-                return res.status(400).json({
-                    message: "Validation failed",
-                    errors: validation.error.issues,
-                });
-            }
+			if (!validation.success) {
+				return res.status(400).json({
+					message: "Validation failed",
+					errors: validation.error.issues,
+				});
+			}
 
-            const data = validation.data;
+			const data = validation.data;
 
-            const normalizeTime = (
-                value: string | null | undefined,
-            ) => {
-                if (!value) return null;
+			const normalizeTime = (value: string | null | undefined) => {
+				if (!value) return null;
 
-                const normalized =
-                    value.length === 5 ? `${value}:00` : value;
+				const normalized = value.length === 5 ? `${value}:00` : value;
 
-                return new Date(`1970-01-01T${normalized}Z`);
-            };
+				return new Date(`1970-01-01T${normalized}Z`);
+			};
 
-            const result = await prisma.$transaction(async (tx) => {
-                const location = await tx.location.create({
-                    data: {
-                        name: data.name,
-                        description: data.description ?? null,
-                        address: data.address ?? null,
-                        latitude: data.latitude,
-                        longitude: data.longitude,
-                    },
-                });
+			const result = await prisma.$transaction(async (tx) => {
+				const location = await tx.location.create({
+					data: {
+						address: data.address ?? null,
+						latitude: data.latitude,
+						longitude: data.longitude,
+					},
+				});
 
-                const tourismSite = await tx.tourismSite.create({
-                    data: {
-                        locationId: location.id,
-                        name: data.name,
-                        category: data.category,
-                        description: data.description ?? null,
-                        imageUrl: data.imageUrl ?? null,
-                        status: data.status,
-                        operationalStatus: data.operationalStatus,
-                        capacityLimit: data.capacityLimit ?? null,
-                        openingTime: normalizeTime(data.openingTime),
-                        closingTime: normalizeTime(data.closingTime),
-                    },
-                    include: {
-                        location: true,
-                    },
-                });
+				const tourismSite = await tx.tourismSite.create({
+					data: {
+						locationId: location.id,
+						name: data.name,
+						category: data.category,
+						description: data.description ?? null,
+						imageUrl: data.imageUrl ?? null,
+						status: data.status,
+						operationalStatus: data.operationalStatus,
+						capacityLimit: data.capacityLimit ?? null,
+						openingTime: normalizeTime(data.openingTime),
+						closingTime: normalizeTime(data.closingTime),
+					},
+					include: {
+						location: true,
+					},
+				});
 
-                return tourismSite;
-            });
+				return tourismSite;
+			});
 
-            io.emit("tourismSiteCreated", result);
+			io.emit("tourismSiteCreated", result);
 
-            return response.created(res, result);
-        } catch (error) {
-            return response.error(
-                res,
-                error,
-                "Failed to create tourism site",
-            );
-        }
-    },
+			return response.created(res, result);
+		} catch (error) {
+			return response.error(res, error, "Failed to create tourism site");
+		}
+	},
 	async getAllSites(req: IReqUser, res: Response) {
 		try {
 			const io = req.app.get("io");
@@ -237,26 +228,6 @@ export default {
 					locationData.longitude = data.longitude;
 				}
 
-				if (data.name !== undefined) {
-					locationData.name = data.name;
-				}
-
-				if (data.description !== undefined) {
-					locationData.description = data.description;
-				}
-
-				if (data.address !== undefined) {
-					locationData.address = data.address;
-				}
-
-				if (data.capacityLimit !== undefined) {
-					locationData.capacityLimit = data.capacityLimit;
-				}
-
-				if (data.operationalStatus !== undefined) {
-					locationData.operationalStatus = data.operationalStatus;
-				}
-
 				if (Object.keys(locationData).length > 0) {
 					await tx.location.update({
 						where: { id: existingSite.locationId },
@@ -286,18 +257,46 @@ export default {
 		try {
 			const io = req.app.get("io");
 			const { id } = req.params;
-			if (!id || Array.isArray(id)) return response.notFound(res, "Invalid ID");
 
-			const result = await prisma.tourismSite.delete({
-				where: {
-					id,
-				},
+			if (!id || Array.isArray(id)) {
+				return response.notFound(res, "Invalid ID");
+			}
+
+			const result = await prisma.$transaction(async (tx) => {
+				const tourismSite = await tx.tourismSite.findUnique({
+					where: { id },
+					select: {
+						id: true,
+						locationId: true,
+					},
+				});
+
+				if (!tourismSite) {
+					throw new Error("Tourism site not found");
+				}
+
+				const deletedSite = await tx.tourismSite.delete({
+					where: { id },
+				});
+
+				await tx.location.delete({
+					where: {
+						id: tourismSite.locationId,
+					},
+				});
+
+				return deletedSite;
 			});
 
 			io.emit("deleteSites", result);
-			return response.success(res, result, "Success delete one sites");
+
+			return response.success(
+				res,
+				result,
+				"Successfully deleted tourism site and location",
+			);
 		} catch (error) {
-			response.error(res, error, "Failed to");
+			return response.error(res, error, "Failed to delete tourism site");
 		}
 	},
 };

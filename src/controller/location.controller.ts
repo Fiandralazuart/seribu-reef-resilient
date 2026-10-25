@@ -13,8 +13,6 @@ export default {
 
             const result = await prisma.location.create({
                 data: {
-                    name: data.name,
-                    description: data.description,
                     address: data.address,
                     latitude: data.latitude,
                     longitude: data.longitude,
@@ -61,34 +59,12 @@ export default {
             if (search) {
                 where.OR = [
                     {
-                        name: {
-                            contains: search,
-                            mode: "insensitive",
-                        },
-                    },
-                    {
                         address: {
                             contains: search,
                             mode: "insensitive",
                         },
                     },
-                    {
-                        description: {
-                            contains: search,
-                            mode: "insensitive",
-                        },
-                    },
                 ];
-            }
-
-            if (
-                typeof req.query.operationalStatus === "string"
-            ) {
-                where.operationalStatus =
-                    req.query.operationalStatus as
-                        | "ACTIVE"
-                        | "INACTIVE"
-                        | "MAINTENANCE";
             }
 
             const [data, totalData] = await Promise.all([
@@ -174,14 +150,6 @@ export default {
 
             const updateData: Prisma.LocationUpdateInput = {};
 
-            if (data.name !== undefined) {
-                updateData.name = data.name;
-            }
-
-            if (data.description !== undefined) {
-                updateData.description = data.description;
-            }
-
             if (data.address !== undefined) {
                 updateData.address = data.address;
             }
@@ -193,7 +161,7 @@ export default {
             if (data.longitude !== undefined) {
                 updateData.longitude = data.longitude;
             }
-			
+
             const result = await prisma.location.update({
                 where: {
                     id,

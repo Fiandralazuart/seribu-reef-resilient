@@ -24,6 +24,11 @@ export type Location = $Result.DefaultSelection<Prisma.$LocationPayload>
  */
 export type WeatherLog = $Result.DefaultSelection<Prisma.$WeatherLogPayload>
 /**
+ * Model BMKGArea
+ * 
+ */
+export type BMKGArea = $Result.DefaultSelection<Prisma.$BMKGAreaPayload>
+/**
  * Model TourismSite
  * 
  */
@@ -227,6 +232,16 @@ export class PrismaClient<
     * ```
     */
   get weatherLog(): Prisma.WeatherLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bMKGArea`: Exposes CRUD operations for the **BMKGArea** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BMKGAreas
+    * const bMKGAreas = await prisma.bMKGArea.findMany()
+    * ```
+    */
+  get bMKGArea(): Prisma.BMKGAreaDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.tourismSite`: Exposes CRUD operations for the **TourismSite** model.
@@ -690,6 +705,7 @@ export namespace Prisma {
   export const ModelName: {
     Location: 'Location',
     WeatherLog: 'WeatherLog',
+    BMKGArea: 'BMKGArea',
     TourismSite: 'TourismSite',
     User: 'User'
   };
@@ -710,7 +726,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "location" | "weatherLog" | "tourismSite" | "user"
+      modelProps: "location" | "weatherLog" | "bMKGArea" | "tourismSite" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -859,6 +875,80 @@ export namespace Prisma {
           count: {
             args: Prisma.WeatherLogCountArgs<ExtArgs>
             result: $Utils.Optional<WeatherLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      BMKGArea: {
+        payload: Prisma.$BMKGAreaPayload<ExtArgs>
+        fields: Prisma.BMKGAreaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BMKGAreaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BMKGAreaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>
+          }
+          findFirst: {
+            args: Prisma.BMKGAreaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BMKGAreaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>
+          }
+          findMany: {
+            args: Prisma.BMKGAreaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>[]
+          }
+          create: {
+            args: Prisma.BMKGAreaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>
+          }
+          createMany: {
+            args: Prisma.BMKGAreaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BMKGAreaCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>[]
+          }
+          delete: {
+            args: Prisma.BMKGAreaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>
+          }
+          update: {
+            args: Prisma.BMKGAreaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>
+          }
+          deleteMany: {
+            args: Prisma.BMKGAreaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BMKGAreaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BMKGAreaUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>[]
+          }
+          upsert: {
+            args: Prisma.BMKGAreaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BMKGAreaPayload>
+          }
+          aggregate: {
+            args: Prisma.BMKGAreaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBMKGArea>
+          }
+          groupBy: {
+            args: Prisma.BMKGAreaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BMKGAreaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BMKGAreaCountArgs<ExtArgs>
+            result: $Utils.Optional<BMKGAreaCountAggregateOutputType> | number
           }
         }
       }
@@ -1108,6 +1198,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     location?: LocationOmit
     weatherLog?: WeatherLogOmit
+    bMKGArea?: BMKGAreaOmit
     tourismSite?: TourismSiteOmit
     user?: UserOmit
   }
@@ -1284,55 +1375,44 @@ export namespace Prisma {
   export type LocationAvgAggregateOutputType = {
     latitude: Decimal | null
     longitude: Decimal | null
-    capacityLimit: number | null
   }
 
   export type LocationSumAggregateOutputType = {
     latitude: Decimal | null
     longitude: Decimal | null
-    capacityLimit: number | null
   }
 
   export type LocationMinAggregateOutputType = {
     id: string | null
-    name: string | null
-    description: string | null
     address: string | null
     latitude: Decimal | null
     longitude: Decimal | null
-    capacityLimit: number | null
-    operationalStatus: $Enums.OperationalStatus | null
-    lastStatusUpdate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    bmkgAreaCode: string | null
+    bmkgMarineCode: string | null
   }
 
   export type LocationMaxAggregateOutputType = {
     id: string | null
-    name: string | null
-    description: string | null
     address: string | null
     latitude: Decimal | null
     longitude: Decimal | null
-    capacityLimit: number | null
-    operationalStatus: $Enums.OperationalStatus | null
-    lastStatusUpdate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    bmkgAreaCode: string | null
+    bmkgMarineCode: string | null
   }
 
   export type LocationCountAggregateOutputType = {
     id: number
-    name: number
-    description: number
     address: number
     latitude: number
     longitude: number
-    capacityLimit: number
-    operationalStatus: number
-    lastStatusUpdate: number
     createdAt: number
     updatedAt: number
+    bmkgAreaCode: number
+    bmkgMarineCode: number
     _all: number
   }
 
@@ -1340,55 +1420,44 @@ export namespace Prisma {
   export type LocationAvgAggregateInputType = {
     latitude?: true
     longitude?: true
-    capacityLimit?: true
   }
 
   export type LocationSumAggregateInputType = {
     latitude?: true
     longitude?: true
-    capacityLimit?: true
   }
 
   export type LocationMinAggregateInputType = {
     id?: true
-    name?: true
-    description?: true
     address?: true
     latitude?: true
     longitude?: true
-    capacityLimit?: true
-    operationalStatus?: true
-    lastStatusUpdate?: true
     createdAt?: true
     updatedAt?: true
+    bmkgAreaCode?: true
+    bmkgMarineCode?: true
   }
 
   export type LocationMaxAggregateInputType = {
     id?: true
-    name?: true
-    description?: true
     address?: true
     latitude?: true
     longitude?: true
-    capacityLimit?: true
-    operationalStatus?: true
-    lastStatusUpdate?: true
     createdAt?: true
     updatedAt?: true
+    bmkgAreaCode?: true
+    bmkgMarineCode?: true
   }
 
   export type LocationCountAggregateInputType = {
     id?: true
-    name?: true
-    description?: true
     address?: true
     latitude?: true
     longitude?: true
-    capacityLimit?: true
-    operationalStatus?: true
-    lastStatusUpdate?: true
     createdAt?: true
     updatedAt?: true
+    bmkgAreaCode?: true
+    bmkgMarineCode?: true
     _all?: true
   }
 
@@ -1480,16 +1549,13 @@ export namespace Prisma {
 
   export type LocationGroupByOutputType = {
     id: string
-    name: string
-    description: string | null
     address: string | null
     latitude: Decimal
     longitude: Decimal
-    capacityLimit: number | null
-    operationalStatus: $Enums.OperationalStatus
-    lastStatusUpdate: Date | null
     createdAt: Date
     updatedAt: Date
+    bmkgAreaCode: string | null
+    bmkgMarineCode: string | null
     _count: LocationCountAggregateOutputType | null
     _avg: LocationAvgAggregateOutputType | null
     _sum: LocationSumAggregateOutputType | null
@@ -1513,16 +1579,13 @@ export namespace Prisma {
 
   export type LocationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    name?: boolean
-    description?: boolean
     address?: boolean
     latitude?: boolean
     longitude?: boolean
-    capacityLimit?: boolean
-    operationalStatus?: boolean
-    lastStatusUpdate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    bmkgAreaCode?: boolean
+    bmkgMarineCode?: boolean
     weatherLogs?: boolean | Location$weatherLogsArgs<ExtArgs>
     tourismSites?: boolean | Location$tourismSitesArgs<ExtArgs>
     _count?: boolean | LocationCountOutputTypeDefaultArgs<ExtArgs>
@@ -1530,47 +1593,38 @@ export namespace Prisma {
 
   export type LocationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    name?: boolean
-    description?: boolean
     address?: boolean
     latitude?: boolean
     longitude?: boolean
-    capacityLimit?: boolean
-    operationalStatus?: boolean
-    lastStatusUpdate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    bmkgAreaCode?: boolean
+    bmkgMarineCode?: boolean
   }, ExtArgs["result"]["location"]>
 
   export type LocationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    name?: boolean
-    description?: boolean
     address?: boolean
     latitude?: boolean
     longitude?: boolean
-    capacityLimit?: boolean
-    operationalStatus?: boolean
-    lastStatusUpdate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    bmkgAreaCode?: boolean
+    bmkgMarineCode?: boolean
   }, ExtArgs["result"]["location"]>
 
   export type LocationSelectScalar = {
     id?: boolean
-    name?: boolean
-    description?: boolean
     address?: boolean
     latitude?: boolean
     longitude?: boolean
-    capacityLimit?: boolean
-    operationalStatus?: boolean
-    lastStatusUpdate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    bmkgAreaCode?: boolean
+    bmkgMarineCode?: boolean
   }
 
-  export type LocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "address" | "latitude" | "longitude" | "capacityLimit" | "operationalStatus" | "lastStatusUpdate" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+  export type LocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "address" | "latitude" | "longitude" | "createdAt" | "updatedAt" | "bmkgAreaCode" | "bmkgMarineCode", ExtArgs["result"]["location"]>
   export type LocationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     weatherLogs?: boolean | Location$weatherLogsArgs<ExtArgs>
     tourismSites?: boolean | Location$tourismSitesArgs<ExtArgs>
@@ -1587,16 +1641,13 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      name: string
-      description: string | null
       address: string | null
       latitude: Prisma.Decimal
       longitude: Prisma.Decimal
-      capacityLimit: number | null
-      operationalStatus: $Enums.OperationalStatus
-      lastStatusUpdate: Date | null
       createdAt: Date
       updatedAt: Date
+      bmkgAreaCode: string | null
+      bmkgMarineCode: string | null
     }, ExtArgs["result"]["location"]>
     composites: {}
   }
@@ -2023,16 +2074,13 @@ export namespace Prisma {
    */
   interface LocationFieldRefs {
     readonly id: FieldRef<"Location", 'String'>
-    readonly name: FieldRef<"Location", 'String'>
-    readonly description: FieldRef<"Location", 'String'>
     readonly address: FieldRef<"Location", 'String'>
     readonly latitude: FieldRef<"Location", 'Decimal'>
     readonly longitude: FieldRef<"Location", 'Decimal'>
-    readonly capacityLimit: FieldRef<"Location", 'Int'>
-    readonly operationalStatus: FieldRef<"Location", 'OperationalStatus'>
-    readonly lastStatusUpdate: FieldRef<"Location", 'DateTime'>
     readonly createdAt: FieldRef<"Location", 'DateTime'>
     readonly updatedAt: FieldRef<"Location", 'DateTime'>
+    readonly bmkgAreaCode: FieldRef<"Location", 'String'>
+    readonly bmkgMarineCode: FieldRef<"Location", 'String'>
   }
     
 
@@ -3718,6 +3766,1053 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: WeatherLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BMKGArea
+   */
+
+  export type AggregateBMKGArea = {
+    _count: BMKGAreaCountAggregateOutputType | null
+    _min: BMKGAreaMinAggregateOutputType | null
+    _max: BMKGAreaMaxAggregateOutputType | null
+  }
+
+  export type BMKGAreaMinAggregateOutputType = {
+    id: string | null
+    adm1: string | null
+    adm2: string | null
+    adm3: string | null
+    adm4: string | null
+    province: string | null
+    regency: string | null
+    district: string | null
+    village: string | null
+  }
+
+  export type BMKGAreaMaxAggregateOutputType = {
+    id: string | null
+    adm1: string | null
+    adm2: string | null
+    adm3: string | null
+    adm4: string | null
+    province: string | null
+    regency: string | null
+    district: string | null
+    village: string | null
+  }
+
+  export type BMKGAreaCountAggregateOutputType = {
+    id: number
+    adm1: number
+    adm2: number
+    adm3: number
+    adm4: number
+    province: number
+    regency: number
+    district: number
+    village: number
+    _all: number
+  }
+
+
+  export type BMKGAreaMinAggregateInputType = {
+    id?: true
+    adm1?: true
+    adm2?: true
+    adm3?: true
+    adm4?: true
+    province?: true
+    regency?: true
+    district?: true
+    village?: true
+  }
+
+  export type BMKGAreaMaxAggregateInputType = {
+    id?: true
+    adm1?: true
+    adm2?: true
+    adm3?: true
+    adm4?: true
+    province?: true
+    regency?: true
+    district?: true
+    village?: true
+  }
+
+  export type BMKGAreaCountAggregateInputType = {
+    id?: true
+    adm1?: true
+    adm2?: true
+    adm3?: true
+    adm4?: true
+    province?: true
+    regency?: true
+    district?: true
+    village?: true
+    _all?: true
+  }
+
+  export type BMKGAreaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BMKGArea to aggregate.
+     */
+    where?: BMKGAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BMKGAreas to fetch.
+     */
+    orderBy?: BMKGAreaOrderByWithRelationInput | BMKGAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BMKGAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BMKGAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BMKGAreas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BMKGAreas
+    **/
+    _count?: true | BMKGAreaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BMKGAreaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BMKGAreaMaxAggregateInputType
+  }
+
+  export type GetBMKGAreaAggregateType<T extends BMKGAreaAggregateArgs> = {
+        [P in keyof T & keyof AggregateBMKGArea]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBMKGArea[P]>
+      : GetScalarType<T[P], AggregateBMKGArea[P]>
+  }
+
+
+
+
+  export type BMKGAreaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BMKGAreaWhereInput
+    orderBy?: BMKGAreaOrderByWithAggregationInput | BMKGAreaOrderByWithAggregationInput[]
+    by: BMKGAreaScalarFieldEnum[] | BMKGAreaScalarFieldEnum
+    having?: BMKGAreaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BMKGAreaCountAggregateInputType | true
+    _min?: BMKGAreaMinAggregateInputType
+    _max?: BMKGAreaMaxAggregateInputType
+  }
+
+  export type BMKGAreaGroupByOutputType = {
+    id: string
+    adm1: string
+    adm2: string
+    adm3: string
+    adm4: string
+    province: string
+    regency: string
+    district: string
+    village: string
+    _count: BMKGAreaCountAggregateOutputType | null
+    _min: BMKGAreaMinAggregateOutputType | null
+    _max: BMKGAreaMaxAggregateOutputType | null
+  }
+
+  type GetBMKGAreaGroupByPayload<T extends BMKGAreaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BMKGAreaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BMKGAreaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BMKGAreaGroupByOutputType[P]>
+            : GetScalarType<T[P], BMKGAreaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BMKGAreaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adm1?: boolean
+    adm2?: boolean
+    adm3?: boolean
+    adm4?: boolean
+    province?: boolean
+    regency?: boolean
+    district?: boolean
+    village?: boolean
+  }, ExtArgs["result"]["bMKGArea"]>
+
+  export type BMKGAreaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adm1?: boolean
+    adm2?: boolean
+    adm3?: boolean
+    adm4?: boolean
+    province?: boolean
+    regency?: boolean
+    district?: boolean
+    village?: boolean
+  }, ExtArgs["result"]["bMKGArea"]>
+
+  export type BMKGAreaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adm1?: boolean
+    adm2?: boolean
+    adm3?: boolean
+    adm4?: boolean
+    province?: boolean
+    regency?: boolean
+    district?: boolean
+    village?: boolean
+  }, ExtArgs["result"]["bMKGArea"]>
+
+  export type BMKGAreaSelectScalar = {
+    id?: boolean
+    adm1?: boolean
+    adm2?: boolean
+    adm3?: boolean
+    adm4?: boolean
+    province?: boolean
+    regency?: boolean
+    district?: boolean
+    village?: boolean
+  }
+
+  export type BMKGAreaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "adm1" | "adm2" | "adm3" | "adm4" | "province" | "regency" | "district" | "village", ExtArgs["result"]["bMKGArea"]>
+
+  export type $BMKGAreaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BMKGArea"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      adm1: string
+      adm2: string
+      adm3: string
+      adm4: string
+      province: string
+      regency: string
+      district: string
+      village: string
+    }, ExtArgs["result"]["bMKGArea"]>
+    composites: {}
+  }
+
+  type BMKGAreaGetPayload<S extends boolean | null | undefined | BMKGAreaDefaultArgs> = $Result.GetResult<Prisma.$BMKGAreaPayload, S>
+
+  type BMKGAreaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BMKGAreaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BMKGAreaCountAggregateInputType | true
+    }
+
+  export interface BMKGAreaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BMKGArea'], meta: { name: 'BMKGArea' } }
+    /**
+     * Find zero or one BMKGArea that matches the filter.
+     * @param {BMKGAreaFindUniqueArgs} args - Arguments to find a BMKGArea
+     * @example
+     * // Get one BMKGArea
+     * const bMKGArea = await prisma.bMKGArea.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BMKGAreaFindUniqueArgs>(args: SelectSubset<T, BMKGAreaFindUniqueArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BMKGArea that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BMKGAreaFindUniqueOrThrowArgs} args - Arguments to find a BMKGArea
+     * @example
+     * // Get one BMKGArea
+     * const bMKGArea = await prisma.bMKGArea.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BMKGAreaFindUniqueOrThrowArgs>(args: SelectSubset<T, BMKGAreaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BMKGArea that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BMKGAreaFindFirstArgs} args - Arguments to find a BMKGArea
+     * @example
+     * // Get one BMKGArea
+     * const bMKGArea = await prisma.bMKGArea.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BMKGAreaFindFirstArgs>(args?: SelectSubset<T, BMKGAreaFindFirstArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BMKGArea that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BMKGAreaFindFirstOrThrowArgs} args - Arguments to find a BMKGArea
+     * @example
+     * // Get one BMKGArea
+     * const bMKGArea = await prisma.bMKGArea.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BMKGAreaFindFirstOrThrowArgs>(args?: SelectSubset<T, BMKGAreaFindFirstOrThrowArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BMKGAreas that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BMKGAreaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BMKGAreas
+     * const bMKGAreas = await prisma.bMKGArea.findMany()
+     * 
+     * // Get first 10 BMKGAreas
+     * const bMKGAreas = await prisma.bMKGArea.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bMKGAreaWithIdOnly = await prisma.bMKGArea.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BMKGAreaFindManyArgs>(args?: SelectSubset<T, BMKGAreaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BMKGArea.
+     * @param {BMKGAreaCreateArgs} args - Arguments to create a BMKGArea.
+     * @example
+     * // Create one BMKGArea
+     * const BMKGArea = await prisma.bMKGArea.create({
+     *   data: {
+     *     // ... data to create a BMKGArea
+     *   }
+     * })
+     * 
+     */
+    create<T extends BMKGAreaCreateArgs>(args: SelectSubset<T, BMKGAreaCreateArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BMKGAreas.
+     * @param {BMKGAreaCreateManyArgs} args - Arguments to create many BMKGAreas.
+     * @example
+     * // Create many BMKGAreas
+     * const bMKGArea = await prisma.bMKGArea.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BMKGAreaCreateManyArgs>(args?: SelectSubset<T, BMKGAreaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BMKGAreas and returns the data saved in the database.
+     * @param {BMKGAreaCreateManyAndReturnArgs} args - Arguments to create many BMKGAreas.
+     * @example
+     * // Create many BMKGAreas
+     * const bMKGArea = await prisma.bMKGArea.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BMKGAreas and only return the `id`
+     * const bMKGAreaWithIdOnly = await prisma.bMKGArea.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BMKGAreaCreateManyAndReturnArgs>(args?: SelectSubset<T, BMKGAreaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BMKGArea.
+     * @param {BMKGAreaDeleteArgs} args - Arguments to delete one BMKGArea.
+     * @example
+     * // Delete one BMKGArea
+     * const BMKGArea = await prisma.bMKGArea.delete({
+     *   where: {
+     *     // ... filter to delete one BMKGArea
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BMKGAreaDeleteArgs>(args: SelectSubset<T, BMKGAreaDeleteArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BMKGArea.
+     * @param {BMKGAreaUpdateArgs} args - Arguments to update one BMKGArea.
+     * @example
+     * // Update one BMKGArea
+     * const bMKGArea = await prisma.bMKGArea.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BMKGAreaUpdateArgs>(args: SelectSubset<T, BMKGAreaUpdateArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BMKGAreas.
+     * @param {BMKGAreaDeleteManyArgs} args - Arguments to filter BMKGAreas to delete.
+     * @example
+     * // Delete a few BMKGAreas
+     * const { count } = await prisma.bMKGArea.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BMKGAreaDeleteManyArgs>(args?: SelectSubset<T, BMKGAreaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BMKGAreas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BMKGAreaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BMKGAreas
+     * const bMKGArea = await prisma.bMKGArea.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BMKGAreaUpdateManyArgs>(args: SelectSubset<T, BMKGAreaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BMKGAreas and returns the data updated in the database.
+     * @param {BMKGAreaUpdateManyAndReturnArgs} args - Arguments to update many BMKGAreas.
+     * @example
+     * // Update many BMKGAreas
+     * const bMKGArea = await prisma.bMKGArea.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BMKGAreas and only return the `id`
+     * const bMKGAreaWithIdOnly = await prisma.bMKGArea.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BMKGAreaUpdateManyAndReturnArgs>(args: SelectSubset<T, BMKGAreaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BMKGArea.
+     * @param {BMKGAreaUpsertArgs} args - Arguments to update or create a BMKGArea.
+     * @example
+     * // Update or create a BMKGArea
+     * const bMKGArea = await prisma.bMKGArea.upsert({
+     *   create: {
+     *     // ... data to create a BMKGArea
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BMKGArea we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BMKGAreaUpsertArgs>(args: SelectSubset<T, BMKGAreaUpsertArgs<ExtArgs>>): Prisma__BMKGAreaClient<$Result.GetResult<Prisma.$BMKGAreaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BMKGAreas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BMKGAreaCountArgs} args - Arguments to filter BMKGAreas to count.
+     * @example
+     * // Count the number of BMKGAreas
+     * const count = await prisma.bMKGArea.count({
+     *   where: {
+     *     // ... the filter for the BMKGAreas we want to count
+     *   }
+     * })
+    **/
+    count<T extends BMKGAreaCountArgs>(
+      args?: Subset<T, BMKGAreaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BMKGAreaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BMKGArea.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BMKGAreaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BMKGAreaAggregateArgs>(args: Subset<T, BMKGAreaAggregateArgs>): Prisma.PrismaPromise<GetBMKGAreaAggregateType<T>>
+
+    /**
+     * Group by BMKGArea.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BMKGAreaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BMKGAreaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BMKGAreaGroupByArgs['orderBy'] }
+        : { orderBy?: BMKGAreaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BMKGAreaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBMKGAreaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BMKGArea model
+   */
+  readonly fields: BMKGAreaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BMKGArea.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BMKGAreaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BMKGArea model
+   */
+  interface BMKGAreaFieldRefs {
+    readonly id: FieldRef<"BMKGArea", 'String'>
+    readonly adm1: FieldRef<"BMKGArea", 'String'>
+    readonly adm2: FieldRef<"BMKGArea", 'String'>
+    readonly adm3: FieldRef<"BMKGArea", 'String'>
+    readonly adm4: FieldRef<"BMKGArea", 'String'>
+    readonly province: FieldRef<"BMKGArea", 'String'>
+    readonly regency: FieldRef<"BMKGArea", 'String'>
+    readonly district: FieldRef<"BMKGArea", 'String'>
+    readonly village: FieldRef<"BMKGArea", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BMKGArea findUnique
+   */
+  export type BMKGAreaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * Filter, which BMKGArea to fetch.
+     */
+    where: BMKGAreaWhereUniqueInput
+  }
+
+  /**
+   * BMKGArea findUniqueOrThrow
+   */
+  export type BMKGAreaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * Filter, which BMKGArea to fetch.
+     */
+    where: BMKGAreaWhereUniqueInput
+  }
+
+  /**
+   * BMKGArea findFirst
+   */
+  export type BMKGAreaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * Filter, which BMKGArea to fetch.
+     */
+    where?: BMKGAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BMKGAreas to fetch.
+     */
+    orderBy?: BMKGAreaOrderByWithRelationInput | BMKGAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BMKGAreas.
+     */
+    cursor?: BMKGAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BMKGAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BMKGAreas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BMKGAreas.
+     */
+    distinct?: BMKGAreaScalarFieldEnum | BMKGAreaScalarFieldEnum[]
+  }
+
+  /**
+   * BMKGArea findFirstOrThrow
+   */
+  export type BMKGAreaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * Filter, which BMKGArea to fetch.
+     */
+    where?: BMKGAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BMKGAreas to fetch.
+     */
+    orderBy?: BMKGAreaOrderByWithRelationInput | BMKGAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BMKGAreas.
+     */
+    cursor?: BMKGAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BMKGAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BMKGAreas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BMKGAreas.
+     */
+    distinct?: BMKGAreaScalarFieldEnum | BMKGAreaScalarFieldEnum[]
+  }
+
+  /**
+   * BMKGArea findMany
+   */
+  export type BMKGAreaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * Filter, which BMKGAreas to fetch.
+     */
+    where?: BMKGAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BMKGAreas to fetch.
+     */
+    orderBy?: BMKGAreaOrderByWithRelationInput | BMKGAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BMKGAreas.
+     */
+    cursor?: BMKGAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BMKGAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BMKGAreas.
+     */
+    skip?: number
+    distinct?: BMKGAreaScalarFieldEnum | BMKGAreaScalarFieldEnum[]
+  }
+
+  /**
+   * BMKGArea create
+   */
+  export type BMKGAreaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * The data needed to create a BMKGArea.
+     */
+    data: XOR<BMKGAreaCreateInput, BMKGAreaUncheckedCreateInput>
+  }
+
+  /**
+   * BMKGArea createMany
+   */
+  export type BMKGAreaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BMKGAreas.
+     */
+    data: BMKGAreaCreateManyInput | BMKGAreaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BMKGArea createManyAndReturn
+   */
+  export type BMKGAreaCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * The data used to create many BMKGAreas.
+     */
+    data: BMKGAreaCreateManyInput | BMKGAreaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BMKGArea update
+   */
+  export type BMKGAreaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * The data needed to update a BMKGArea.
+     */
+    data: XOR<BMKGAreaUpdateInput, BMKGAreaUncheckedUpdateInput>
+    /**
+     * Choose, which BMKGArea to update.
+     */
+    where: BMKGAreaWhereUniqueInput
+  }
+
+  /**
+   * BMKGArea updateMany
+   */
+  export type BMKGAreaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BMKGAreas.
+     */
+    data: XOR<BMKGAreaUpdateManyMutationInput, BMKGAreaUncheckedUpdateManyInput>
+    /**
+     * Filter which BMKGAreas to update
+     */
+    where?: BMKGAreaWhereInput
+    /**
+     * Limit how many BMKGAreas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BMKGArea updateManyAndReturn
+   */
+  export type BMKGAreaUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * The data used to update BMKGAreas.
+     */
+    data: XOR<BMKGAreaUpdateManyMutationInput, BMKGAreaUncheckedUpdateManyInput>
+    /**
+     * Filter which BMKGAreas to update
+     */
+    where?: BMKGAreaWhereInput
+    /**
+     * Limit how many BMKGAreas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BMKGArea upsert
+   */
+  export type BMKGAreaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * The filter to search for the BMKGArea to update in case it exists.
+     */
+    where: BMKGAreaWhereUniqueInput
+    /**
+     * In case the BMKGArea found by the `where` argument doesn't exist, create a new BMKGArea with this data.
+     */
+    create: XOR<BMKGAreaCreateInput, BMKGAreaUncheckedCreateInput>
+    /**
+     * In case the BMKGArea was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BMKGAreaUpdateInput, BMKGAreaUncheckedUpdateInput>
+  }
+
+  /**
+   * BMKGArea delete
+   */
+  export type BMKGAreaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
+    /**
+     * Filter which BMKGArea to delete.
+     */
+    where: BMKGAreaWhereUniqueInput
+  }
+
+  /**
+   * BMKGArea deleteMany
+   */
+  export type BMKGAreaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BMKGAreas to delete
+     */
+    where?: BMKGAreaWhereInput
+    /**
+     * Limit how many BMKGAreas to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BMKGArea without action
+   */
+  export type BMKGAreaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BMKGArea
+     */
+    select?: BMKGAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BMKGArea
+     */
+    omit?: BMKGAreaOmit<ExtArgs> | null
   }
 
 
@@ -6225,16 +7320,13 @@ export namespace Prisma {
 
   export const LocationScalarFieldEnum: {
     id: 'id',
-    name: 'name',
-    description: 'description',
     address: 'address',
     latitude: 'latitude',
     longitude: 'longitude',
-    capacityLimit: 'capacityLimit',
-    operationalStatus: 'operationalStatus',
-    lastStatusUpdate: 'lastStatusUpdate',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    bmkgAreaCode: 'bmkgAreaCode',
+    bmkgMarineCode: 'bmkgMarineCode'
   };
 
   export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
@@ -6259,6 +7351,21 @@ export namespace Prisma {
   };
 
   export type WeatherLogScalarFieldEnum = (typeof WeatherLogScalarFieldEnum)[keyof typeof WeatherLogScalarFieldEnum]
+
+
+  export const BMKGAreaScalarFieldEnum: {
+    id: 'id',
+    adm1: 'adm1',
+    adm2: 'adm2',
+    adm3: 'adm3',
+    adm4: 'adm4',
+    province: 'province',
+    regency: 'regency',
+    district: 'district',
+    village: 'village'
+  };
+
+  export type BMKGAreaScalarFieldEnum = (typeof BMKGAreaScalarFieldEnum)[keyof typeof BMKGAreaScalarFieldEnum]
 
 
   export const TourismSiteScalarFieldEnum: {
@@ -6359,34 +7466,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'OperationalStatus'
-   */
-  export type EnumOperationalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperationalStatus'>
-    
-
-
-  /**
-   * Reference to a field of type 'OperationalStatus[]'
-   */
-  export type ListEnumOperationalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperationalStatus[]'>
-    
-
-
-  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -6425,6 +7504,34 @@ export namespace Prisma {
    * Reference to a field of type 'TourismStatus[]'
    */
   export type ListEnumTourismStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TourismStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'OperationalStatus'
+   */
+  export type EnumOperationalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperationalStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'OperationalStatus[]'
+   */
+  export type ListEnumOperationalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OperationalStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -6471,32 +7578,26 @@ export namespace Prisma {
     OR?: LocationWhereInput[]
     NOT?: LocationWhereInput | LocationWhereInput[]
     id?: UuidFilter<"Location"> | string
-    name?: StringFilter<"Location"> | string
-    description?: StringNullableFilter<"Location"> | string | null
     address?: StringNullableFilter<"Location"> | string | null
     latitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
-    capacityLimit?: IntNullableFilter<"Location"> | number | null
-    operationalStatus?: EnumOperationalStatusFilter<"Location"> | $Enums.OperationalStatus
-    lastStatusUpdate?: DateTimeNullableFilter<"Location"> | Date | string | null
     createdAt?: DateTimeFilter<"Location"> | Date | string
     updatedAt?: DateTimeFilter<"Location"> | Date | string
+    bmkgAreaCode?: StringNullableFilter<"Location"> | string | null
+    bmkgMarineCode?: StringNullableFilter<"Location"> | string | null
     weatherLogs?: WeatherLogListRelationFilter
     tourismSites?: TourismSiteListRelationFilter
   }
 
   export type LocationOrderByWithRelationInput = {
     id?: SortOrder
-    name?: SortOrder
-    description?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
     latitude?: SortOrder
     longitude?: SortOrder
-    capacityLimit?: SortOrderInput | SortOrder
-    operationalStatus?: SortOrder
-    lastStatusUpdate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    bmkgAreaCode?: SortOrderInput | SortOrder
+    bmkgMarineCode?: SortOrderInput | SortOrder
     weatherLogs?: WeatherLogOrderByRelationAggregateInput
     tourismSites?: TourismSiteOrderByRelationAggregateInput
   }
@@ -6506,32 +7607,26 @@ export namespace Prisma {
     AND?: LocationWhereInput | LocationWhereInput[]
     OR?: LocationWhereInput[]
     NOT?: LocationWhereInput | LocationWhereInput[]
-    name?: StringFilter<"Location"> | string
-    description?: StringNullableFilter<"Location"> | string | null
     address?: StringNullableFilter<"Location"> | string | null
     latitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFilter<"Location"> | Decimal | DecimalJsLike | number | string
-    capacityLimit?: IntNullableFilter<"Location"> | number | null
-    operationalStatus?: EnumOperationalStatusFilter<"Location"> | $Enums.OperationalStatus
-    lastStatusUpdate?: DateTimeNullableFilter<"Location"> | Date | string | null
     createdAt?: DateTimeFilter<"Location"> | Date | string
     updatedAt?: DateTimeFilter<"Location"> | Date | string
+    bmkgAreaCode?: StringNullableFilter<"Location"> | string | null
+    bmkgMarineCode?: StringNullableFilter<"Location"> | string | null
     weatherLogs?: WeatherLogListRelationFilter
     tourismSites?: TourismSiteListRelationFilter
   }, "id">
 
   export type LocationOrderByWithAggregationInput = {
     id?: SortOrder
-    name?: SortOrder
-    description?: SortOrderInput | SortOrder
     address?: SortOrderInput | SortOrder
     latitude?: SortOrder
     longitude?: SortOrder
-    capacityLimit?: SortOrderInput | SortOrder
-    operationalStatus?: SortOrder
-    lastStatusUpdate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    bmkgAreaCode?: SortOrderInput | SortOrder
+    bmkgMarineCode?: SortOrderInput | SortOrder
     _count?: LocationCountOrderByAggregateInput
     _avg?: LocationAvgOrderByAggregateInput
     _max?: LocationMaxOrderByAggregateInput
@@ -6544,16 +7639,13 @@ export namespace Prisma {
     OR?: LocationScalarWhereWithAggregatesInput[]
     NOT?: LocationScalarWhereWithAggregatesInput | LocationScalarWhereWithAggregatesInput[]
     id?: UuidWithAggregatesFilter<"Location"> | string
-    name?: StringWithAggregatesFilter<"Location"> | string
-    description?: StringNullableWithAggregatesFilter<"Location"> | string | null
     address?: StringNullableWithAggregatesFilter<"Location"> | string | null
     latitude?: DecimalWithAggregatesFilter<"Location"> | Decimal | DecimalJsLike | number | string
     longitude?: DecimalWithAggregatesFilter<"Location"> | Decimal | DecimalJsLike | number | string
-    capacityLimit?: IntNullableWithAggregatesFilter<"Location"> | number | null
-    operationalStatus?: EnumOperationalStatusWithAggregatesFilter<"Location"> | $Enums.OperationalStatus
-    lastStatusUpdate?: DateTimeNullableWithAggregatesFilter<"Location"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
+    bmkgAreaCode?: StringNullableWithAggregatesFilter<"Location"> | string | null
+    bmkgMarineCode?: StringNullableWithAggregatesFilter<"Location"> | string | null
   }
 
   export type WeatherLogWhereInput = {
@@ -6661,6 +7753,78 @@ export namespace Prisma {
     issuedAt?: DateTimeNullableWithAggregatesFilter<"WeatherLog"> | Date | string | null
     validAt?: DateTimeNullableWithAggregatesFilter<"WeatherLog"> | Date | string | null
     fetchedAt?: DateTimeWithAggregatesFilter<"WeatherLog"> | Date | string
+  }
+
+  export type BMKGAreaWhereInput = {
+    AND?: BMKGAreaWhereInput | BMKGAreaWhereInput[]
+    OR?: BMKGAreaWhereInput[]
+    NOT?: BMKGAreaWhereInput | BMKGAreaWhereInput[]
+    id?: UuidFilter<"BMKGArea"> | string
+    adm1?: StringFilter<"BMKGArea"> | string
+    adm2?: StringFilter<"BMKGArea"> | string
+    adm3?: StringFilter<"BMKGArea"> | string
+    adm4?: StringFilter<"BMKGArea"> | string
+    province?: StringFilter<"BMKGArea"> | string
+    regency?: StringFilter<"BMKGArea"> | string
+    district?: StringFilter<"BMKGArea"> | string
+    village?: StringFilter<"BMKGArea"> | string
+  }
+
+  export type BMKGAreaOrderByWithRelationInput = {
+    id?: SortOrder
+    adm1?: SortOrder
+    adm2?: SortOrder
+    adm3?: SortOrder
+    adm4?: SortOrder
+    province?: SortOrder
+    regency?: SortOrder
+    district?: SortOrder
+    village?: SortOrder
+  }
+
+  export type BMKGAreaWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    adm4?: string
+    AND?: BMKGAreaWhereInput | BMKGAreaWhereInput[]
+    OR?: BMKGAreaWhereInput[]
+    NOT?: BMKGAreaWhereInput | BMKGAreaWhereInput[]
+    adm1?: StringFilter<"BMKGArea"> | string
+    adm2?: StringFilter<"BMKGArea"> | string
+    adm3?: StringFilter<"BMKGArea"> | string
+    province?: StringFilter<"BMKGArea"> | string
+    regency?: StringFilter<"BMKGArea"> | string
+    district?: StringFilter<"BMKGArea"> | string
+    village?: StringFilter<"BMKGArea"> | string
+  }, "id" | "adm4">
+
+  export type BMKGAreaOrderByWithAggregationInput = {
+    id?: SortOrder
+    adm1?: SortOrder
+    adm2?: SortOrder
+    adm3?: SortOrder
+    adm4?: SortOrder
+    province?: SortOrder
+    regency?: SortOrder
+    district?: SortOrder
+    village?: SortOrder
+    _count?: BMKGAreaCountOrderByAggregateInput
+    _max?: BMKGAreaMaxOrderByAggregateInput
+    _min?: BMKGAreaMinOrderByAggregateInput
+  }
+
+  export type BMKGAreaScalarWhereWithAggregatesInput = {
+    AND?: BMKGAreaScalarWhereWithAggregatesInput | BMKGAreaScalarWhereWithAggregatesInput[]
+    OR?: BMKGAreaScalarWhereWithAggregatesInput[]
+    NOT?: BMKGAreaScalarWhereWithAggregatesInput | BMKGAreaScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BMKGArea"> | string
+    adm1?: StringWithAggregatesFilter<"BMKGArea"> | string
+    adm2?: StringWithAggregatesFilter<"BMKGArea"> | string
+    adm3?: StringWithAggregatesFilter<"BMKGArea"> | string
+    adm4?: StringWithAggregatesFilter<"BMKGArea"> | string
+    province?: StringWithAggregatesFilter<"BMKGArea"> | string
+    regency?: StringWithAggregatesFilter<"BMKGArea"> | string
+    district?: StringWithAggregatesFilter<"BMKGArea"> | string
+    village?: StringWithAggregatesFilter<"BMKGArea"> | string
   }
 
   export type TourismSiteWhereInput = {
@@ -6876,108 +8040,87 @@ export namespace Prisma {
 
   export type LocationCreateInput = {
     id?: string
-    name: string
-    description?: string | null
     address?: string | null
     latitude: Decimal | DecimalJsLike | number | string
     longitude: Decimal | DecimalJsLike | number | string
-    capacityLimit?: number | null
-    operationalStatus?: $Enums.OperationalStatus
-    lastStatusUpdate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    bmkgAreaCode?: string | null
+    bmkgMarineCode?: string | null
     weatherLogs?: WeatherLogCreateNestedManyWithoutLocationInput
     tourismSites?: TourismSiteCreateNestedManyWithoutLocationInput
   }
 
   export type LocationUncheckedCreateInput = {
     id?: string
-    name: string
-    description?: string | null
     address?: string | null
     latitude: Decimal | DecimalJsLike | number | string
     longitude: Decimal | DecimalJsLike | number | string
-    capacityLimit?: number | null
-    operationalStatus?: $Enums.OperationalStatus
-    lastStatusUpdate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    bmkgAreaCode?: string | null
+    bmkgMarineCode?: string | null
     weatherLogs?: WeatherLogUncheckedCreateNestedManyWithoutLocationInput
     tourismSites?: TourismSiteUncheckedCreateNestedManyWithoutLocationInput
   }
 
   export type LocationUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
     weatherLogs?: WeatherLogUpdateManyWithoutLocationNestedInput
     tourismSites?: TourismSiteUpdateManyWithoutLocationNestedInput
   }
 
   export type LocationUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
     weatherLogs?: WeatherLogUncheckedUpdateManyWithoutLocationNestedInput
     tourismSites?: TourismSiteUncheckedUpdateManyWithoutLocationNestedInput
   }
 
   export type LocationCreateManyInput = {
     id?: string
-    name: string
-    description?: string | null
     address?: string | null
     latitude: Decimal | DecimalJsLike | number | string
     longitude: Decimal | DecimalJsLike | number | string
-    capacityLimit?: number | null
-    operationalStatus?: $Enums.OperationalStatus
-    lastStatusUpdate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    bmkgAreaCode?: string | null
+    bmkgMarineCode?: string | null
   }
 
   export type LocationUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LocationUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type WeatherLogCreateInput = {
@@ -7103,6 +8246,90 @@ export namespace Prisma {
     issuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     validAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BMKGAreaCreateInput = {
+    id?: string
+    adm1: string
+    adm2: string
+    adm3: string
+    adm4: string
+    province: string
+    regency: string
+    district: string
+    village: string
+  }
+
+  export type BMKGAreaUncheckedCreateInput = {
+    id?: string
+    adm1: string
+    adm2: string
+    adm3: string
+    adm4: string
+    province: string
+    regency: string
+    district: string
+    village: string
+  }
+
+  export type BMKGAreaUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adm1?: StringFieldUpdateOperationsInput | string
+    adm2?: StringFieldUpdateOperationsInput | string
+    adm3?: StringFieldUpdateOperationsInput | string
+    adm4?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    regency?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    village?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BMKGAreaUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adm1?: StringFieldUpdateOperationsInput | string
+    adm2?: StringFieldUpdateOperationsInput | string
+    adm3?: StringFieldUpdateOperationsInput | string
+    adm4?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    regency?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    village?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BMKGAreaCreateManyInput = {
+    id?: string
+    adm1: string
+    adm2: string
+    adm3: string
+    adm4: string
+    province: string
+    regency: string
+    district: string
+    village: string
+  }
+
+  export type BMKGAreaUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adm1?: StringFieldUpdateOperationsInput | string
+    adm2?: StringFieldUpdateOperationsInput | string
+    adm3?: StringFieldUpdateOperationsInput | string
+    adm4?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    regency?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    village?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BMKGAreaUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adm1?: StringFieldUpdateOperationsInput | string
+    adm2?: StringFieldUpdateOperationsInput | string
+    adm3?: StringFieldUpdateOperationsInput | string
+    adm4?: StringFieldUpdateOperationsInput | string
+    province?: StringFieldUpdateOperationsInput | string
+    regency?: StringFieldUpdateOperationsInput | string
+    district?: StringFieldUpdateOperationsInput | string
+    village?: StringFieldUpdateOperationsInput | string
   }
 
   export type TourismSiteCreateInput = {
@@ -7360,21 +8587,6 @@ export namespace Prisma {
     not?: NestedUuidFilter<$PrismaModel> | string
   }
 
-  export type StringFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringFilter<$PrismaModel> | string
-  }
-
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -7399,35 +8611,6 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-  }
-
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type EnumOperationalStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumOperationalStatusFilter<$PrismaModel> | $Enums.OperationalStatus
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -7468,56 +8651,45 @@ export namespace Prisma {
 
   export type LocationCountOrderByAggregateInput = {
     id?: SortOrder
-    name?: SortOrder
-    description?: SortOrder
     address?: SortOrder
     latitude?: SortOrder
     longitude?: SortOrder
-    capacityLimit?: SortOrder
-    operationalStatus?: SortOrder
-    lastStatusUpdate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    bmkgAreaCode?: SortOrder
+    bmkgMarineCode?: SortOrder
   }
 
   export type LocationAvgOrderByAggregateInput = {
     latitude?: SortOrder
     longitude?: SortOrder
-    capacityLimit?: SortOrder
   }
 
   export type LocationMaxOrderByAggregateInput = {
     id?: SortOrder
-    name?: SortOrder
-    description?: SortOrder
     address?: SortOrder
     latitude?: SortOrder
     longitude?: SortOrder
-    capacityLimit?: SortOrder
-    operationalStatus?: SortOrder
-    lastStatusUpdate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    bmkgAreaCode?: SortOrder
+    bmkgMarineCode?: SortOrder
   }
 
   export type LocationMinOrderByAggregateInput = {
     id?: SortOrder
-    name?: SortOrder
-    description?: SortOrder
     address?: SortOrder
     latitude?: SortOrder
     longitude?: SortOrder
-    capacityLimit?: SortOrder
-    operationalStatus?: SortOrder
-    lastStatusUpdate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    bmkgAreaCode?: SortOrder
+    bmkgMarineCode?: SortOrder
   }
 
   export type LocationSumOrderByAggregateInput = {
     latitude?: SortOrder
     longitude?: SortOrder
-    capacityLimit?: SortOrder
   }
 
   export type UuidWithAggregatesFilter<$PrismaModel = never> = {
@@ -7530,24 +8702,6 @@ export namespace Prisma {
     gte?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
@@ -7587,46 +8741,6 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type EnumOperationalStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel> | $Enums.OperationalStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumOperationalStatusFilter<$PrismaModel>
-    _max?: NestedEnumOperationalStatusFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -7657,6 +8771,32 @@ export namespace Prisma {
     in?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
     notIn?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumWeatherDataTypeFilter<$PrismaModel> | $Enums.WeatherDataType
+  }
+
+  export type StringFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringFilter<$PrismaModel> | string
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type LocationScalarRelationFilter = {
@@ -7758,11 +8898,97 @@ export namespace Prisma {
     _max?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
   }
 
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type BMKGAreaCountOrderByAggregateInput = {
+    id?: SortOrder
+    adm1?: SortOrder
+    adm2?: SortOrder
+    adm3?: SortOrder
+    adm4?: SortOrder
+    province?: SortOrder
+    regency?: SortOrder
+    district?: SortOrder
+    village?: SortOrder
+  }
+
+  export type BMKGAreaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    adm1?: SortOrder
+    adm2?: SortOrder
+    adm3?: SortOrder
+    adm4?: SortOrder
+    province?: SortOrder
+    regency?: SortOrder
+    district?: SortOrder
+    village?: SortOrder
+  }
+
+  export type BMKGAreaMinOrderByAggregateInput = {
+    id?: SortOrder
+    adm1?: SortOrder
+    adm2?: SortOrder
+    adm3?: SortOrder
+    adm4?: SortOrder
+    province?: SortOrder
+    regency?: SortOrder
+    district?: SortOrder
+    village?: SortOrder
+  }
+
   export type EnumTourismStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
     in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumTourismStatusFilter<$PrismaModel> | $Enums.TourismStatus
+  }
+
+  export type EnumOperationalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusFilter<$PrismaModel> | $Enums.OperationalStatus
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type TourismSiteCountOrderByAggregateInput = {
@@ -7832,6 +9058,32 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTourismStatusFilter<$PrismaModel>
     _max?: NestedEnumTourismStatusFilter<$PrismaModel>
+  }
+
+  export type EnumOperationalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel> | $Enums.OperationalStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOperationalStatusFilter<$PrismaModel>
+    _max?: NestedEnumOperationalStatusFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type EnumUserRoleFilter<$PrismaModel = never> = {
@@ -7974,22 +9226,6 @@ export namespace Prisma {
     divide?: Decimal | DecimalJsLike | number | string
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
-  export type EnumOperationalStatusFieldUpdateOperationsInput = {
-    set?: $Enums.OperationalStatus
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
@@ -8068,6 +9304,10 @@ export namespace Prisma {
     set?: $Enums.WeatherDataType
   }
 
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type LocationUpdateOneRequiredWithoutWeatherLogsNestedInput = {
     create?: XOR<LocationCreateWithoutWeatherLogsInput, LocationUncheckedCreateWithoutWeatherLogsInput>
     connectOrCreate?: LocationCreateOrConnectWithoutWeatherLogsInput
@@ -8084,6 +9324,18 @@ export namespace Prisma {
 
   export type EnumTourismStatusFieldUpdateOperationsInput = {
     set?: $Enums.TourismStatus
+  }
+
+  export type EnumOperationalStatusFieldUpdateOperationsInput = {
+    set?: $Enums.OperationalStatus
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type LocationUpdateOneRequiredWithoutTourismSitesNestedInput = {
@@ -8229,20 +9481,6 @@ export namespace Prisma {
     not?: NestedUuidFilter<$PrismaModel> | string
   }
 
-  export type NestedStringFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringFilter<$PrismaModel> | string
-  }
-
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -8266,35 +9504,6 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedEnumOperationalStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumOperationalStatusFilter<$PrismaModel> | $Enums.OperationalStatus
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -8333,7 +9542,7 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
+  export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
     notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -8344,10 +9553,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
+    not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -8367,6 +9573,17 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -8381,57 +9598,6 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel> | $Enums.OperationalStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumOperationalStatusFilter<$PrismaModel>
-    _max?: NestedEnumOperationalStatusFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -8466,6 +9632,17 @@ export namespace Prisma {
     not?: NestedEnumWeatherDataTypeFilter<$PrismaModel> | $Enums.WeatherDataType
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
@@ -8492,11 +9669,49 @@ export namespace Prisma {
     _max?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
   }
 
+  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumTourismStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
     in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumTourismStatusFilter<$PrismaModel> | $Enums.TourismStatus
+  }
+
+  export type NestedEnumOperationalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusFilter<$PrismaModel> | $Enums.OperationalStatus
   }
 
   export type NestedEnumTourismStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -8507,6 +9722,43 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTourismStatusFilter<$PrismaModel>
     _max?: NestedEnumTourismStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OperationalStatus | EnumOperationalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OperationalStatus[] | ListEnumOperationalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOperationalStatusWithAggregatesFilter<$PrismaModel> | $Enums.OperationalStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOperationalStatusFilter<$PrismaModel>
+    _max?: NestedEnumOperationalStatusFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
@@ -8700,31 +9952,25 @@ export namespace Prisma {
 
   export type LocationCreateWithoutWeatherLogsInput = {
     id?: string
-    name: string
-    description?: string | null
     address?: string | null
     latitude: Decimal | DecimalJsLike | number | string
     longitude: Decimal | DecimalJsLike | number | string
-    capacityLimit?: number | null
-    operationalStatus?: $Enums.OperationalStatus
-    lastStatusUpdate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    bmkgAreaCode?: string | null
+    bmkgMarineCode?: string | null
     tourismSites?: TourismSiteCreateNestedManyWithoutLocationInput
   }
 
   export type LocationUncheckedCreateWithoutWeatherLogsInput = {
     id?: string
-    name: string
-    description?: string | null
     address?: string | null
     latitude: Decimal | DecimalJsLike | number | string
     longitude: Decimal | DecimalJsLike | number | string
-    capacityLimit?: number | null
-    operationalStatus?: $Enums.OperationalStatus
-    lastStatusUpdate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    bmkgAreaCode?: string | null
+    bmkgMarineCode?: string | null
     tourismSites?: TourismSiteUncheckedCreateNestedManyWithoutLocationInput
   }
 
@@ -8746,61 +9992,49 @@ export namespace Prisma {
 
   export type LocationUpdateWithoutWeatherLogsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
     tourismSites?: TourismSiteUpdateManyWithoutLocationNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutWeatherLogsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
     tourismSites?: TourismSiteUncheckedUpdateManyWithoutLocationNestedInput
   }
 
   export type LocationCreateWithoutTourismSitesInput = {
     id?: string
-    name: string
-    description?: string | null
     address?: string | null
     latitude: Decimal | DecimalJsLike | number | string
     longitude: Decimal | DecimalJsLike | number | string
-    capacityLimit?: number | null
-    operationalStatus?: $Enums.OperationalStatus
-    lastStatusUpdate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    bmkgAreaCode?: string | null
+    bmkgMarineCode?: string | null
     weatherLogs?: WeatherLogCreateNestedManyWithoutLocationInput
   }
 
   export type LocationUncheckedCreateWithoutTourismSitesInput = {
     id?: string
-    name: string
-    description?: string | null
     address?: string | null
     latitude: Decimal | DecimalJsLike | number | string
     longitude: Decimal | DecimalJsLike | number | string
-    capacityLimit?: number | null
-    operationalStatus?: $Enums.OperationalStatus
-    lastStatusUpdate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    bmkgAreaCode?: string | null
+    bmkgMarineCode?: string | null
     weatherLogs?: WeatherLogUncheckedCreateNestedManyWithoutLocationInput
   }
 
@@ -8822,31 +10056,25 @@ export namespace Prisma {
 
   export type LocationUpdateWithoutTourismSitesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
     weatherLogs?: WeatherLogUpdateManyWithoutLocationNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutTourismSitesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
     address?: NullableStringFieldUpdateOperationsInput | string | null
     latitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     longitude?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
-    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
-    lastStatusUpdate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
     weatherLogs?: WeatherLogUncheckedUpdateManyWithoutLocationNestedInput
   }
 

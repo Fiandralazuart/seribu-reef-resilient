@@ -1,14 +1,6 @@
 import z from "zod";
 
 const locationFields = {
-    name: z
-        .string()
-        .trim()
-        .min(1, "Nama lokasi wajib diisi")
-        .max(150, "Nama lokasi maksimal 150 karakter"),
-
-    description: z.string().nullable().optional(),
-
     address: z.string().nullable().optional(),
 
     latitude: z
