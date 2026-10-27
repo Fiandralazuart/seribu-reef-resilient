@@ -1,100 +1,9 @@
 import { Request, Response } from "express";
 import response from "../utils/response";
 import { prisma } from "../utils/prisma";
-
-const reverseGeocode = async (latitude: number, longitude: number) => {
-	const url = new URL("https://nominatim.openstreetmap.org/reverse");
-
-	url.searchParams.set("lat", String(latitude));
-	url.searchParams.set("lon", String(longitude));
-	url.searchParams.set("format", "jsonv2");
-	url.searchParams.set("addressdetails", "1");
-
-	const result = await fetch(url, {
-		headers: {
-			"User-Agent": "MarineTourism/1.0 (v3346589@gmail.com)",
-			Accept: "application/json",
-		},
-		signal: AbortSignal.timeout(15000),
-	});
-
-	if (!result.ok) {
-		throw new Error(`Reverse geocoding gagal: HTTP ${result.status}`);
-	}
-
-	const data = (await result.json()) as {
-		display_name?: string;
-		address?: {
-			village?: string;
-			municipality?: string;
-			town?: string;
-			city?: string;
-			county?: string;
-			state?: string;
-			postcode?: string;
-			country?: string;
-		};
-	};
-
-	return data;
-};
-
-const validateBMKGAreaCode = async (adm4: string) => {
-	const url = new URL("https://api.bmkg.go.id/publik/prakiraan-cuaca");
-
-	url.searchParams.set("adm4", adm4);
-
-	const result = await fetch(url, {
-		signal: AbortSignal.timeout(15000),
-	});
-
-	if (!result.ok) {
-		throw new Error(`BMKG HTTP ${result.status}`);
-	}
-
-	const data = (await result.json()) as {
-		lokasi?: {
-			adm1?: string;
-			adm2?: string;
-			adm3?: string;
-			adm4?: string;
-			desa?: string;
-			kecamatan?: string;
-			kotkab?: string;
-			provinsi?: string;
-		};
-		data?: unknown[];
-	};
-
-	if (data.lokasi?.adm4 !== adm4 || !data.data?.length) {
-		throw new Error("Kode wilayah tidak valid atau data BMKG tidak tersedia");
-	}
-
-	return data.lokasi;
-};
-
-const findBMKGArea = async (village: string, regency: string) => {
-	const normalize = (value: string) =>
-		value
-			.toLowerCase()
-			.replace(/^(kabupaten|kab\.|kota)\s*/i, "")
-			.trim();
-
-	const areas = await prisma.bMKGArea.findMany({
-		where: {
-			village: {
-				equals: village,
-				mode: "insensitive",
-			},
-		},
-	});
-
-	const normalizedRegency = normalize(regency);
-
-	return (
-		areas.find((area) => normalize(area.regency) === normalizedRegency) ?? null
-	);
-};
+import reverseGeocode from "../utils/reverseGeocode";
+import findBMKGArea from "../utils/findBMKGArea";
+import validateBMKGAreaCode from "../utils/validateBMKGArearCode";
 
 export default {
 	// Reverse geocoding berdasarkan koordinat Location
@@ -134,16 +43,37 @@ export default {
 
 			// 3. Reverse geocoding menggunakan Nominatim
 			const geocoded = await reverseGeocode(latitude, longitude);
+
+			console.log("[DEBUG] Coordinates:", {
+				latitude,
+				longitude,
+			});
+
 			const address = geocoded.address;
 
 			if (!address) {
 				return response.error(res, null, "Informasi wilayah tidak ditemukan");
 			}
 
-			// 4. Ambil nama desa dan kabupaten
-			const village = address.village ?? address.town ?? address.municipality;
+			const village = address.village ?? address.hamlet ?? null;
 
-			const regency = address.city ?? address.municipality ?? address.county;
+			const district =
+				address.subdistrict ??
+				address.city_district ??
+				address.municipality ??
+				address.town ??
+				null;
+
+			const regency = address.city ?? address.county ?? null;
+
+			console.log("[DEBUG] Village:", village);
+			console.log("[DEBUG] District:", district);
+			console.log("[DEBUG] Regency:", regency);
+
+			console.log("Geocoded display name:", geocoded.display_name);
+			console.log("Geocoded address:", geocoded.address);
+			console.log("Village:", village);
+			console.log("Regency:", regency);
 
 			if (!village || !regency) {
 				return response.error(
@@ -155,6 +85,8 @@ export default {
 
 			// 5. Cari kode adm4 secara dinamis di database lokal
 			const bmkgArea = await findBMKGArea(village, regency);
+
+			console.log("[DEBUG] BMKG area result:", bmkgArea);
 
 			if (!bmkgArea) {
 				return response.error(
@@ -170,8 +102,11 @@ export default {
 			// 7. Pastikan desa dan kabupaten cocok dengan data BMKG
 			const normalize = (value: string) =>
 				value
+					.normalize("NFD")
+					.replace(/[\u0300-\u036f]/g, "")
 					.toLowerCase()
-					.replace(/^(kabupaten|kab\.|kota)\s*/i, "")
+					.replace(/^(kabupaten|kab\.?|kota administrasi|kota)\s+/i, "")
+					.replace(/\s+/g, "")
 					.trim();
 
 			const villageMatches =
@@ -179,6 +114,21 @@ export default {
 
 			const regencyMatches =
 				normalize(regency) === normalize(bmkgLocation.kotkab ?? "");
+
+			console.log("[DEBUG] Validation BMKG:", {
+				geocodedVillage: village,
+				bmkgVillage: bmkgLocation.desa,
+				normalizedGeocodedVillage: normalize(village),
+				normalizedBmkgVillage: normalize(bmkgLocation.desa ?? ""),
+
+				geocodedRegency: regency,
+				bmkgRegency: bmkgLocation.kotkab,
+				normalizedGeocodedRegency: normalize(regency),
+				normalizedBmkgRegency: normalize(bmkgLocation.kotkab ?? ""),
+
+				villageMatches,
+				regencyMatches,
+			});
 
 			if (!villageMatches || !regencyMatches) {
 				return response.error(

@@ -8,10 +8,16 @@ import {
 import { prisma } from "../utils/prisma";
 import { Prisma } from "../../generated/prisma";
 
+import {
+	geocodeLocationById,
+	syncForecastByLocationId,
+} from "../services/weather.service";
+
 export default {
 	async createSites(req: IReqUser, res: Response) {
 		try {
 			const io = req.app.get("io");
+
 			const validation = createTourismSiteSchema.safeParse(req.body);
 
 			if (!validation.success) {
@@ -31,6 +37,7 @@ export default {
 				return new Date(`1970-01-01T${normalized}Z`);
 			};
 
+			// 1. Buat lokasi dan tempat wisata.
 			const result = await prisma.$transaction(async (tx) => {
 				const location = await tx.location.create({
 					data: {
@@ -61,9 +68,43 @@ export default {
 				return tourismSite;
 			});
 
-			io.emit("tourismSiteCreated", result);
+			// 2. Ambil prakiraan cuaca.
+			// Jika gagal, tempat wisata tetap berhasil dibuat.
+			let weather = null;
+			let weatherError: string | null = null;
 
-			return response.created(res, result);
+			try {
+				await geocodeLocationById(result.location.id);
+
+				weather = await syncForecastByLocationId(result.location.id);
+			} catch (error) {
+				console.error("Gagal mengambil cuaca:", error);
+
+				weatherError =
+					error instanceof Error ? error.message : "Gagal mengambil data cuaca";
+			}
+
+			// 3. Ambil kembali tempat wisata beserta lokasi terbaru.
+			const updatedSite = await prisma.tourismSite.findUnique({
+				where: {
+					id: result.id,
+				},
+				include: {
+					location: true,
+				},
+			});
+
+			const responseData = {
+				tourismSite: updatedSite ?? result,
+				weather,
+				weatherError,
+			};
+
+			// 4. Kirim event realtime.
+			io.emit("tourismSiteCreated", responseData);
+
+			// 5. Kirim response.
+			return response.created(res, responseData);
 		} catch (error) {
 			return response.error(res, error, "Failed to create tourism site");
 		}
@@ -71,8 +112,9 @@ export default {
 	async getAllSites(req: IReqUser, res: Response) {
 		try {
 			const io = req.app.get("io");
-			const page = Number(req.query.page ?? 1);
-			const limit = Number(req.query.limit ?? 10);
+
+			const page = Math.max(1, Number(req.query.page ?? 1));
+			const limit = Math.max(1, Number(req.query.limit ?? 10));
 			const search = String(req.query.search ?? "");
 
 			const skip = (page - 1) * limit;
@@ -90,7 +132,8 @@ export default {
 				];
 			}
 
-			const [data, totalData] = await Promise.all([
+			// 1. Ambil tempat wisata dan lokasinya.
+			const [sites, totalData] = await Promise.all([
 				prisma.tourismSite.findMany({
 					where,
 					skip,
@@ -98,13 +141,96 @@ export default {
 					orderBy: {
 						createdAt: "desc",
 					},
+					include: {
+						location: true,
+					},
 				}),
+
 				prisma.tourismSite.count({
 					where,
 				}),
 			]);
 
+			// 2. Tentukan rentang pencarian prakiraan cuaca.
+			const now = Date.now();
+
+			const startTime = new Date(now - 24 * 60 * 60 * 1000);
+
+			const endTime = new Date(now + 72 * 60 * 60 * 1000);
+
+			// 3. Ambil prakiraan cuaca untuk semua lokasi pada halaman ini.
+			const locationIds = sites.map((site) => site.locationId);
+
+			const weatherLogs = locationIds.length
+				? await prisma.weatherLog.findMany({
+						where: {
+							locationId: {
+								in: locationIds,
+							},
+							dataType: "FORECAST",
+							provider: "BMKG",
+							validAt: {
+								not: null,
+								gte: startTime,
+								lte: endTime,
+							},
+						},
+						orderBy: {
+							validAt: "asc",
+						},
+					})
+				: [];
+
+			// 4. Pilih prakiraan dengan waktu paling dekat untuk setiap lokasi.
+			const nearestWeatherByLocation = new Map<
+				string,
+				(typeof weatherLogs)[number]
+			>();
+
+			for (const weather of weatherLogs) {
+				if (!weather.validAt) continue;
+
+				const existing = nearestWeatherByLocation.get(weather.locationId);
+
+				if (!existing || !existing.validAt) {
+					nearestWeatherByLocation.set(weather.locationId, weather);
+					continue;
+				}
+
+				const currentDifference = Math.abs(weather.validAt.getTime() - now);
+
+				const existingDifference = Math.abs(existing.validAt.getTime() - now);
+
+				if (currentDifference < existingDifference) {
+					nearestWeatherByLocation.set(weather.locationId, weather);
+				}
+			}
+
+			// 5. Gabungkan tempat wisata dengan prakiraan cuacanya.
+			const data = sites.map((site) => {
+				const weather = nearestWeatherByLocation.get(site.locationId);
+
+				return {
+					...site,
+					weather: weather
+						? {
+								temperature:
+									weather.temperature != null ? Number(weather.temperature) : null,
+								humidity: weather.humidity != null ? Number(weather.humidity) : null,
+								windSpeed: weather.windSpeed != null ? Number(weather.windSpeed) : null,
+								weatherCondition: weather.weatherCondition,
+								validAt: weather.validAt,
+								provider: weather.provider,
+								dataType: weather.dataType,
+							}
+						: null,
+				};
+			});
+
+			// 6. Kirim data melalui Socket.IO.
 			io.emit("getOneSites", data);
+
+			// 7. Kirim response HTTP.
 			return response.success(
 				res,
 				{
@@ -116,32 +242,106 @@ export default {
 						totalPage: Math.ceil(totalData / limit),
 					},
 				},
-				"Success Create Sites",
+				"Successfully retrieved tourism sites",
 			);
 		} catch (error) {
 			return response.error(res, error, "Failed to get all sites");
 		}
 	},
+
 	async getOneSites(req: IReqUser, res: Response) {
 		try {
 			const io = req.app.get("io");
 			const { id } = req.params;
-			if (!id || Array.isArray(id)) return response.notFound(res, "Invalid ID");
 
+			if (!id || Array.isArray(id)) {
+				return response.notFound(res, "Invalid ID");
+			}
+
+			// 1. Ambil tempat wisata beserta lokasinya.
 			const result = await prisma.tourismSite.findUnique({
 				where: {
 					id,
 				},
+				include: {
+					location: true,
+				},
 			});
 
-			if (!result) return response.notFound(res, "Data not found");
+			if (!result) {
+				return response.notFound(res, "Data not found");
+			}
 
-			io.emit("getAllSites", result);
-			return response.success(res, result, "Success find one sites");
+			// 2. Tentukan rentang waktu pencarian prakiraan.
+			const now = Date.now();
+
+			const startTime = new Date(now - 24 * 60 * 60 * 1000);
+
+			const endTime = new Date(now + 72 * 60 * 60 * 1000);
+
+			// 3. Ambil prakiraan cuaca terdekat dari database.
+			const weatherLogs = await prisma.weatherLog.findMany({
+				where: {
+					locationId: result.locationId,
+					provider: "BMKG",
+					dataType: "FORECAST",
+					validAt: {
+						not: null,
+						gte: startTime,
+						lte: endTime,
+					},
+				},
+				orderBy: {
+					validAt: "asc",
+				},
+			});
+
+			// 4. Pilih prakiraan dengan waktu paling dekat.
+			const nearestWeather = weatherLogs
+				.filter((weather) => weather.validAt !== null)
+				.sort((a, b) => {
+					const differenceA = Math.abs(a.validAt!.getTime() - now);
+
+					const differenceB = Math.abs(b.validAt!.getTime() - now);
+
+					return differenceA - differenceB;
+				})[0];
+
+			// 5. Gabungkan tempat wisata dengan data cuaca.
+			const data = {
+				...result,
+				weather: nearestWeather
+					? {
+							temperature:
+								nearestWeather.temperature != null
+									? Number(nearestWeather.temperature)
+									: null,
+							humidity:
+								nearestWeather.humidity != null
+									? Number(nearestWeather.humidity)
+									: null,
+							windSpeed:
+								nearestWeather.windSpeed != null
+									? Number(nearestWeather.windSpeed)
+									: null,
+							weatherCondition: nearestWeather.weatherCondition,
+							validAt: nearestWeather.validAt,
+							provider: nearestWeather.provider,
+							dataType: nearestWeather.dataType,
+						}
+					: null,
+			};
+
+			// 6. Kirim event Socket.IO.
+			io.emit("getAllSites", data);
+
+			// 7. Kirim response HTTP.
+			return response.success(res, data, "Successfully retrieved tourism site");
 		} catch (error) {
-			return response.error(res, error, "Failed to find one sites");
+			return response.error(res, error, "Failed to retrieve tourism site");
 		}
 	},
+
 	async updateSites(req: IReqUser, res: Response) {
 		try {
 			const io = req.app.get("io");
