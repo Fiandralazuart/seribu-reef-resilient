@@ -1,0 +1,52 @@
+model MarineArea {
+    id   Int    @id @default(autoincrement())
+    code String @unique
+    name String
+
+    noSurat        String?
+    namaPrakirawan String?
+    namaStasiun    String?
+    alamatStasiun  String?
+    telpStasiun    String?
+    emailStasiun   String?
+
+    issued    DateTime?
+    validFrom DateTime?
+    validTo   DateTime?
+
+    forecasts MarineForecast[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("marine_areas")
+}
+
+model MarineForecast {
+    id     Int      @id @default(autoincrement())
+    areaId Int
+    time   DateTime
+
+    weather String?
+    tempAvg Float?
+    rhAvg   Float?
+
+    windFrom  String?
+    windSpeed Float?
+    windGust  Float?
+
+    waveCat    String?
+    waveHeight Float?
+
+    currentTo    String?
+    currentSpeed Float?
+
+    area MarineArea @relation(fields: [areaId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@unique([areaId, time])
+    @@index([time])
+    @@map("marine_forecasts")
+}

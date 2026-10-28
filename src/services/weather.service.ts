@@ -1,4 +1,5 @@
 import { prisma } from "../utils/prisma";
+import { findBMKGAreaByCoordinates } from "./bigAdministrative.service";
 
 const reverseGeocode = async (latitude: number, longitude: number) => {
 	const url = new URL("https://nominatim.openstreetmap.org/reverse");
@@ -97,73 +98,26 @@ export async function geocodeLocationById(locationId: string) {
 	});
 
 	if (!location) {
-		throw new Error("Location tidak ditemukan");
+		throw new Error("Lokasi tidak ditemukan.");
 	}
 
-	// Jika kode wilayah sudah tersedia, tidak perlu geocoding ulang.
 	if (location.bmkgAreaCode) {
-		return location;
+		return location.bmkgAreaCode;
 	}
 
-	const latitude = Number(location.latitude);
-	const longitude = Number(location.longitude);
+	const result = await findBMKGAreaByCoordinates(
+		Number(location.latitude),
+		Number(location.longitude),
+	);
 
-	if (
-		!Number.isFinite(latitude) ||
-		!Number.isFinite(longitude) ||
-		latitude < -90 ||
-		latitude > 90 ||
-		longitude < -180 ||
-		longitude > 180
-	) {
-		throw new Error("Koordinat lokasi tidak valid");
-	}
-
-	const geocoded = await reverseGeocode(latitude, longitude);
-
-	const address = geocoded.address;
-
-	if (!address) {
-		throw new Error("Informasi wilayah tidak ditemukan dari geocoding");
-	}
-
-	const village = address.village ?? address.town ?? address.municipality;
-
-	const regency = address.city ?? address.municipality ?? address.county;
-
-	if (!village || !regency) {
-		throw new Error("Nama desa atau kabupaten tidak ditemukan");
-	}
-
-	const bmkgArea = await findBMKGArea(village, regency);
-
-	if (!bmkgArea) {
-		throw new Error(
-			`Kode wilayah BMKG tidak ditemukan untuk ${village}, ${regency}`,
-		);
-	}
-
-	const bmkgLocation = await validateBMKGAreaCode(bmkgArea.adm4);
-
-	const normalize = (value: string) =>
-		value
-			.toLowerCase()
-			.replace(/^(kabupaten|kab\.|kota)\s*/i, "")
-			.trim();
-
-	if (
-		normalize(village) !== normalize(bmkgLocation.desa ?? "") ||
-		normalize(regency) !== normalize(bmkgLocation.kotkab ?? "")
-	) {
-		throw new Error("Wilayah hasil geocoding tidak cocok dengan kode BMKG");
-	}
-
-	return prisma.location.update({
+	await prisma.location.update({
 		where: { id: locationId },
 		data: {
-			bmkgAreaCode: bmkgLocation.adm4,
+			bmkgAreaCode: result.adm4,
 		},
 	});
+
+	return result.adm4;
 }
 
 /**

@@ -29,6 +29,16 @@ export type WeatherLog = $Result.DefaultSelection<Prisma.$WeatherLogPayload>
  */
 export type BMKGArea = $Result.DefaultSelection<Prisma.$BMKGAreaPayload>
 /**
+ * Model MarineArea
+ * 
+ */
+export type MarineArea = $Result.DefaultSelection<Prisma.$MarineAreaPayload>
+/**
+ * Model MarineForecast
+ * 
+ */
+export type MarineForecast = $Result.DefaultSelection<Prisma.$MarineForecastPayload>
+/**
  * Model TourismSite
  * 
  */
@@ -242,6 +252,26 @@ export class PrismaClient<
     * ```
     */
   get bMKGArea(): Prisma.BMKGAreaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.marineArea`: Exposes CRUD operations for the **MarineArea** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MarineAreas
+    * const marineAreas = await prisma.marineArea.findMany()
+    * ```
+    */
+  get marineArea(): Prisma.MarineAreaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.marineForecast`: Exposes CRUD operations for the **MarineForecast** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MarineForecasts
+    * const marineForecasts = await prisma.marineForecast.findMany()
+    * ```
+    */
+  get marineForecast(): Prisma.MarineForecastDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.tourismSite`: Exposes CRUD operations for the **TourismSite** model.
@@ -706,6 +736,8 @@ export namespace Prisma {
     Location: 'Location',
     WeatherLog: 'WeatherLog',
     BMKGArea: 'BMKGArea',
+    MarineArea: 'MarineArea',
+    MarineForecast: 'MarineForecast',
     TourismSite: 'TourismSite',
     User: 'User'
   };
@@ -726,7 +758,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "location" | "weatherLog" | "bMKGArea" | "tourismSite" | "user"
+      modelProps: "location" | "weatherLog" | "bMKGArea" | "marineArea" | "marineForecast" | "tourismSite" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -949,6 +981,154 @@ export namespace Prisma {
           count: {
             args: Prisma.BMKGAreaCountArgs<ExtArgs>
             result: $Utils.Optional<BMKGAreaCountAggregateOutputType> | number
+          }
+        }
+      }
+      MarineArea: {
+        payload: Prisma.$MarineAreaPayload<ExtArgs>
+        fields: Prisma.MarineAreaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MarineAreaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MarineAreaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>
+          }
+          findFirst: {
+            args: Prisma.MarineAreaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MarineAreaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>
+          }
+          findMany: {
+            args: Prisma.MarineAreaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>[]
+          }
+          create: {
+            args: Prisma.MarineAreaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>
+          }
+          createMany: {
+            args: Prisma.MarineAreaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MarineAreaCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>[]
+          }
+          delete: {
+            args: Prisma.MarineAreaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>
+          }
+          update: {
+            args: Prisma.MarineAreaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>
+          }
+          deleteMany: {
+            args: Prisma.MarineAreaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MarineAreaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MarineAreaUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>[]
+          }
+          upsert: {
+            args: Prisma.MarineAreaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineAreaPayload>
+          }
+          aggregate: {
+            args: Prisma.MarineAreaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMarineArea>
+          }
+          groupBy: {
+            args: Prisma.MarineAreaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MarineAreaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MarineAreaCountArgs<ExtArgs>
+            result: $Utils.Optional<MarineAreaCountAggregateOutputType> | number
+          }
+        }
+      }
+      MarineForecast: {
+        payload: Prisma.$MarineForecastPayload<ExtArgs>
+        fields: Prisma.MarineForecastFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MarineForecastFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MarineForecastFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>
+          }
+          findFirst: {
+            args: Prisma.MarineForecastFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MarineForecastFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>
+          }
+          findMany: {
+            args: Prisma.MarineForecastFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>[]
+          }
+          create: {
+            args: Prisma.MarineForecastCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>
+          }
+          createMany: {
+            args: Prisma.MarineForecastCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MarineForecastCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>[]
+          }
+          delete: {
+            args: Prisma.MarineForecastDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>
+          }
+          update: {
+            args: Prisma.MarineForecastUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>
+          }
+          deleteMany: {
+            args: Prisma.MarineForecastDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MarineForecastUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MarineForecastUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>[]
+          }
+          upsert: {
+            args: Prisma.MarineForecastUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarineForecastPayload>
+          }
+          aggregate: {
+            args: Prisma.MarineForecastAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMarineForecast>
+          }
+          groupBy: {
+            args: Prisma.MarineForecastGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MarineForecastGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MarineForecastCountArgs<ExtArgs>
+            result: $Utils.Optional<MarineForecastCountAggregateOutputType> | number
           }
         }
       }
@@ -1199,6 +1379,8 @@ export namespace Prisma {
     location?: LocationOmit
     weatherLog?: WeatherLogOmit
     bMKGArea?: BMKGAreaOmit
+    marineArea?: MarineAreaOmit
+    marineForecast?: MarineForecastOmit
     tourismSite?: TourismSiteOmit
     user?: UserOmit
   }
@@ -1313,6 +1495,37 @@ export namespace Prisma {
    */
   export type LocationCountOutputTypeCountTourismSitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TourismSiteWhereInput
+  }
+
+
+  /**
+   * Count Type MarineAreaCountOutputType
+   */
+
+  export type MarineAreaCountOutputType = {
+    forecasts: number
+  }
+
+  export type MarineAreaCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    forecasts?: boolean | MarineAreaCountOutputTypeCountForecastsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MarineAreaCountOutputType without action
+   */
+  export type MarineAreaCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineAreaCountOutputType
+     */
+    select?: MarineAreaCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MarineAreaCountOutputType without action
+   */
+  export type MarineAreaCountOutputTypeCountForecastsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarineForecastWhereInput
   }
 
 
@@ -4817,6 +5030,2477 @@ export namespace Prisma {
 
 
   /**
+   * Model MarineArea
+   */
+
+  export type AggregateMarineArea = {
+    _count: MarineAreaCountAggregateOutputType | null
+    _avg: MarineAreaAvgAggregateOutputType | null
+    _sum: MarineAreaSumAggregateOutputType | null
+    _min: MarineAreaMinAggregateOutputType | null
+    _max: MarineAreaMaxAggregateOutputType | null
+  }
+
+  export type MarineAreaAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type MarineAreaSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type MarineAreaMinAggregateOutputType = {
+    id: number | null
+    code: string | null
+    name: string | null
+    noSurat: string | null
+    namaPrakirawan: string | null
+    namaStasiun: string | null
+    alamatStasiun: string | null
+    telpStasiun: string | null
+    emailStasiun: string | null
+    issued: Date | null
+    validFrom: Date | null
+    validTo: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarineAreaMaxAggregateOutputType = {
+    id: number | null
+    code: string | null
+    name: string | null
+    noSurat: string | null
+    namaPrakirawan: string | null
+    namaStasiun: string | null
+    alamatStasiun: string | null
+    telpStasiun: string | null
+    emailStasiun: string | null
+    issued: Date | null
+    validFrom: Date | null
+    validTo: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarineAreaCountAggregateOutputType = {
+    id: number
+    code: number
+    name: number
+    noSurat: number
+    namaPrakirawan: number
+    namaStasiun: number
+    alamatStasiun: number
+    telpStasiun: number
+    emailStasiun: number
+    issued: number
+    validFrom: number
+    validTo: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MarineAreaAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type MarineAreaSumAggregateInputType = {
+    id?: true
+  }
+
+  export type MarineAreaMinAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    noSurat?: true
+    namaPrakirawan?: true
+    namaStasiun?: true
+    alamatStasiun?: true
+    telpStasiun?: true
+    emailStasiun?: true
+    issued?: true
+    validFrom?: true
+    validTo?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarineAreaMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    noSurat?: true
+    namaPrakirawan?: true
+    namaStasiun?: true
+    alamatStasiun?: true
+    telpStasiun?: true
+    emailStasiun?: true
+    issued?: true
+    validFrom?: true
+    validTo?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarineAreaCountAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    noSurat?: true
+    namaPrakirawan?: true
+    namaStasiun?: true
+    alamatStasiun?: true
+    telpStasiun?: true
+    emailStasiun?: true
+    issued?: true
+    validFrom?: true
+    validTo?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MarineAreaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarineArea to aggregate.
+     */
+    where?: MarineAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineAreas to fetch.
+     */
+    orderBy?: MarineAreaOrderByWithRelationInput | MarineAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MarineAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineAreas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MarineAreas
+    **/
+    _count?: true | MarineAreaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MarineAreaAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MarineAreaSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MarineAreaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MarineAreaMaxAggregateInputType
+  }
+
+  export type GetMarineAreaAggregateType<T extends MarineAreaAggregateArgs> = {
+        [P in keyof T & keyof AggregateMarineArea]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMarineArea[P]>
+      : GetScalarType<T[P], AggregateMarineArea[P]>
+  }
+
+
+
+
+  export type MarineAreaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarineAreaWhereInput
+    orderBy?: MarineAreaOrderByWithAggregationInput | MarineAreaOrderByWithAggregationInput[]
+    by: MarineAreaScalarFieldEnum[] | MarineAreaScalarFieldEnum
+    having?: MarineAreaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MarineAreaCountAggregateInputType | true
+    _avg?: MarineAreaAvgAggregateInputType
+    _sum?: MarineAreaSumAggregateInputType
+    _min?: MarineAreaMinAggregateInputType
+    _max?: MarineAreaMaxAggregateInputType
+  }
+
+  export type MarineAreaGroupByOutputType = {
+    id: number
+    code: string
+    name: string
+    noSurat: string | null
+    namaPrakirawan: string | null
+    namaStasiun: string | null
+    alamatStasiun: string | null
+    telpStasiun: string | null
+    emailStasiun: string | null
+    issued: Date | null
+    validFrom: Date | null
+    validTo: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MarineAreaCountAggregateOutputType | null
+    _avg: MarineAreaAvgAggregateOutputType | null
+    _sum: MarineAreaSumAggregateOutputType | null
+    _min: MarineAreaMinAggregateOutputType | null
+    _max: MarineAreaMaxAggregateOutputType | null
+  }
+
+  type GetMarineAreaGroupByPayload<T extends MarineAreaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MarineAreaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MarineAreaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MarineAreaGroupByOutputType[P]>
+            : GetScalarType<T[P], MarineAreaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MarineAreaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    noSurat?: boolean
+    namaPrakirawan?: boolean
+    namaStasiun?: boolean
+    alamatStasiun?: boolean
+    telpStasiun?: boolean
+    emailStasiun?: boolean
+    issued?: boolean
+    validFrom?: boolean
+    validTo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    forecasts?: boolean | MarineArea$forecastsArgs<ExtArgs>
+    _count?: boolean | MarineAreaCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marineArea"]>
+
+  export type MarineAreaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    noSurat?: boolean
+    namaPrakirawan?: boolean
+    namaStasiun?: boolean
+    alamatStasiun?: boolean
+    telpStasiun?: boolean
+    emailStasiun?: boolean
+    issued?: boolean
+    validFrom?: boolean
+    validTo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["marineArea"]>
+
+  export type MarineAreaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    noSurat?: boolean
+    namaPrakirawan?: boolean
+    namaStasiun?: boolean
+    alamatStasiun?: boolean
+    telpStasiun?: boolean
+    emailStasiun?: boolean
+    issued?: boolean
+    validFrom?: boolean
+    validTo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["marineArea"]>
+
+  export type MarineAreaSelectScalar = {
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    noSurat?: boolean
+    namaPrakirawan?: boolean
+    namaStasiun?: boolean
+    alamatStasiun?: boolean
+    telpStasiun?: boolean
+    emailStasiun?: boolean
+    issued?: boolean
+    validFrom?: boolean
+    validTo?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MarineAreaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "noSurat" | "namaPrakirawan" | "namaStasiun" | "alamatStasiun" | "telpStasiun" | "emailStasiun" | "issued" | "validFrom" | "validTo" | "createdAt" | "updatedAt", ExtArgs["result"]["marineArea"]>
+  export type MarineAreaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    forecasts?: boolean | MarineArea$forecastsArgs<ExtArgs>
+    _count?: boolean | MarineAreaCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type MarineAreaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type MarineAreaIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $MarineAreaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MarineArea"
+    objects: {
+      forecasts: Prisma.$MarineForecastPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      code: string
+      name: string
+      noSurat: string | null
+      namaPrakirawan: string | null
+      namaStasiun: string | null
+      alamatStasiun: string | null
+      telpStasiun: string | null
+      emailStasiun: string | null
+      issued: Date | null
+      validFrom: Date | null
+      validTo: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["marineArea"]>
+    composites: {}
+  }
+
+  type MarineAreaGetPayload<S extends boolean | null | undefined | MarineAreaDefaultArgs> = $Result.GetResult<Prisma.$MarineAreaPayload, S>
+
+  type MarineAreaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MarineAreaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MarineAreaCountAggregateInputType | true
+    }
+
+  export interface MarineAreaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MarineArea'], meta: { name: 'MarineArea' } }
+    /**
+     * Find zero or one MarineArea that matches the filter.
+     * @param {MarineAreaFindUniqueArgs} args - Arguments to find a MarineArea
+     * @example
+     * // Get one MarineArea
+     * const marineArea = await prisma.marineArea.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MarineAreaFindUniqueArgs>(args: SelectSubset<T, MarineAreaFindUniqueArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MarineArea that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MarineAreaFindUniqueOrThrowArgs} args - Arguments to find a MarineArea
+     * @example
+     * // Get one MarineArea
+     * const marineArea = await prisma.marineArea.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MarineAreaFindUniqueOrThrowArgs>(args: SelectSubset<T, MarineAreaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarineArea that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineAreaFindFirstArgs} args - Arguments to find a MarineArea
+     * @example
+     * // Get one MarineArea
+     * const marineArea = await prisma.marineArea.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MarineAreaFindFirstArgs>(args?: SelectSubset<T, MarineAreaFindFirstArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarineArea that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineAreaFindFirstOrThrowArgs} args - Arguments to find a MarineArea
+     * @example
+     * // Get one MarineArea
+     * const marineArea = await prisma.marineArea.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MarineAreaFindFirstOrThrowArgs>(args?: SelectSubset<T, MarineAreaFindFirstOrThrowArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MarineAreas that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineAreaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MarineAreas
+     * const marineAreas = await prisma.marineArea.findMany()
+     * 
+     * // Get first 10 MarineAreas
+     * const marineAreas = await prisma.marineArea.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const marineAreaWithIdOnly = await prisma.marineArea.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MarineAreaFindManyArgs>(args?: SelectSubset<T, MarineAreaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MarineArea.
+     * @param {MarineAreaCreateArgs} args - Arguments to create a MarineArea.
+     * @example
+     * // Create one MarineArea
+     * const MarineArea = await prisma.marineArea.create({
+     *   data: {
+     *     // ... data to create a MarineArea
+     *   }
+     * })
+     * 
+     */
+    create<T extends MarineAreaCreateArgs>(args: SelectSubset<T, MarineAreaCreateArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MarineAreas.
+     * @param {MarineAreaCreateManyArgs} args - Arguments to create many MarineAreas.
+     * @example
+     * // Create many MarineAreas
+     * const marineArea = await prisma.marineArea.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MarineAreaCreateManyArgs>(args?: SelectSubset<T, MarineAreaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MarineAreas and returns the data saved in the database.
+     * @param {MarineAreaCreateManyAndReturnArgs} args - Arguments to create many MarineAreas.
+     * @example
+     * // Create many MarineAreas
+     * const marineArea = await prisma.marineArea.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MarineAreas and only return the `id`
+     * const marineAreaWithIdOnly = await prisma.marineArea.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MarineAreaCreateManyAndReturnArgs>(args?: SelectSubset<T, MarineAreaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MarineArea.
+     * @param {MarineAreaDeleteArgs} args - Arguments to delete one MarineArea.
+     * @example
+     * // Delete one MarineArea
+     * const MarineArea = await prisma.marineArea.delete({
+     *   where: {
+     *     // ... filter to delete one MarineArea
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MarineAreaDeleteArgs>(args: SelectSubset<T, MarineAreaDeleteArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MarineArea.
+     * @param {MarineAreaUpdateArgs} args - Arguments to update one MarineArea.
+     * @example
+     * // Update one MarineArea
+     * const marineArea = await prisma.marineArea.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MarineAreaUpdateArgs>(args: SelectSubset<T, MarineAreaUpdateArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MarineAreas.
+     * @param {MarineAreaDeleteManyArgs} args - Arguments to filter MarineAreas to delete.
+     * @example
+     * // Delete a few MarineAreas
+     * const { count } = await prisma.marineArea.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MarineAreaDeleteManyArgs>(args?: SelectSubset<T, MarineAreaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarineAreas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineAreaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MarineAreas
+     * const marineArea = await prisma.marineArea.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MarineAreaUpdateManyArgs>(args: SelectSubset<T, MarineAreaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarineAreas and returns the data updated in the database.
+     * @param {MarineAreaUpdateManyAndReturnArgs} args - Arguments to update many MarineAreas.
+     * @example
+     * // Update many MarineAreas
+     * const marineArea = await prisma.marineArea.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MarineAreas and only return the `id`
+     * const marineAreaWithIdOnly = await prisma.marineArea.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MarineAreaUpdateManyAndReturnArgs>(args: SelectSubset<T, MarineAreaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MarineArea.
+     * @param {MarineAreaUpsertArgs} args - Arguments to update or create a MarineArea.
+     * @example
+     * // Update or create a MarineArea
+     * const marineArea = await prisma.marineArea.upsert({
+     *   create: {
+     *     // ... data to create a MarineArea
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MarineArea we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MarineAreaUpsertArgs>(args: SelectSubset<T, MarineAreaUpsertArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MarineAreas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineAreaCountArgs} args - Arguments to filter MarineAreas to count.
+     * @example
+     * // Count the number of MarineAreas
+     * const count = await prisma.marineArea.count({
+     *   where: {
+     *     // ... the filter for the MarineAreas we want to count
+     *   }
+     * })
+    **/
+    count<T extends MarineAreaCountArgs>(
+      args?: Subset<T, MarineAreaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MarineAreaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MarineArea.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineAreaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MarineAreaAggregateArgs>(args: Subset<T, MarineAreaAggregateArgs>): Prisma.PrismaPromise<GetMarineAreaAggregateType<T>>
+
+    /**
+     * Group by MarineArea.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineAreaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MarineAreaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MarineAreaGroupByArgs['orderBy'] }
+        : { orderBy?: MarineAreaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MarineAreaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMarineAreaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MarineArea model
+   */
+  readonly fields: MarineAreaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MarineArea.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MarineAreaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    forecasts<T extends MarineArea$forecastsArgs<ExtArgs> = {}>(args?: Subset<T, MarineArea$forecastsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MarineArea model
+   */
+  interface MarineAreaFieldRefs {
+    readonly id: FieldRef<"MarineArea", 'Int'>
+    readonly code: FieldRef<"MarineArea", 'String'>
+    readonly name: FieldRef<"MarineArea", 'String'>
+    readonly noSurat: FieldRef<"MarineArea", 'String'>
+    readonly namaPrakirawan: FieldRef<"MarineArea", 'String'>
+    readonly namaStasiun: FieldRef<"MarineArea", 'String'>
+    readonly alamatStasiun: FieldRef<"MarineArea", 'String'>
+    readonly telpStasiun: FieldRef<"MarineArea", 'String'>
+    readonly emailStasiun: FieldRef<"MarineArea", 'String'>
+    readonly issued: FieldRef<"MarineArea", 'DateTime'>
+    readonly validFrom: FieldRef<"MarineArea", 'DateTime'>
+    readonly validTo: FieldRef<"MarineArea", 'DateTime'>
+    readonly createdAt: FieldRef<"MarineArea", 'DateTime'>
+    readonly updatedAt: FieldRef<"MarineArea", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MarineArea findUnique
+   */
+  export type MarineAreaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineArea to fetch.
+     */
+    where: MarineAreaWhereUniqueInput
+  }
+
+  /**
+   * MarineArea findUniqueOrThrow
+   */
+  export type MarineAreaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineArea to fetch.
+     */
+    where: MarineAreaWhereUniqueInput
+  }
+
+  /**
+   * MarineArea findFirst
+   */
+  export type MarineAreaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineArea to fetch.
+     */
+    where?: MarineAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineAreas to fetch.
+     */
+    orderBy?: MarineAreaOrderByWithRelationInput | MarineAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarineAreas.
+     */
+    cursor?: MarineAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineAreas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarineAreas.
+     */
+    distinct?: MarineAreaScalarFieldEnum | MarineAreaScalarFieldEnum[]
+  }
+
+  /**
+   * MarineArea findFirstOrThrow
+   */
+  export type MarineAreaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineArea to fetch.
+     */
+    where?: MarineAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineAreas to fetch.
+     */
+    orderBy?: MarineAreaOrderByWithRelationInput | MarineAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarineAreas.
+     */
+    cursor?: MarineAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineAreas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarineAreas.
+     */
+    distinct?: MarineAreaScalarFieldEnum | MarineAreaScalarFieldEnum[]
+  }
+
+  /**
+   * MarineArea findMany
+   */
+  export type MarineAreaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineAreas to fetch.
+     */
+    where?: MarineAreaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineAreas to fetch.
+     */
+    orderBy?: MarineAreaOrderByWithRelationInput | MarineAreaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MarineAreas.
+     */
+    cursor?: MarineAreaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineAreas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineAreas.
+     */
+    skip?: number
+    distinct?: MarineAreaScalarFieldEnum | MarineAreaScalarFieldEnum[]
+  }
+
+  /**
+   * MarineArea create
+   */
+  export type MarineAreaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MarineArea.
+     */
+    data: XOR<MarineAreaCreateInput, MarineAreaUncheckedCreateInput>
+  }
+
+  /**
+   * MarineArea createMany
+   */
+  export type MarineAreaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MarineAreas.
+     */
+    data: MarineAreaCreateManyInput | MarineAreaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MarineArea createManyAndReturn
+   */
+  export type MarineAreaCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * The data used to create many MarineAreas.
+     */
+    data: MarineAreaCreateManyInput | MarineAreaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MarineArea update
+   */
+  export type MarineAreaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MarineArea.
+     */
+    data: XOR<MarineAreaUpdateInput, MarineAreaUncheckedUpdateInput>
+    /**
+     * Choose, which MarineArea to update.
+     */
+    where: MarineAreaWhereUniqueInput
+  }
+
+  /**
+   * MarineArea updateMany
+   */
+  export type MarineAreaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MarineAreas.
+     */
+    data: XOR<MarineAreaUpdateManyMutationInput, MarineAreaUncheckedUpdateManyInput>
+    /**
+     * Filter which MarineAreas to update
+     */
+    where?: MarineAreaWhereInput
+    /**
+     * Limit how many MarineAreas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarineArea updateManyAndReturn
+   */
+  export type MarineAreaUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * The data used to update MarineAreas.
+     */
+    data: XOR<MarineAreaUpdateManyMutationInput, MarineAreaUncheckedUpdateManyInput>
+    /**
+     * Filter which MarineAreas to update
+     */
+    where?: MarineAreaWhereInput
+    /**
+     * Limit how many MarineAreas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarineArea upsert
+   */
+  export type MarineAreaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MarineArea to update in case it exists.
+     */
+    where: MarineAreaWhereUniqueInput
+    /**
+     * In case the MarineArea found by the `where` argument doesn't exist, create a new MarineArea with this data.
+     */
+    create: XOR<MarineAreaCreateInput, MarineAreaUncheckedCreateInput>
+    /**
+     * In case the MarineArea was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MarineAreaUpdateInput, MarineAreaUncheckedUpdateInput>
+  }
+
+  /**
+   * MarineArea delete
+   */
+  export type MarineAreaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+    /**
+     * Filter which MarineArea to delete.
+     */
+    where: MarineAreaWhereUniqueInput
+  }
+
+  /**
+   * MarineArea deleteMany
+   */
+  export type MarineAreaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarineAreas to delete
+     */
+    where?: MarineAreaWhereInput
+    /**
+     * Limit how many MarineAreas to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarineArea.forecasts
+   */
+  export type MarineArea$forecastsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    where?: MarineForecastWhereInput
+    orderBy?: MarineForecastOrderByWithRelationInput | MarineForecastOrderByWithRelationInput[]
+    cursor?: MarineForecastWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MarineForecastScalarFieldEnum | MarineForecastScalarFieldEnum[]
+  }
+
+  /**
+   * MarineArea without action
+   */
+  export type MarineAreaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineArea
+     */
+    select?: MarineAreaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineArea
+     */
+    omit?: MarineAreaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineAreaInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MarineForecast
+   */
+
+  export type AggregateMarineForecast = {
+    _count: MarineForecastCountAggregateOutputType | null
+    _avg: MarineForecastAvgAggregateOutputType | null
+    _sum: MarineForecastSumAggregateOutputType | null
+    _min: MarineForecastMinAggregateOutputType | null
+    _max: MarineForecastMaxAggregateOutputType | null
+  }
+
+  export type MarineForecastAvgAggregateOutputType = {
+    id: number | null
+    areaId: number | null
+    tempAvg: number | null
+    rhAvg: number | null
+    windSpeed: number | null
+    windGust: number | null
+    waveHeight: number | null
+    currentSpeed: number | null
+  }
+
+  export type MarineForecastSumAggregateOutputType = {
+    id: number | null
+    areaId: number | null
+    tempAvg: number | null
+    rhAvg: number | null
+    windSpeed: number | null
+    windGust: number | null
+    waveHeight: number | null
+    currentSpeed: number | null
+  }
+
+  export type MarineForecastMinAggregateOutputType = {
+    id: number | null
+    areaId: number | null
+    time: Date | null
+    weather: string | null
+    tempAvg: number | null
+    rhAvg: number | null
+    windFrom: string | null
+    windSpeed: number | null
+    windGust: number | null
+    waveCat: string | null
+    waveHeight: number | null
+    currentTo: string | null
+    currentSpeed: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarineForecastMaxAggregateOutputType = {
+    id: number | null
+    areaId: number | null
+    time: Date | null
+    weather: string | null
+    tempAvg: number | null
+    rhAvg: number | null
+    windFrom: string | null
+    windSpeed: number | null
+    windGust: number | null
+    waveCat: string | null
+    waveHeight: number | null
+    currentTo: string | null
+    currentSpeed: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarineForecastCountAggregateOutputType = {
+    id: number
+    areaId: number
+    time: number
+    weather: number
+    tempAvg: number
+    rhAvg: number
+    windFrom: number
+    windSpeed: number
+    windGust: number
+    waveCat: number
+    waveHeight: number
+    currentTo: number
+    currentSpeed: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MarineForecastAvgAggregateInputType = {
+    id?: true
+    areaId?: true
+    tempAvg?: true
+    rhAvg?: true
+    windSpeed?: true
+    windGust?: true
+    waveHeight?: true
+    currentSpeed?: true
+  }
+
+  export type MarineForecastSumAggregateInputType = {
+    id?: true
+    areaId?: true
+    tempAvg?: true
+    rhAvg?: true
+    windSpeed?: true
+    windGust?: true
+    waveHeight?: true
+    currentSpeed?: true
+  }
+
+  export type MarineForecastMinAggregateInputType = {
+    id?: true
+    areaId?: true
+    time?: true
+    weather?: true
+    tempAvg?: true
+    rhAvg?: true
+    windFrom?: true
+    windSpeed?: true
+    windGust?: true
+    waveCat?: true
+    waveHeight?: true
+    currentTo?: true
+    currentSpeed?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarineForecastMaxAggregateInputType = {
+    id?: true
+    areaId?: true
+    time?: true
+    weather?: true
+    tempAvg?: true
+    rhAvg?: true
+    windFrom?: true
+    windSpeed?: true
+    windGust?: true
+    waveCat?: true
+    waveHeight?: true
+    currentTo?: true
+    currentSpeed?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarineForecastCountAggregateInputType = {
+    id?: true
+    areaId?: true
+    time?: true
+    weather?: true
+    tempAvg?: true
+    rhAvg?: true
+    windFrom?: true
+    windSpeed?: true
+    windGust?: true
+    waveCat?: true
+    waveHeight?: true
+    currentTo?: true
+    currentSpeed?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MarineForecastAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarineForecast to aggregate.
+     */
+    where?: MarineForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineForecasts to fetch.
+     */
+    orderBy?: MarineForecastOrderByWithRelationInput | MarineForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MarineForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineForecasts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MarineForecasts
+    **/
+    _count?: true | MarineForecastCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MarineForecastAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MarineForecastSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MarineForecastMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MarineForecastMaxAggregateInputType
+  }
+
+  export type GetMarineForecastAggregateType<T extends MarineForecastAggregateArgs> = {
+        [P in keyof T & keyof AggregateMarineForecast]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMarineForecast[P]>
+      : GetScalarType<T[P], AggregateMarineForecast[P]>
+  }
+
+
+
+
+  export type MarineForecastGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarineForecastWhereInput
+    orderBy?: MarineForecastOrderByWithAggregationInput | MarineForecastOrderByWithAggregationInput[]
+    by: MarineForecastScalarFieldEnum[] | MarineForecastScalarFieldEnum
+    having?: MarineForecastScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MarineForecastCountAggregateInputType | true
+    _avg?: MarineForecastAvgAggregateInputType
+    _sum?: MarineForecastSumAggregateInputType
+    _min?: MarineForecastMinAggregateInputType
+    _max?: MarineForecastMaxAggregateInputType
+  }
+
+  export type MarineForecastGroupByOutputType = {
+    id: number
+    areaId: number
+    time: Date
+    weather: string | null
+    tempAvg: number | null
+    rhAvg: number | null
+    windFrom: string | null
+    windSpeed: number | null
+    windGust: number | null
+    waveCat: string | null
+    waveHeight: number | null
+    currentTo: string | null
+    currentSpeed: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MarineForecastCountAggregateOutputType | null
+    _avg: MarineForecastAvgAggregateOutputType | null
+    _sum: MarineForecastSumAggregateOutputType | null
+    _min: MarineForecastMinAggregateOutputType | null
+    _max: MarineForecastMaxAggregateOutputType | null
+  }
+
+  type GetMarineForecastGroupByPayload<T extends MarineForecastGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MarineForecastGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MarineForecastGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MarineForecastGroupByOutputType[P]>
+            : GetScalarType<T[P], MarineForecastGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MarineForecastSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    areaId?: boolean
+    time?: boolean
+    weather?: boolean
+    tempAvg?: boolean
+    rhAvg?: boolean
+    windFrom?: boolean
+    windSpeed?: boolean
+    windGust?: boolean
+    waveCat?: boolean
+    waveHeight?: boolean
+    currentTo?: boolean
+    currentSpeed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    area?: boolean | MarineAreaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marineForecast"]>
+
+  export type MarineForecastSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    areaId?: boolean
+    time?: boolean
+    weather?: boolean
+    tempAvg?: boolean
+    rhAvg?: boolean
+    windFrom?: boolean
+    windSpeed?: boolean
+    windGust?: boolean
+    waveCat?: boolean
+    waveHeight?: boolean
+    currentTo?: boolean
+    currentSpeed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    area?: boolean | MarineAreaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marineForecast"]>
+
+  export type MarineForecastSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    areaId?: boolean
+    time?: boolean
+    weather?: boolean
+    tempAvg?: boolean
+    rhAvg?: boolean
+    windFrom?: boolean
+    windSpeed?: boolean
+    windGust?: boolean
+    waveCat?: boolean
+    waveHeight?: boolean
+    currentTo?: boolean
+    currentSpeed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    area?: boolean | MarineAreaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marineForecast"]>
+
+  export type MarineForecastSelectScalar = {
+    id?: boolean
+    areaId?: boolean
+    time?: boolean
+    weather?: boolean
+    tempAvg?: boolean
+    rhAvg?: boolean
+    windFrom?: boolean
+    windSpeed?: boolean
+    windGust?: boolean
+    waveCat?: boolean
+    waveHeight?: boolean
+    currentTo?: boolean
+    currentSpeed?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MarineForecastOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "areaId" | "time" | "weather" | "tempAvg" | "rhAvg" | "windFrom" | "windSpeed" | "windGust" | "waveCat" | "waveHeight" | "currentTo" | "currentSpeed" | "createdAt" | "updatedAt", ExtArgs["result"]["marineForecast"]>
+  export type MarineForecastInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    area?: boolean | MarineAreaDefaultArgs<ExtArgs>
+  }
+  export type MarineForecastIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    area?: boolean | MarineAreaDefaultArgs<ExtArgs>
+  }
+  export type MarineForecastIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    area?: boolean | MarineAreaDefaultArgs<ExtArgs>
+  }
+
+  export type $MarineForecastPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MarineForecast"
+    objects: {
+      area: Prisma.$MarineAreaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      areaId: number
+      time: Date
+      weather: string | null
+      tempAvg: number | null
+      rhAvg: number | null
+      windFrom: string | null
+      windSpeed: number | null
+      windGust: number | null
+      waveCat: string | null
+      waveHeight: number | null
+      currentTo: string | null
+      currentSpeed: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["marineForecast"]>
+    composites: {}
+  }
+
+  type MarineForecastGetPayload<S extends boolean | null | undefined | MarineForecastDefaultArgs> = $Result.GetResult<Prisma.$MarineForecastPayload, S>
+
+  type MarineForecastCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MarineForecastFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MarineForecastCountAggregateInputType | true
+    }
+
+  export interface MarineForecastDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MarineForecast'], meta: { name: 'MarineForecast' } }
+    /**
+     * Find zero or one MarineForecast that matches the filter.
+     * @param {MarineForecastFindUniqueArgs} args - Arguments to find a MarineForecast
+     * @example
+     * // Get one MarineForecast
+     * const marineForecast = await prisma.marineForecast.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MarineForecastFindUniqueArgs>(args: SelectSubset<T, MarineForecastFindUniqueArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MarineForecast that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MarineForecastFindUniqueOrThrowArgs} args - Arguments to find a MarineForecast
+     * @example
+     * // Get one MarineForecast
+     * const marineForecast = await prisma.marineForecast.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MarineForecastFindUniqueOrThrowArgs>(args: SelectSubset<T, MarineForecastFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarineForecast that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineForecastFindFirstArgs} args - Arguments to find a MarineForecast
+     * @example
+     * // Get one MarineForecast
+     * const marineForecast = await prisma.marineForecast.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MarineForecastFindFirstArgs>(args?: SelectSubset<T, MarineForecastFindFirstArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarineForecast that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineForecastFindFirstOrThrowArgs} args - Arguments to find a MarineForecast
+     * @example
+     * // Get one MarineForecast
+     * const marineForecast = await prisma.marineForecast.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MarineForecastFindFirstOrThrowArgs>(args?: SelectSubset<T, MarineForecastFindFirstOrThrowArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MarineForecasts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineForecastFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MarineForecasts
+     * const marineForecasts = await prisma.marineForecast.findMany()
+     * 
+     * // Get first 10 MarineForecasts
+     * const marineForecasts = await prisma.marineForecast.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const marineForecastWithIdOnly = await prisma.marineForecast.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MarineForecastFindManyArgs>(args?: SelectSubset<T, MarineForecastFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MarineForecast.
+     * @param {MarineForecastCreateArgs} args - Arguments to create a MarineForecast.
+     * @example
+     * // Create one MarineForecast
+     * const MarineForecast = await prisma.marineForecast.create({
+     *   data: {
+     *     // ... data to create a MarineForecast
+     *   }
+     * })
+     * 
+     */
+    create<T extends MarineForecastCreateArgs>(args: SelectSubset<T, MarineForecastCreateArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MarineForecasts.
+     * @param {MarineForecastCreateManyArgs} args - Arguments to create many MarineForecasts.
+     * @example
+     * // Create many MarineForecasts
+     * const marineForecast = await prisma.marineForecast.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MarineForecastCreateManyArgs>(args?: SelectSubset<T, MarineForecastCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MarineForecasts and returns the data saved in the database.
+     * @param {MarineForecastCreateManyAndReturnArgs} args - Arguments to create many MarineForecasts.
+     * @example
+     * // Create many MarineForecasts
+     * const marineForecast = await prisma.marineForecast.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MarineForecasts and only return the `id`
+     * const marineForecastWithIdOnly = await prisma.marineForecast.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MarineForecastCreateManyAndReturnArgs>(args?: SelectSubset<T, MarineForecastCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MarineForecast.
+     * @param {MarineForecastDeleteArgs} args - Arguments to delete one MarineForecast.
+     * @example
+     * // Delete one MarineForecast
+     * const MarineForecast = await prisma.marineForecast.delete({
+     *   where: {
+     *     // ... filter to delete one MarineForecast
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MarineForecastDeleteArgs>(args: SelectSubset<T, MarineForecastDeleteArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MarineForecast.
+     * @param {MarineForecastUpdateArgs} args - Arguments to update one MarineForecast.
+     * @example
+     * // Update one MarineForecast
+     * const marineForecast = await prisma.marineForecast.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MarineForecastUpdateArgs>(args: SelectSubset<T, MarineForecastUpdateArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MarineForecasts.
+     * @param {MarineForecastDeleteManyArgs} args - Arguments to filter MarineForecasts to delete.
+     * @example
+     * // Delete a few MarineForecasts
+     * const { count } = await prisma.marineForecast.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MarineForecastDeleteManyArgs>(args?: SelectSubset<T, MarineForecastDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarineForecasts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineForecastUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MarineForecasts
+     * const marineForecast = await prisma.marineForecast.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MarineForecastUpdateManyArgs>(args: SelectSubset<T, MarineForecastUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarineForecasts and returns the data updated in the database.
+     * @param {MarineForecastUpdateManyAndReturnArgs} args - Arguments to update many MarineForecasts.
+     * @example
+     * // Update many MarineForecasts
+     * const marineForecast = await prisma.marineForecast.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MarineForecasts and only return the `id`
+     * const marineForecastWithIdOnly = await prisma.marineForecast.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MarineForecastUpdateManyAndReturnArgs>(args: SelectSubset<T, MarineForecastUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MarineForecast.
+     * @param {MarineForecastUpsertArgs} args - Arguments to update or create a MarineForecast.
+     * @example
+     * // Update or create a MarineForecast
+     * const marineForecast = await prisma.marineForecast.upsert({
+     *   create: {
+     *     // ... data to create a MarineForecast
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MarineForecast we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MarineForecastUpsertArgs>(args: SelectSubset<T, MarineForecastUpsertArgs<ExtArgs>>): Prisma__MarineForecastClient<$Result.GetResult<Prisma.$MarineForecastPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MarineForecasts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineForecastCountArgs} args - Arguments to filter MarineForecasts to count.
+     * @example
+     * // Count the number of MarineForecasts
+     * const count = await prisma.marineForecast.count({
+     *   where: {
+     *     // ... the filter for the MarineForecasts we want to count
+     *   }
+     * })
+    **/
+    count<T extends MarineForecastCountArgs>(
+      args?: Subset<T, MarineForecastCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MarineForecastCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MarineForecast.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineForecastAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MarineForecastAggregateArgs>(args: Subset<T, MarineForecastAggregateArgs>): Prisma.PrismaPromise<GetMarineForecastAggregateType<T>>
+
+    /**
+     * Group by MarineForecast.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarineForecastGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MarineForecastGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MarineForecastGroupByArgs['orderBy'] }
+        : { orderBy?: MarineForecastGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MarineForecastGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMarineForecastGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MarineForecast model
+   */
+  readonly fields: MarineForecastFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MarineForecast.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MarineForecastClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    area<T extends MarineAreaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MarineAreaDefaultArgs<ExtArgs>>): Prisma__MarineAreaClient<$Result.GetResult<Prisma.$MarineAreaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MarineForecast model
+   */
+  interface MarineForecastFieldRefs {
+    readonly id: FieldRef<"MarineForecast", 'Int'>
+    readonly areaId: FieldRef<"MarineForecast", 'Int'>
+    readonly time: FieldRef<"MarineForecast", 'DateTime'>
+    readonly weather: FieldRef<"MarineForecast", 'String'>
+    readonly tempAvg: FieldRef<"MarineForecast", 'Float'>
+    readonly rhAvg: FieldRef<"MarineForecast", 'Float'>
+    readonly windFrom: FieldRef<"MarineForecast", 'String'>
+    readonly windSpeed: FieldRef<"MarineForecast", 'Float'>
+    readonly windGust: FieldRef<"MarineForecast", 'Float'>
+    readonly waveCat: FieldRef<"MarineForecast", 'String'>
+    readonly waveHeight: FieldRef<"MarineForecast", 'Float'>
+    readonly currentTo: FieldRef<"MarineForecast", 'String'>
+    readonly currentSpeed: FieldRef<"MarineForecast", 'Float'>
+    readonly createdAt: FieldRef<"MarineForecast", 'DateTime'>
+    readonly updatedAt: FieldRef<"MarineForecast", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MarineForecast findUnique
+   */
+  export type MarineForecastFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineForecast to fetch.
+     */
+    where: MarineForecastWhereUniqueInput
+  }
+
+  /**
+   * MarineForecast findUniqueOrThrow
+   */
+  export type MarineForecastFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineForecast to fetch.
+     */
+    where: MarineForecastWhereUniqueInput
+  }
+
+  /**
+   * MarineForecast findFirst
+   */
+  export type MarineForecastFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineForecast to fetch.
+     */
+    where?: MarineForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineForecasts to fetch.
+     */
+    orderBy?: MarineForecastOrderByWithRelationInput | MarineForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarineForecasts.
+     */
+    cursor?: MarineForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineForecasts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarineForecasts.
+     */
+    distinct?: MarineForecastScalarFieldEnum | MarineForecastScalarFieldEnum[]
+  }
+
+  /**
+   * MarineForecast findFirstOrThrow
+   */
+  export type MarineForecastFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineForecast to fetch.
+     */
+    where?: MarineForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineForecasts to fetch.
+     */
+    orderBy?: MarineForecastOrderByWithRelationInput | MarineForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarineForecasts.
+     */
+    cursor?: MarineForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineForecasts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarineForecasts.
+     */
+    distinct?: MarineForecastScalarFieldEnum | MarineForecastScalarFieldEnum[]
+  }
+
+  /**
+   * MarineForecast findMany
+   */
+  export type MarineForecastFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which MarineForecasts to fetch.
+     */
+    where?: MarineForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarineForecasts to fetch.
+     */
+    orderBy?: MarineForecastOrderByWithRelationInput | MarineForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MarineForecasts.
+     */
+    cursor?: MarineForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarineForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarineForecasts.
+     */
+    skip?: number
+    distinct?: MarineForecastScalarFieldEnum | MarineForecastScalarFieldEnum[]
+  }
+
+  /**
+   * MarineForecast create
+   */
+  export type MarineForecastCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MarineForecast.
+     */
+    data: XOR<MarineForecastCreateInput, MarineForecastUncheckedCreateInput>
+  }
+
+  /**
+   * MarineForecast createMany
+   */
+  export type MarineForecastCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MarineForecasts.
+     */
+    data: MarineForecastCreateManyInput | MarineForecastCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MarineForecast createManyAndReturn
+   */
+  export type MarineForecastCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * The data used to create many MarineForecasts.
+     */
+    data: MarineForecastCreateManyInput | MarineForecastCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MarineForecast update
+   */
+  export type MarineForecastUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MarineForecast.
+     */
+    data: XOR<MarineForecastUpdateInput, MarineForecastUncheckedUpdateInput>
+    /**
+     * Choose, which MarineForecast to update.
+     */
+    where: MarineForecastWhereUniqueInput
+  }
+
+  /**
+   * MarineForecast updateMany
+   */
+  export type MarineForecastUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MarineForecasts.
+     */
+    data: XOR<MarineForecastUpdateManyMutationInput, MarineForecastUncheckedUpdateManyInput>
+    /**
+     * Filter which MarineForecasts to update
+     */
+    where?: MarineForecastWhereInput
+    /**
+     * Limit how many MarineForecasts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarineForecast updateManyAndReturn
+   */
+  export type MarineForecastUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * The data used to update MarineForecasts.
+     */
+    data: XOR<MarineForecastUpdateManyMutationInput, MarineForecastUncheckedUpdateManyInput>
+    /**
+     * Filter which MarineForecasts to update
+     */
+    where?: MarineForecastWhereInput
+    /**
+     * Limit how many MarineForecasts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MarineForecast upsert
+   */
+  export type MarineForecastUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MarineForecast to update in case it exists.
+     */
+    where: MarineForecastWhereUniqueInput
+    /**
+     * In case the MarineForecast found by the `where` argument doesn't exist, create a new MarineForecast with this data.
+     */
+    create: XOR<MarineForecastCreateInput, MarineForecastUncheckedCreateInput>
+    /**
+     * In case the MarineForecast was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MarineForecastUpdateInput, MarineForecastUncheckedUpdateInput>
+  }
+
+  /**
+   * MarineForecast delete
+   */
+  export type MarineForecastDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+    /**
+     * Filter which MarineForecast to delete.
+     */
+    where: MarineForecastWhereUniqueInput
+  }
+
+  /**
+   * MarineForecast deleteMany
+   */
+  export type MarineForecastDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarineForecasts to delete
+     */
+    where?: MarineForecastWhereInput
+    /**
+     * Limit how many MarineForecasts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarineForecast without action
+   */
+  export type MarineForecastDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarineForecast
+     */
+    select?: MarineForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarineForecast
+     */
+    omit?: MarineForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarineForecastInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model TourismSite
    */
 
@@ -7368,6 +10052,47 @@ export namespace Prisma {
   export type BMKGAreaScalarFieldEnum = (typeof BMKGAreaScalarFieldEnum)[keyof typeof BMKGAreaScalarFieldEnum]
 
 
+  export const MarineAreaScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    noSurat: 'noSurat',
+    namaPrakirawan: 'namaPrakirawan',
+    namaStasiun: 'namaStasiun',
+    alamatStasiun: 'alamatStasiun',
+    telpStasiun: 'telpStasiun',
+    emailStasiun: 'emailStasiun',
+    issued: 'issued',
+    validFrom: 'validFrom',
+    validTo: 'validTo',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MarineAreaScalarFieldEnum = (typeof MarineAreaScalarFieldEnum)[keyof typeof MarineAreaScalarFieldEnum]
+
+
+  export const MarineForecastScalarFieldEnum: {
+    id: 'id',
+    areaId: 'areaId',
+    time: 'time',
+    weather: 'weather',
+    tempAvg: 'tempAvg',
+    rhAvg: 'rhAvg',
+    windFrom: 'windFrom',
+    windSpeed: 'windSpeed',
+    windGust: 'windGust',
+    waveCat: 'waveCat',
+    waveHeight: 'waveHeight',
+    currentTo: 'currentTo',
+    currentSpeed: 'currentSpeed',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MarineForecastScalarFieldEnum = (typeof MarineForecastScalarFieldEnum)[keyof typeof MarineForecastScalarFieldEnum]
+
+
   export const TourismSiteScalarFieldEnum: {
     id: 'id',
     locationId: 'locationId',
@@ -7494,6 +10219,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
    * Reference to a field of type 'TourismStatus'
    */
   export type EnumTourismStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TourismStatus'>
@@ -7522,20 +10275,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'UserRole'
    */
   export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
@@ -7553,20 +10292,6 @@ export namespace Prisma {
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float[]'
-   */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
   /**
    * Deep Input Types
@@ -7825,6 +10550,216 @@ export namespace Prisma {
     regency?: StringWithAggregatesFilter<"BMKGArea"> | string
     district?: StringWithAggregatesFilter<"BMKGArea"> | string
     village?: StringWithAggregatesFilter<"BMKGArea"> | string
+  }
+
+  export type MarineAreaWhereInput = {
+    AND?: MarineAreaWhereInput | MarineAreaWhereInput[]
+    OR?: MarineAreaWhereInput[]
+    NOT?: MarineAreaWhereInput | MarineAreaWhereInput[]
+    id?: IntFilter<"MarineArea"> | number
+    code?: StringFilter<"MarineArea"> | string
+    name?: StringFilter<"MarineArea"> | string
+    noSurat?: StringNullableFilter<"MarineArea"> | string | null
+    namaPrakirawan?: StringNullableFilter<"MarineArea"> | string | null
+    namaStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    alamatStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    telpStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    emailStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    issued?: DateTimeNullableFilter<"MarineArea"> | Date | string | null
+    validFrom?: DateTimeNullableFilter<"MarineArea"> | Date | string | null
+    validTo?: DateTimeNullableFilter<"MarineArea"> | Date | string | null
+    createdAt?: DateTimeFilter<"MarineArea"> | Date | string
+    updatedAt?: DateTimeFilter<"MarineArea"> | Date | string
+    forecasts?: MarineForecastListRelationFilter
+  }
+
+  export type MarineAreaOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    noSurat?: SortOrderInput | SortOrder
+    namaPrakirawan?: SortOrderInput | SortOrder
+    namaStasiun?: SortOrderInput | SortOrder
+    alamatStasiun?: SortOrderInput | SortOrder
+    telpStasiun?: SortOrderInput | SortOrder
+    emailStasiun?: SortOrderInput | SortOrder
+    issued?: SortOrderInput | SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validTo?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    forecasts?: MarineForecastOrderByRelationAggregateInput
+  }
+
+  export type MarineAreaWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    code?: string
+    AND?: MarineAreaWhereInput | MarineAreaWhereInput[]
+    OR?: MarineAreaWhereInput[]
+    NOT?: MarineAreaWhereInput | MarineAreaWhereInput[]
+    name?: StringFilter<"MarineArea"> | string
+    noSurat?: StringNullableFilter<"MarineArea"> | string | null
+    namaPrakirawan?: StringNullableFilter<"MarineArea"> | string | null
+    namaStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    alamatStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    telpStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    emailStasiun?: StringNullableFilter<"MarineArea"> | string | null
+    issued?: DateTimeNullableFilter<"MarineArea"> | Date | string | null
+    validFrom?: DateTimeNullableFilter<"MarineArea"> | Date | string | null
+    validTo?: DateTimeNullableFilter<"MarineArea"> | Date | string | null
+    createdAt?: DateTimeFilter<"MarineArea"> | Date | string
+    updatedAt?: DateTimeFilter<"MarineArea"> | Date | string
+    forecasts?: MarineForecastListRelationFilter
+  }, "id" | "code">
+
+  export type MarineAreaOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    noSurat?: SortOrderInput | SortOrder
+    namaPrakirawan?: SortOrderInput | SortOrder
+    namaStasiun?: SortOrderInput | SortOrder
+    alamatStasiun?: SortOrderInput | SortOrder
+    telpStasiun?: SortOrderInput | SortOrder
+    emailStasiun?: SortOrderInput | SortOrder
+    issued?: SortOrderInput | SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validTo?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MarineAreaCountOrderByAggregateInput
+    _avg?: MarineAreaAvgOrderByAggregateInput
+    _max?: MarineAreaMaxOrderByAggregateInput
+    _min?: MarineAreaMinOrderByAggregateInput
+    _sum?: MarineAreaSumOrderByAggregateInput
+  }
+
+  export type MarineAreaScalarWhereWithAggregatesInput = {
+    AND?: MarineAreaScalarWhereWithAggregatesInput | MarineAreaScalarWhereWithAggregatesInput[]
+    OR?: MarineAreaScalarWhereWithAggregatesInput[]
+    NOT?: MarineAreaScalarWhereWithAggregatesInput | MarineAreaScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"MarineArea"> | number
+    code?: StringWithAggregatesFilter<"MarineArea"> | string
+    name?: StringWithAggregatesFilter<"MarineArea"> | string
+    noSurat?: StringNullableWithAggregatesFilter<"MarineArea"> | string | null
+    namaPrakirawan?: StringNullableWithAggregatesFilter<"MarineArea"> | string | null
+    namaStasiun?: StringNullableWithAggregatesFilter<"MarineArea"> | string | null
+    alamatStasiun?: StringNullableWithAggregatesFilter<"MarineArea"> | string | null
+    telpStasiun?: StringNullableWithAggregatesFilter<"MarineArea"> | string | null
+    emailStasiun?: StringNullableWithAggregatesFilter<"MarineArea"> | string | null
+    issued?: DateTimeNullableWithAggregatesFilter<"MarineArea"> | Date | string | null
+    validFrom?: DateTimeNullableWithAggregatesFilter<"MarineArea"> | Date | string | null
+    validTo?: DateTimeNullableWithAggregatesFilter<"MarineArea"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MarineArea"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MarineArea"> | Date | string
+  }
+
+  export type MarineForecastWhereInput = {
+    AND?: MarineForecastWhereInput | MarineForecastWhereInput[]
+    OR?: MarineForecastWhereInput[]
+    NOT?: MarineForecastWhereInput | MarineForecastWhereInput[]
+    id?: IntFilter<"MarineForecast"> | number
+    areaId?: IntFilter<"MarineForecast"> | number
+    time?: DateTimeFilter<"MarineForecast"> | Date | string
+    weather?: StringNullableFilter<"MarineForecast"> | string | null
+    tempAvg?: FloatNullableFilter<"MarineForecast"> | number | null
+    rhAvg?: FloatNullableFilter<"MarineForecast"> | number | null
+    windFrom?: StringNullableFilter<"MarineForecast"> | string | null
+    windSpeed?: FloatNullableFilter<"MarineForecast"> | number | null
+    windGust?: FloatNullableFilter<"MarineForecast"> | number | null
+    waveCat?: StringNullableFilter<"MarineForecast"> | string | null
+    waveHeight?: FloatNullableFilter<"MarineForecast"> | number | null
+    currentTo?: StringNullableFilter<"MarineForecast"> | string | null
+    currentSpeed?: FloatNullableFilter<"MarineForecast"> | number | null
+    createdAt?: DateTimeFilter<"MarineForecast"> | Date | string
+    updatedAt?: DateTimeFilter<"MarineForecast"> | Date | string
+    area?: XOR<MarineAreaScalarRelationFilter, MarineAreaWhereInput>
+  }
+
+  export type MarineForecastOrderByWithRelationInput = {
+    id?: SortOrder
+    areaId?: SortOrder
+    time?: SortOrder
+    weather?: SortOrderInput | SortOrder
+    tempAvg?: SortOrderInput | SortOrder
+    rhAvg?: SortOrderInput | SortOrder
+    windFrom?: SortOrderInput | SortOrder
+    windSpeed?: SortOrderInput | SortOrder
+    windGust?: SortOrderInput | SortOrder
+    waveCat?: SortOrderInput | SortOrder
+    waveHeight?: SortOrderInput | SortOrder
+    currentTo?: SortOrderInput | SortOrder
+    currentSpeed?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    area?: MarineAreaOrderByWithRelationInput
+  }
+
+  export type MarineForecastWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    areaId_time?: MarineForecastAreaIdTimeCompoundUniqueInput
+    AND?: MarineForecastWhereInput | MarineForecastWhereInput[]
+    OR?: MarineForecastWhereInput[]
+    NOT?: MarineForecastWhereInput | MarineForecastWhereInput[]
+    areaId?: IntFilter<"MarineForecast"> | number
+    time?: DateTimeFilter<"MarineForecast"> | Date | string
+    weather?: StringNullableFilter<"MarineForecast"> | string | null
+    tempAvg?: FloatNullableFilter<"MarineForecast"> | number | null
+    rhAvg?: FloatNullableFilter<"MarineForecast"> | number | null
+    windFrom?: StringNullableFilter<"MarineForecast"> | string | null
+    windSpeed?: FloatNullableFilter<"MarineForecast"> | number | null
+    windGust?: FloatNullableFilter<"MarineForecast"> | number | null
+    waveCat?: StringNullableFilter<"MarineForecast"> | string | null
+    waveHeight?: FloatNullableFilter<"MarineForecast"> | number | null
+    currentTo?: StringNullableFilter<"MarineForecast"> | string | null
+    currentSpeed?: FloatNullableFilter<"MarineForecast"> | number | null
+    createdAt?: DateTimeFilter<"MarineForecast"> | Date | string
+    updatedAt?: DateTimeFilter<"MarineForecast"> | Date | string
+    area?: XOR<MarineAreaScalarRelationFilter, MarineAreaWhereInput>
+  }, "id" | "areaId_time">
+
+  export type MarineForecastOrderByWithAggregationInput = {
+    id?: SortOrder
+    areaId?: SortOrder
+    time?: SortOrder
+    weather?: SortOrderInput | SortOrder
+    tempAvg?: SortOrderInput | SortOrder
+    rhAvg?: SortOrderInput | SortOrder
+    windFrom?: SortOrderInput | SortOrder
+    windSpeed?: SortOrderInput | SortOrder
+    windGust?: SortOrderInput | SortOrder
+    waveCat?: SortOrderInput | SortOrder
+    waveHeight?: SortOrderInput | SortOrder
+    currentTo?: SortOrderInput | SortOrder
+    currentSpeed?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MarineForecastCountOrderByAggregateInput
+    _avg?: MarineForecastAvgOrderByAggregateInput
+    _max?: MarineForecastMaxOrderByAggregateInput
+    _min?: MarineForecastMinOrderByAggregateInput
+    _sum?: MarineForecastSumOrderByAggregateInput
+  }
+
+  export type MarineForecastScalarWhereWithAggregatesInput = {
+    AND?: MarineForecastScalarWhereWithAggregatesInput | MarineForecastScalarWhereWithAggregatesInput[]
+    OR?: MarineForecastScalarWhereWithAggregatesInput[]
+    NOT?: MarineForecastScalarWhereWithAggregatesInput | MarineForecastScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"MarineForecast"> | number
+    areaId?: IntWithAggregatesFilter<"MarineForecast"> | number
+    time?: DateTimeWithAggregatesFilter<"MarineForecast"> | Date | string
+    weather?: StringNullableWithAggregatesFilter<"MarineForecast"> | string | null
+    tempAvg?: FloatNullableWithAggregatesFilter<"MarineForecast"> | number | null
+    rhAvg?: FloatNullableWithAggregatesFilter<"MarineForecast"> | number | null
+    windFrom?: StringNullableWithAggregatesFilter<"MarineForecast"> | string | null
+    windSpeed?: FloatNullableWithAggregatesFilter<"MarineForecast"> | number | null
+    windGust?: FloatNullableWithAggregatesFilter<"MarineForecast"> | number | null
+    waveCat?: StringNullableWithAggregatesFilter<"MarineForecast"> | string | null
+    waveHeight?: FloatNullableWithAggregatesFilter<"MarineForecast"> | number | null
+    currentTo?: StringNullableWithAggregatesFilter<"MarineForecast"> | string | null
+    currentSpeed?: FloatNullableWithAggregatesFilter<"MarineForecast"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"MarineForecast"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MarineForecast"> | Date | string
   }
 
   export type TourismSiteWhereInput = {
@@ -8330,6 +11265,248 @@ export namespace Prisma {
     regency?: StringFieldUpdateOperationsInput | string
     district?: StringFieldUpdateOperationsInput | string
     village?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MarineAreaCreateInput = {
+    code: string
+    name: string
+    noSurat?: string | null
+    namaPrakirawan?: string | null
+    namaStasiun?: string | null
+    alamatStasiun?: string | null
+    telpStasiun?: string | null
+    emailStasiun?: string | null
+    issued?: Date | string | null
+    validFrom?: Date | string | null
+    validTo?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    forecasts?: MarineForecastCreateNestedManyWithoutAreaInput
+  }
+
+  export type MarineAreaUncheckedCreateInput = {
+    id?: number
+    code: string
+    name: string
+    noSurat?: string | null
+    namaPrakirawan?: string | null
+    namaStasiun?: string | null
+    alamatStasiun?: string | null
+    telpStasiun?: string | null
+    emailStasiun?: string | null
+    issued?: Date | string | null
+    validFrom?: Date | string | null
+    validTo?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    forecasts?: MarineForecastUncheckedCreateNestedManyWithoutAreaInput
+  }
+
+  export type MarineAreaUpdateInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    noSurat?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPrakirawan?: NullableStringFieldUpdateOperationsInput | string | null
+    namaStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    alamatStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    telpStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    emailStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    issued?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    forecasts?: MarineForecastUpdateManyWithoutAreaNestedInput
+  }
+
+  export type MarineAreaUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    noSurat?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPrakirawan?: NullableStringFieldUpdateOperationsInput | string | null
+    namaStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    alamatStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    telpStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    emailStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    issued?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    forecasts?: MarineForecastUncheckedUpdateManyWithoutAreaNestedInput
+  }
+
+  export type MarineAreaCreateManyInput = {
+    id?: number
+    code: string
+    name: string
+    noSurat?: string | null
+    namaPrakirawan?: string | null
+    namaStasiun?: string | null
+    alamatStasiun?: string | null
+    telpStasiun?: string | null
+    emailStasiun?: string | null
+    issued?: Date | string | null
+    validFrom?: Date | string | null
+    validTo?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineAreaUpdateManyMutationInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    noSurat?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPrakirawan?: NullableStringFieldUpdateOperationsInput | string | null
+    namaStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    alamatStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    telpStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    emailStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    issued?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineAreaUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    noSurat?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPrakirawan?: NullableStringFieldUpdateOperationsInput | string | null
+    namaStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    alamatStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    telpStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    emailStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    issued?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineForecastCreateInput = {
+    time: Date | string
+    weather?: string | null
+    tempAvg?: number | null
+    rhAvg?: number | null
+    windFrom?: string | null
+    windSpeed?: number | null
+    windGust?: number | null
+    waveCat?: string | null
+    waveHeight?: number | null
+    currentTo?: string | null
+    currentSpeed?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    area: MarineAreaCreateNestedOneWithoutForecastsInput
+  }
+
+  export type MarineForecastUncheckedCreateInput = {
+    id?: number
+    areaId: number
+    time: Date | string
+    weather?: string | null
+    tempAvg?: number | null
+    rhAvg?: number | null
+    windFrom?: string | null
+    windSpeed?: number | null
+    windGust?: number | null
+    waveCat?: string | null
+    waveHeight?: number | null
+    currentTo?: string | null
+    currentSpeed?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineForecastUpdateInput = {
+    time?: DateTimeFieldUpdateOperationsInput | Date | string
+    weather?: NullableStringFieldUpdateOperationsInput | string | null
+    tempAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    rhAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    windFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    windSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    windGust?: NullableFloatFieldUpdateOperationsInput | number | null
+    waveCat?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    currentTo?: NullableStringFieldUpdateOperationsInput | string | null
+    currentSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    area?: MarineAreaUpdateOneRequiredWithoutForecastsNestedInput
+  }
+
+  export type MarineForecastUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    areaId?: IntFieldUpdateOperationsInput | number
+    time?: DateTimeFieldUpdateOperationsInput | Date | string
+    weather?: NullableStringFieldUpdateOperationsInput | string | null
+    tempAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    rhAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    windFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    windSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    windGust?: NullableFloatFieldUpdateOperationsInput | number | null
+    waveCat?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    currentTo?: NullableStringFieldUpdateOperationsInput | string | null
+    currentSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineForecastCreateManyInput = {
+    id?: number
+    areaId: number
+    time: Date | string
+    weather?: string | null
+    tempAvg?: number | null
+    rhAvg?: number | null
+    windFrom?: string | null
+    windSpeed?: number | null
+    windGust?: number | null
+    waveCat?: string | null
+    waveHeight?: number | null
+    currentTo?: string | null
+    currentSpeed?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineForecastUpdateManyMutationInput = {
+    time?: DateTimeFieldUpdateOperationsInput | Date | string
+    weather?: NullableStringFieldUpdateOperationsInput | string | null
+    tempAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    rhAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    windFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    windSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    windGust?: NullableFloatFieldUpdateOperationsInput | number | null
+    waveCat?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    currentTo?: NullableStringFieldUpdateOperationsInput | string | null
+    currentSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineForecastUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    areaId?: IntFieldUpdateOperationsInput | number
+    time?: DateTimeFieldUpdateOperationsInput | Date | string
+    weather?: NullableStringFieldUpdateOperationsInput | string | null
+    tempAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    rhAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    windFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    windSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    windGust?: NullableFloatFieldUpdateOperationsInput | number | null
+    waveCat?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    currentTo?: NullableStringFieldUpdateOperationsInput | string | null
+    currentSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TourismSiteCreateInput = {
@@ -8966,6 +12143,215 @@ export namespace Prisma {
     village?: SortOrder
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type MarineForecastListRelationFilter = {
+    every?: MarineForecastWhereInput
+    some?: MarineForecastWhereInput
+    none?: MarineForecastWhereInput
+  }
+
+  export type MarineForecastOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MarineAreaCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    noSurat?: SortOrder
+    namaPrakirawan?: SortOrder
+    namaStasiun?: SortOrder
+    alamatStasiun?: SortOrder
+    telpStasiun?: SortOrder
+    emailStasiun?: SortOrder
+    issued?: SortOrder
+    validFrom?: SortOrder
+    validTo?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarineAreaAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type MarineAreaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    noSurat?: SortOrder
+    namaPrakirawan?: SortOrder
+    namaStasiun?: SortOrder
+    alamatStasiun?: SortOrder
+    telpStasiun?: SortOrder
+    emailStasiun?: SortOrder
+    issued?: SortOrder
+    validFrom?: SortOrder
+    validTo?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarineAreaMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    noSurat?: SortOrder
+    namaPrakirawan?: SortOrder
+    namaStasiun?: SortOrder
+    alamatStasiun?: SortOrder
+    telpStasiun?: SortOrder
+    emailStasiun?: SortOrder
+    issued?: SortOrder
+    validFrom?: SortOrder
+    validTo?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarineAreaSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type MarineAreaScalarRelationFilter = {
+    is?: MarineAreaWhereInput
+    isNot?: MarineAreaWhereInput
+  }
+
+  export type MarineForecastAreaIdTimeCompoundUniqueInput = {
+    areaId: number
+    time: Date | string
+  }
+
+  export type MarineForecastCountOrderByAggregateInput = {
+    id?: SortOrder
+    areaId?: SortOrder
+    time?: SortOrder
+    weather?: SortOrder
+    tempAvg?: SortOrder
+    rhAvg?: SortOrder
+    windFrom?: SortOrder
+    windSpeed?: SortOrder
+    windGust?: SortOrder
+    waveCat?: SortOrder
+    waveHeight?: SortOrder
+    currentTo?: SortOrder
+    currentSpeed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarineForecastAvgOrderByAggregateInput = {
+    id?: SortOrder
+    areaId?: SortOrder
+    tempAvg?: SortOrder
+    rhAvg?: SortOrder
+    windSpeed?: SortOrder
+    windGust?: SortOrder
+    waveHeight?: SortOrder
+    currentSpeed?: SortOrder
+  }
+
+  export type MarineForecastMaxOrderByAggregateInput = {
+    id?: SortOrder
+    areaId?: SortOrder
+    time?: SortOrder
+    weather?: SortOrder
+    tempAvg?: SortOrder
+    rhAvg?: SortOrder
+    windFrom?: SortOrder
+    windSpeed?: SortOrder
+    windGust?: SortOrder
+    waveCat?: SortOrder
+    waveHeight?: SortOrder
+    currentTo?: SortOrder
+    currentSpeed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarineForecastMinOrderByAggregateInput = {
+    id?: SortOrder
+    areaId?: SortOrder
+    time?: SortOrder
+    weather?: SortOrder
+    tempAvg?: SortOrder
+    rhAvg?: SortOrder
+    windFrom?: SortOrder
+    windSpeed?: SortOrder
+    windGust?: SortOrder
+    waveCat?: SortOrder
+    waveHeight?: SortOrder
+    currentTo?: SortOrder
+    currentSpeed?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarineForecastSumOrderByAggregateInput = {
+    id?: SortOrder
+    areaId?: SortOrder
+    tempAvg?: SortOrder
+    rhAvg?: SortOrder
+    windSpeed?: SortOrder
+    windGust?: SortOrder
+    waveHeight?: SortOrder
+    currentSpeed?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type EnumTourismStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
     in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
@@ -9314,6 +12700,78 @@ export namespace Prisma {
     upsert?: LocationUpsertWithoutWeatherLogsInput
     connect?: LocationWhereUniqueInput
     update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutWeatherLogsInput, LocationUpdateWithoutWeatherLogsInput>, LocationUncheckedUpdateWithoutWeatherLogsInput>
+  }
+
+  export type MarineForecastCreateNestedManyWithoutAreaInput = {
+    create?: XOR<MarineForecastCreateWithoutAreaInput, MarineForecastUncheckedCreateWithoutAreaInput> | MarineForecastCreateWithoutAreaInput[] | MarineForecastUncheckedCreateWithoutAreaInput[]
+    connectOrCreate?: MarineForecastCreateOrConnectWithoutAreaInput | MarineForecastCreateOrConnectWithoutAreaInput[]
+    createMany?: MarineForecastCreateManyAreaInputEnvelope
+    connect?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+  }
+
+  export type MarineForecastUncheckedCreateNestedManyWithoutAreaInput = {
+    create?: XOR<MarineForecastCreateWithoutAreaInput, MarineForecastUncheckedCreateWithoutAreaInput> | MarineForecastCreateWithoutAreaInput[] | MarineForecastUncheckedCreateWithoutAreaInput[]
+    connectOrCreate?: MarineForecastCreateOrConnectWithoutAreaInput | MarineForecastCreateOrConnectWithoutAreaInput[]
+    createMany?: MarineForecastCreateManyAreaInputEnvelope
+    connect?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+  }
+
+  export type MarineForecastUpdateManyWithoutAreaNestedInput = {
+    create?: XOR<MarineForecastCreateWithoutAreaInput, MarineForecastUncheckedCreateWithoutAreaInput> | MarineForecastCreateWithoutAreaInput[] | MarineForecastUncheckedCreateWithoutAreaInput[]
+    connectOrCreate?: MarineForecastCreateOrConnectWithoutAreaInput | MarineForecastCreateOrConnectWithoutAreaInput[]
+    upsert?: MarineForecastUpsertWithWhereUniqueWithoutAreaInput | MarineForecastUpsertWithWhereUniqueWithoutAreaInput[]
+    createMany?: MarineForecastCreateManyAreaInputEnvelope
+    set?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    disconnect?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    delete?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    connect?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    update?: MarineForecastUpdateWithWhereUniqueWithoutAreaInput | MarineForecastUpdateWithWhereUniqueWithoutAreaInput[]
+    updateMany?: MarineForecastUpdateManyWithWhereWithoutAreaInput | MarineForecastUpdateManyWithWhereWithoutAreaInput[]
+    deleteMany?: MarineForecastScalarWhereInput | MarineForecastScalarWhereInput[]
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type MarineForecastUncheckedUpdateManyWithoutAreaNestedInput = {
+    create?: XOR<MarineForecastCreateWithoutAreaInput, MarineForecastUncheckedCreateWithoutAreaInput> | MarineForecastCreateWithoutAreaInput[] | MarineForecastUncheckedCreateWithoutAreaInput[]
+    connectOrCreate?: MarineForecastCreateOrConnectWithoutAreaInput | MarineForecastCreateOrConnectWithoutAreaInput[]
+    upsert?: MarineForecastUpsertWithWhereUniqueWithoutAreaInput | MarineForecastUpsertWithWhereUniqueWithoutAreaInput[]
+    createMany?: MarineForecastCreateManyAreaInputEnvelope
+    set?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    disconnect?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    delete?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    connect?: MarineForecastWhereUniqueInput | MarineForecastWhereUniqueInput[]
+    update?: MarineForecastUpdateWithWhereUniqueWithoutAreaInput | MarineForecastUpdateWithWhereUniqueWithoutAreaInput[]
+    updateMany?: MarineForecastUpdateManyWithWhereWithoutAreaInput | MarineForecastUpdateManyWithWhereWithoutAreaInput[]
+    deleteMany?: MarineForecastScalarWhereInput | MarineForecastScalarWhereInput[]
+  }
+
+  export type MarineAreaCreateNestedOneWithoutForecastsInput = {
+    create?: XOR<MarineAreaCreateWithoutForecastsInput, MarineAreaUncheckedCreateWithoutForecastsInput>
+    connectOrCreate?: MarineAreaCreateOrConnectWithoutForecastsInput
+    connect?: MarineAreaWhereUniqueInput
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type MarineAreaUpdateOneRequiredWithoutForecastsNestedInput = {
+    create?: XOR<MarineAreaCreateWithoutForecastsInput, MarineAreaUncheckedCreateWithoutForecastsInput>
+    connectOrCreate?: MarineAreaCreateOrConnectWithoutForecastsInput
+    upsert?: MarineAreaUpsertWithoutForecastsInput
+    connect?: MarineAreaWhereUniqueInput
+    update?: XOR<XOR<MarineAreaUpdateToOneWithWhereWithoutForecastsInput, MarineAreaUpdateWithoutForecastsInput>, MarineAreaUncheckedUpdateWithoutForecastsInput>
   }
 
   export type LocationCreateNestedOneWithoutTourismSitesInput = {
@@ -9700,6 +13158,60 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumTourismStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
     in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
@@ -9748,17 +13260,6 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumUserRoleFilter<$PrismaModel = never> = {
@@ -10012,6 +13513,168 @@ export namespace Prisma {
     bmkgAreaCode?: NullableStringFieldUpdateOperationsInput | string | null
     bmkgMarineCode?: NullableStringFieldUpdateOperationsInput | string | null
     tourismSites?: TourismSiteUncheckedUpdateManyWithoutLocationNestedInput
+  }
+
+  export type MarineForecastCreateWithoutAreaInput = {
+    time: Date | string
+    weather?: string | null
+    tempAvg?: number | null
+    rhAvg?: number | null
+    windFrom?: string | null
+    windSpeed?: number | null
+    windGust?: number | null
+    waveCat?: string | null
+    waveHeight?: number | null
+    currentTo?: string | null
+    currentSpeed?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineForecastUncheckedCreateWithoutAreaInput = {
+    id?: number
+    time: Date | string
+    weather?: string | null
+    tempAvg?: number | null
+    rhAvg?: number | null
+    windFrom?: string | null
+    windSpeed?: number | null
+    windGust?: number | null
+    waveCat?: string | null
+    waveHeight?: number | null
+    currentTo?: string | null
+    currentSpeed?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineForecastCreateOrConnectWithoutAreaInput = {
+    where: MarineForecastWhereUniqueInput
+    create: XOR<MarineForecastCreateWithoutAreaInput, MarineForecastUncheckedCreateWithoutAreaInput>
+  }
+
+  export type MarineForecastCreateManyAreaInputEnvelope = {
+    data: MarineForecastCreateManyAreaInput | MarineForecastCreateManyAreaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MarineForecastUpsertWithWhereUniqueWithoutAreaInput = {
+    where: MarineForecastWhereUniqueInput
+    update: XOR<MarineForecastUpdateWithoutAreaInput, MarineForecastUncheckedUpdateWithoutAreaInput>
+    create: XOR<MarineForecastCreateWithoutAreaInput, MarineForecastUncheckedCreateWithoutAreaInput>
+  }
+
+  export type MarineForecastUpdateWithWhereUniqueWithoutAreaInput = {
+    where: MarineForecastWhereUniqueInput
+    data: XOR<MarineForecastUpdateWithoutAreaInput, MarineForecastUncheckedUpdateWithoutAreaInput>
+  }
+
+  export type MarineForecastUpdateManyWithWhereWithoutAreaInput = {
+    where: MarineForecastScalarWhereInput
+    data: XOR<MarineForecastUpdateManyMutationInput, MarineForecastUncheckedUpdateManyWithoutAreaInput>
+  }
+
+  export type MarineForecastScalarWhereInput = {
+    AND?: MarineForecastScalarWhereInput | MarineForecastScalarWhereInput[]
+    OR?: MarineForecastScalarWhereInput[]
+    NOT?: MarineForecastScalarWhereInput | MarineForecastScalarWhereInput[]
+    id?: IntFilter<"MarineForecast"> | number
+    areaId?: IntFilter<"MarineForecast"> | number
+    time?: DateTimeFilter<"MarineForecast"> | Date | string
+    weather?: StringNullableFilter<"MarineForecast"> | string | null
+    tempAvg?: FloatNullableFilter<"MarineForecast"> | number | null
+    rhAvg?: FloatNullableFilter<"MarineForecast"> | number | null
+    windFrom?: StringNullableFilter<"MarineForecast"> | string | null
+    windSpeed?: FloatNullableFilter<"MarineForecast"> | number | null
+    windGust?: FloatNullableFilter<"MarineForecast"> | number | null
+    waveCat?: StringNullableFilter<"MarineForecast"> | string | null
+    waveHeight?: FloatNullableFilter<"MarineForecast"> | number | null
+    currentTo?: StringNullableFilter<"MarineForecast"> | string | null
+    currentSpeed?: FloatNullableFilter<"MarineForecast"> | number | null
+    createdAt?: DateTimeFilter<"MarineForecast"> | Date | string
+    updatedAt?: DateTimeFilter<"MarineForecast"> | Date | string
+  }
+
+  export type MarineAreaCreateWithoutForecastsInput = {
+    code: string
+    name: string
+    noSurat?: string | null
+    namaPrakirawan?: string | null
+    namaStasiun?: string | null
+    alamatStasiun?: string | null
+    telpStasiun?: string | null
+    emailStasiun?: string | null
+    issued?: Date | string | null
+    validFrom?: Date | string | null
+    validTo?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineAreaUncheckedCreateWithoutForecastsInput = {
+    id?: number
+    code: string
+    name: string
+    noSurat?: string | null
+    namaPrakirawan?: string | null
+    namaStasiun?: string | null
+    alamatStasiun?: string | null
+    telpStasiun?: string | null
+    emailStasiun?: string | null
+    issued?: Date | string | null
+    validFrom?: Date | string | null
+    validTo?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineAreaCreateOrConnectWithoutForecastsInput = {
+    where: MarineAreaWhereUniqueInput
+    create: XOR<MarineAreaCreateWithoutForecastsInput, MarineAreaUncheckedCreateWithoutForecastsInput>
+  }
+
+  export type MarineAreaUpsertWithoutForecastsInput = {
+    update: XOR<MarineAreaUpdateWithoutForecastsInput, MarineAreaUncheckedUpdateWithoutForecastsInput>
+    create: XOR<MarineAreaCreateWithoutForecastsInput, MarineAreaUncheckedCreateWithoutForecastsInput>
+    where?: MarineAreaWhereInput
+  }
+
+  export type MarineAreaUpdateToOneWithWhereWithoutForecastsInput = {
+    where?: MarineAreaWhereInput
+    data: XOR<MarineAreaUpdateWithoutForecastsInput, MarineAreaUncheckedUpdateWithoutForecastsInput>
+  }
+
+  export type MarineAreaUpdateWithoutForecastsInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    noSurat?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPrakirawan?: NullableStringFieldUpdateOperationsInput | string | null
+    namaStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    alamatStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    telpStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    emailStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    issued?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineAreaUncheckedUpdateWithoutForecastsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    noSurat?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPrakirawan?: NullableStringFieldUpdateOperationsInput | string | null
+    namaStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    alamatStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    telpStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    emailStasiun?: NullableStringFieldUpdateOperationsInput | string | null
+    issued?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LocationCreateWithoutTourismSitesInput = {
@@ -10526,6 +14189,73 @@ export namespace Prisma {
     capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
     openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineForecastCreateManyAreaInput = {
+    id?: number
+    time: Date | string
+    weather?: string | null
+    tempAvg?: number | null
+    rhAvg?: number | null
+    windFrom?: string | null
+    windSpeed?: number | null
+    windGust?: number | null
+    waveCat?: string | null
+    waveHeight?: number | null
+    currentTo?: string | null
+    currentSpeed?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarineForecastUpdateWithoutAreaInput = {
+    time?: DateTimeFieldUpdateOperationsInput | Date | string
+    weather?: NullableStringFieldUpdateOperationsInput | string | null
+    tempAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    rhAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    windFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    windSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    windGust?: NullableFloatFieldUpdateOperationsInput | number | null
+    waveCat?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    currentTo?: NullableStringFieldUpdateOperationsInput | string | null
+    currentSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineForecastUncheckedUpdateWithoutAreaInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    time?: DateTimeFieldUpdateOperationsInput | Date | string
+    weather?: NullableStringFieldUpdateOperationsInput | string | null
+    tempAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    rhAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    windFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    windSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    windGust?: NullableFloatFieldUpdateOperationsInput | number | null
+    waveCat?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    currentTo?: NullableStringFieldUpdateOperationsInput | string | null
+    currentSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarineForecastUncheckedUpdateManyWithoutAreaInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    time?: DateTimeFieldUpdateOperationsInput | Date | string
+    weather?: NullableStringFieldUpdateOperationsInput | string | null
+    tempAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    rhAvg?: NullableFloatFieldUpdateOperationsInput | number | null
+    windFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    windSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
+    windGust?: NullableFloatFieldUpdateOperationsInput | number | null
+    waveCat?: NullableStringFieldUpdateOperationsInput | string | null
+    waveHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    currentTo?: NullableStringFieldUpdateOperationsInput | string | null
+    currentSpeed?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

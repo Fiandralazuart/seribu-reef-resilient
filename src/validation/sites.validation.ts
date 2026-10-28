@@ -10,48 +10,50 @@ const timeSchema = z.iso.time({
 });
 
 export const createTourismSiteSchema = z.object({
-    name: z
-        .string()
-        .trim()
-        .min(1, "Nama lokasi wisata wajib diisi")
-        .max(150, "Nama lokasi wisata maksimal 150 karakter"),
+	name: z
+		.string()
+		.trim()
+		.min(1, "Nama lokasi wisata wajib diisi")
+		.max(150, "Nama lokasi wisata maksimal 150 karakter"),
 
-    category: z
-        .string()
-        .trim()
-        .min(1, "Kategori wisata wajib diisi")
-        .max(100, "Kategori wisata maksimal 100 karakter"),
+	category: z
+		.string()
+		.trim()
+		.min(1, "Kategori wisata wajib diisi")
+		.max(100, "Kategori wisata maksimal 100 karakter"),
 
-    description: z.string().nullable().optional(),
+	description: z.string().nullable().optional(),
 
-    address: z.string().nullable().optional(),
+	address: z.string().nullable().optional(),
 
-    latitude: z
-        .number()
-        .min(-90, "Latitude minimal -90")
-        .max(90, "Latitude maksimal 90"),
+	latitude: z
+		.number()
+		.min(-90, "Latitude minimal -90")
+		.max(90, "Latitude maksimal 90"),
 
-    longitude: z
-        .number()
-        .min(-180, "Longitude minimal -180")
-        .max(180, "Longitude maksimal 180"),
+	longitude: z
+		.number()
+		.min(-180, "Longitude minimal -180")
+		.max(180, "Longitude maksimal 180"),
 
-    imageUrl: z.url({ error: "URL gambar tidak valid" }).nullable().optional(),
+	imageUrl: z.url({ error: "URL gambar tidak valid" }).nullable().optional(),
 
-    status: tourismStatusEnum.default("DRAFT"),
+	status: tourismStatusEnum.default("DRAFT"),
 
-    operationalStatus: operationalStatusEnum.default("ACTIVE"),
+	operationalStatus: operationalStatusEnum.default("ACTIVE"),
 
-    capacityLimit: z
-        .number()
-        .int("Kapasitas harus berupa bilangan bulat")
-        .positive("Kapasitas harus lebih dari 0")
-        .nullable()
-        .optional(),
+	capacityLimit: z
+		.number()
+		.int("Kapasitas harus berupa bilangan bulat")
+		.positive("Kapasitas harus lebih dari 0")
+		.nullable()
+		.optional(),
 
-    openingTime: timeSchema.nullable().optional(),
+	openingTime: timeSchema.nullable().optional(),
 
-    closingTime: timeSchema.nullable().optional(),
+	closingTime: timeSchema.nullable().optional(),
+	bmkgAreaCode: z.string().optional(),
+	bmkgMarineCode: z.string().trim().min(1).optional(),
 });
 
 export const updateTourismSiteSchema = z

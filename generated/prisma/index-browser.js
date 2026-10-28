@@ -162,6 +162,41 @@ exports.Prisma.BMKGAreaScalarFieldEnum = {
   village: 'village'
 };
 
+exports.Prisma.MarineAreaScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  noSurat: 'noSurat',
+  namaPrakirawan: 'namaPrakirawan',
+  namaStasiun: 'namaStasiun',
+  alamatStasiun: 'alamatStasiun',
+  telpStasiun: 'telpStasiun',
+  emailStasiun: 'emailStasiun',
+  issued: 'issued',
+  validFrom: 'validFrom',
+  validTo: 'validTo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MarineForecastScalarFieldEnum = {
+  id: 'id',
+  areaId: 'areaId',
+  time: 'time',
+  weather: 'weather',
+  tempAvg: 'tempAvg',
+  rhAvg: 'rhAvg',
+  windFrom: 'windFrom',
+  windSpeed: 'windSpeed',
+  windGust: 'windGust',
+  waveCat: 'waveCat',
+  waveHeight: 'waveHeight',
+  currentTo: 'currentTo',
+  currentSpeed: 'currentSpeed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.TourismSiteScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
@@ -237,6 +272,8 @@ exports.Prisma.ModelName = {
   Location: 'Location',
   WeatherLog: 'WeatherLog',
   BMKGArea: 'BMKGArea',
+  MarineArea: 'MarineArea',
+  MarineForecast: 'MarineForecast',
   TourismSite: 'TourismSite',
   User: 'User'
 };

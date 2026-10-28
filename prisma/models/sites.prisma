@@ -1,39 +1,38 @@
 enum TourismStatus {
-    DRAFT
-    PUBLISHED
-    ARCHIVED
+  DRAFT
+  PUBLISHED
+  ARCHIVED
 
-    @@map("tourism_status")
+  @@map("tourism_status")
 }
 
 model TourismSite {
-    id String @id @default(uuid()) @db.Uuid
+  id String @id @default(uuid()) @db.Uuid
 
-    locationId String @map("location_id") @db.Uuid
+  locationId String @map("location_id") @db.Uuid
 
-    name        String  @db.VarChar(150)
-    description String? @db.Text
-    category    String  @db.VarChar(100)
-    address     String? @db.Text
-    imageUrl    String? @map("image_url") @db.Text
+  name        String  @db.VarChar(150)
+  description String? @db.Text
+  category    String  @db.VarChar(100)
+  address     String? @db.Text
+  imageUrl    String? @map("image_url") @db.Text
 
-    status            TourismStatus     @default(DRAFT)
-    operationalStatus OperationalStatus @default(ACTIVE) @map("operational_status")
+  status            TourismStatus     @default(DRAFT)
+  operationalStatus OperationalStatus @default(ACTIVE) @map("operational_status")
 
-    capacityLimit Int? @map("capacity_limit")
+  capacityLimit Int? @map("capacity_limit")
 
-    openingTime DateTime? @map("opening_time") @db.Time
-    closingTime DateTime? @map("closing_time") @db.Time
+  openingTime DateTime? @map("opening_time") @db.Time
+  closingTime DateTime? @map("closing_time") @db.Time
 
-    createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-    updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
-    // Relations
-    location          Location         @relation(fields: [locationId], references: [id])
+  // Relations
+  location Location @relation(fields: [locationId], references: [id])
 
-    @@index([locationId])
-    @@index([status])
-    @@index([operationalStatus])
-    @@map("tourismsite")
+  @@index([locationId])
+  @@index([status])
+  @@index([operationalStatus])
+  @@map("tourismsite")
 }
-

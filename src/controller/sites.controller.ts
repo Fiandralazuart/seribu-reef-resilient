@@ -12,6 +12,11 @@ import {
 	geocodeLocationById,
 	syncForecastByLocationId,
 } from "../services/weather.service";
+import {
+	findMarineArea,
+	getMarineForecastByAreaCode,
+	syncMarineForecast,
+} from "../services/marine.service";
 
 export default {
 	async createSites(req: IReqUser, res: Response) {
@@ -38,12 +43,26 @@ export default {
 			};
 
 			// 1. Buat lokasi dan tempat wisata.
+			// 1. Tentukan wilayah perairan berdasarkan koordinat.
+			const marineArea = findMarineArea(
+				Number(data.latitude),
+				Number(data.longitude),
+			);
+
+			if (!marineArea) {
+				return res.status(422).json({
+					message: "Wilayah perairan BMKG tidak ditemukan",
+				});
+			}
+
+			// 2. Buat lokasi dan tempat wisata.
 			const result = await prisma.$transaction(async (tx) => {
 				const location = await tx.location.create({
 					data: {
 						address: data.address ?? null,
 						latitude: data.latitude,
 						longitude: data.longitude,
+						bmkgMarineCode: marineArea.code,
 					},
 				});
 
@@ -84,6 +103,25 @@ export default {
 					error instanceof Error ? error.message : "Gagal mengambil data cuaca";
 			}
 
+			// 3. Ambil prakiraan maritim jika kode wilayah tersedia.
+			let marine = null;
+			let marineError: string | null = null;
+
+			try {
+				await syncMarineForecast(marineArea.code);
+
+				marine = await getMarineForecastByAreaCode(marineArea.code);
+
+				if (!marine) {
+					marineError = "Data prakiraan maritim belum tersedia di database";
+				}
+			} catch (error) {
+				console.error("Gagal mengambil data maritim:", error);
+
+				marineError =
+					error instanceof Error ? error.message : "Gagal mengambil data maritim";
+			}
+
 			// 3. Ambil kembali tempat wisata beserta lokasi terbaru.
 			const updatedSite = await prisma.tourismSite.findUnique({
 				where: {
@@ -98,7 +136,11 @@ export default {
 				tourismSite: updatedSite ?? result,
 				weather,
 				weatherError,
+				marine,
+				marineError,
 			};
+
+			console.log(responseData);
 
 			// 4. Kirim event realtime.
 			io.emit("tourismSiteCreated", responseData);
