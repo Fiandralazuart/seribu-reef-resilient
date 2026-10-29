@@ -18,6 +18,7 @@ import {
 	syncMarineForecast,
 } from "../services/marine.service";
 import { findBMKGAreaByCoordinates } from "../services/bigAdministrative.service";
+import mediaController from "./media.controller";
 
 export default {
 	async createSites(req: IReqUser, res: Response) {
@@ -611,6 +612,7 @@ export default {
 							bmkgMarineCode: true,
 						},
 					},
+					imageUrl: true
 				},
 			});
 

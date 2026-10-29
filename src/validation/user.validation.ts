@@ -56,6 +56,7 @@ export const updateUserSchema = z.object({
         .url("Format URL foto tidak valid")
         .nullable()
         .optional(),
+	role: z.enum(["ADMIN", "GUIDE", "WISATAWAN"]),
 }).refine(
     (data) => Object.values(data).some((value) => value !== undefined),
     {

@@ -12,7 +12,7 @@ router
 	.route("/user/:id")
 	.put(authMiddleware, userController.updateUser)
 	.get(authMiddleware, userController.findUserById)
-	.delete(authMiddleware, userController.delete);
+	.delete(authMiddleware, userController.deleteUser);
 
 export default router;
 

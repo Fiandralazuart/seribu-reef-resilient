@@ -1,335 +1,348 @@
 import { Response } from "express";
-import { IReqUser } from "../utils/interface";
-import {
-    createUserDTO,
-    createUserSchema,
-    updateUserDTO,
-    updateUserSchema,
-    updateUserStatusSchema,
-    updateUserRoleSchema,
-    userIdSchema,
-    userQuerySchema,
-} from "../validation/user.validation";
 import { PrismaClient, Prisma } from "../../generated/prisma";
+
+import { IReqUser } from "../utils/interface";
+
 import response from "../utils/response";
 import { encrypt } from "../utils/encription";
-import { USER_OMIT } from "../controller/auth.controller"
+import {
+	createUserDTO,
+	createUserSchema,
+	updateUserDTO,
+	updateUserSchema,
+	userIdSchema,
+	userQuerySchema,
+} from "../validation/user.validation";
+import { USER_OMIT } from "./auth.controller";
 
 const prisma = new PrismaClient();
 
 export default {
-    async createUser(req: IReqUser, res: Response) {
-        try {
-            const io = req.app.get("io");
+	// 1. CREATE USER
+	async createUser(req: IReqUser, res: Response) {
+		try {
+			const io = req.app.get("io");
 
-            const data: createUserDTO = createUserSchema.parse(req.body);
+			const data: createUserDTO = createUserSchema.parse(req.body);
 
-            const result = await prisma.user.create({
-                data: {
-                    name: data.name,
-                    email: data.email,
-                    role: data.role,
-                    phone: data.phone ?? null,
-                    photo: data.photo ?? null,
-                    password: await encrypt(data.password),
-                    isActive: true,
-                    emailVerified: false,
-                    createdBy: req.user!.id,
-                },
-                omit: USER_OMIT,
-            });
+			const result = await prisma.user.create({
+				data: {
+					name: data.name,
+					email: data.email,
+					password: await encrypt(data.password),
+					role: data.role ?? "WISATAWAN",
+					phone: data.phone ?? null,
+					photo: data.photo ?? null,
+					createdBy: req.user!.id,
+				},
+				omit: USER_OMIT,
+			});
 
-            io?.emit("userCreated", result);
+			io.emit("userCreated", result);
 
-            response.created(res, result, "Success Create User");
-        } catch (error) {
-            const err = error as Error;
-            response.error(res, err, "Failed Create User");
-        }
-    },
+			return response.success(res, result, "Success Create User");
+		} catch (error) {
+			const err = error as Error;
 
-    async findUser(req: IReqUser, res: Response) {
-        try {
-            const query = userQuerySchema.parse(req.query);
+			if (
+				error instanceof Prisma.PrismaClientKnownRequestError &&
+				error.code === "P2002"
+			) {
+				return res.status(409).json({
+					success: false,
+					message: "Email atau nomor telepon sudah digunakan",
+				});
+			}
+			if (error instanceof Error && error.name === "ZodError") {
+				return res.status(400).json({
+					success: false,
+					message: "Validasi data pengguna gagal",
+					errors: error.message,
+				});
+			}
 
-            const page = Number(query.page ?? 1);
-            const limit = Number(query.limit ?? 10);
-            const skip = (page - 1) * limit;
+			return response.error(res, err, "Failed Create User");
+		}
+	},
 
-            const where: Prisma.UserWhereInput = {};
+	// 2. GET ALL USERS
+	async findUser(req: IReqUser, res: Response) {
+		try {
+			const query = userQuerySchema.parse(req.query);
 
-            if (query.search) {
-                where.OR = [
-                    {
-                        name: {
-                            contains: query.search,
-                            mode: "insensitive",
-                        },
-                    },
-                    {
-                        email: {
-                            contains: query.search,
-                            mode: "insensitive",
-                        },
-                    },
-                    {
-                        phone: {
-                            contains: query.search,
-                            mode: "insensitive",
-                        },
-                    },
-                ];
-            }
+			const page = Number(query.page ?? 1);
+			const limit = Math.min(Number(query.limit ?? 10), 100);
+			const skip = (page - 1) * limit;
 
-            if (query.role) {
-                where.role = query.role;
-            }
+			const where: Prisma.UserWhereInput = {
+				...(query.role && {
+					role: query.role,
+				}),
 
-            if (query.isActive !== undefined) {
-                where.isActive = query.isActive === "true";
-            }
+				...(query.isActive !== undefined && {
+					isActive: query.isActive === "true",
+				}),
 
-            const [result, total] = await Promise.all([
-                prisma.user.findMany({
-                    where,
-                    skip,
-                    take: limit,
-                    orderBy: {
-                        createdAt: "desc",
-                    },
-                    include: {
-                        creator: {
-                            select: {
-                                name: true,
-                                email: true,
-                            },
-                        },
-                    },
-                    omit: USER_OMIT,
-                }),
+				...(query.search && {
+					OR: [
+						{
+							name: {
+								contains: query.search,
+								mode: "insensitive",
+							},
+						},
+						{
+							email: {
+								contains: query.search,
+								mode: "insensitive",
+							},
+						},
+						{
+							phone: {
+								contains: query.search,
+							},
+						},
+					],
+				}),
+			};
 
-                prisma.user.count({
-                    where,
-                }),
-            ]);
+			const [users, total] = await prisma.$transaction([
+				prisma.user.findMany({
+					where,
+					skip,
+					take: limit,
+					orderBy: {
+						createdAt: "desc",
+					},
+					include: {
+						creator: {
+							select: {
+								id: true,
+								name: true,
+								email: true,
+							},
+						},
+					},
+					omit: USER_OMIT,
+				}),
 
-            response.success(
-                res,
-                {
-                    data: result,
-                    pagination: {
-                        page,
-                        limit,
-                        total,
-                        totalPages: Math.ceil(total / limit),
-                    },
-                },
-                "Success Get All Data",
-            );
-        } catch (error) {
-            const err = error as Error;
-            response.error(res, err, "Failed to findUser");
-        }
-    },
+				prisma.user.count({ where }),
+			]);
 
-    async findUserById(req: IReqUser, res: Response) {
-        try {
-            const { id } = userIdSchema.parse(req.params);
+			if (users.length === 0 && page === 1) {
+				return response.notFound(res, "No Data Found");
+			}
 
-            const result = await prisma.user.findUnique({
-                where: {
-                    id,
-                },
-                include: {
-                    creator: {
-                        select: {
-                            name: true,
-                            email: true,
-                        },
-                    },
-                    updater: {
-                        select: {
-                            name: true,
-                            email: true,
-                        },
-                    },
-                },
-                omit: USER_OMIT,
-            });
+			return response.success(
+				res,
+				{
+					data: users,
+					pagination: {
+						page,
+						limit,
+						total,
+						totalPages: Math.ceil(total / limit),
+					},
+				},
+				"Success Get All Users",
+			);
+		} catch (error) {
+			const err = error as Error;
 
-            if (!result) {
-                return response.notFound(res, "User is not found");
-            }
+			if (error instanceof Error && error.name === "ZodError") {
+				return res.status(400).json({
+					success: false,
+					message: "Query tidak valid",
+					errors: error.message,
+				});
+			}
 
-            response.success(res, result, "Success Get One Data");
-        } catch (error) {
-            const err = error as Error;
-            response.error(res, err, "Failed to findUserById");
-        }
-    },
+			return response.error(res, err, "Failed to Find Users");
+		}
+	},
 
-    async updateUser(req: IReqUser, res: Response) {
-        try {
-            const io = req.app.get("io");
+	// 3. GET USER BY ID
+	async findUserById(req: IReqUser, res: Response) {
+		try {
+			const params = userIdSchema.parse(req.params);
 
-            const { id } = userIdSchema.parse(req.params);
+			const result = await prisma.user.findUnique({
+				where: {
+					id: params.id,
+				},
+				include: {
+					creator: {
+						select: {
+							id: true,
+							name: true,
+							email: true,
+						},
+					},
+					updater: {
+						select: {
+							id: true,
+							name: true,
+							email: true,
+						},
+					},
+				},
+				omit: USER_OMIT,
+			});
 
-            const data: updateUserDTO = updateUserSchema.parse(req.body);
+			if (!result) {
+				return response.notFound(res, "User Not Found");
+			}
 
-            const updateData: Prisma.UserUpdateInput = {};
+			return response.success(res, result, "Success Get User By ID");
+		} catch (error) {
+			const err = error as Error;
 
-            if (data.name !== undefined) {
-                updateData.name = data.name;
-            }
+			if (error instanceof Error && error.name === "ZodError") {
+				return res.status(400).json({
+					success: false,
+					message: "ID pengguna tidak valid",
+					errors: error.message,
+				});
+			}
 
-            if (data.email !== undefined) {
-                updateData.email = data.email;
-            }
+			return response.error(res, err, "Failed to Find User By ID");
+		}
+	},
 
-            if (data.phone !== undefined) {
-                updateData.phone = data.phone;
-            }
+	// 4. UPDATE USER
+	// Data profil, role, dan status ditangani dalam satu fungsi.
+	async updateUser(req: IReqUser, res: Response) {
+		try {
+			const io = req.app.get("io");
 
-            if (data.photo !== undefined) {
-                updateData.photo = data.photo;
-            }
+			const params = userIdSchema.parse(req.params);
+			const data: updateUserDTO = updateUserSchema.parse(req.body);
 
-            updateData.updater = {
-                connect: {
-                    id: req.user!.id,
-                },
-            };
+			const updateData: Prisma.UserUpdateInput = {
+				...(data.name !== undefined && {
+					name: data.name,
+				}),
 
-            const result = await prisma.user.update({
-                where: {
-                    id,
-                },
-                data: updateData,
-                omit: USER_OMIT,
-            });
+				...(data.email !== undefined && {
+					email: data.email,
+				}),
 
-            io?.emit("userUpdated", result);
+				...(data.phone !== undefined && {
+					phone: data.phone,
+				}),
 
-            response.success(res, result, "Success Update User");
-        } catch (error) {
-            const err = error as Error;
-            response.error(res, err, "Failed to Update User");
-        }
-    },
+				...(data.photo !== undefined && {
+					photo: data.photo,
+				}),
 
-    async updateUserStatus(req: IReqUser, res: Response) {
-        try {
-            const io = req.app.get("io");
+				...(data.role !== undefined && {
+					role: data.role,
+				}),
 
-            const { id } = userIdSchema.parse(req.params);
-            const data = updateUserStatusSchema.parse(req.body);
+				updater: {
+					connect: {
+						id: req.user!.id,
+					},
+				},
+			};
 
-            if (id === req.user!.id && data.isActive === false) {
-                return response.error(
-                    res,
-                    new Error("You cannot deactivate your own account"),
-                    "Failed to Update User Status",
-                );
-            }
+			const result = await prisma.user.update({
+				where: {
+					id: params.id,
+				},
+				data: updateData,
+				omit: USER_OMIT,
+			});
 
-            const result = await prisma.user.update({
-                where: {
-                    id,
-                },
-                data: {
-                    isActive: data.isActive,
-                    updater: {
-                        connect: {
-                            id: req.user!.id,
-                        },
-                    },
-                },
-                omit: USER_OMIT,
-            });
+			io.emit("userUpdated", result);
 
-            io?.emit("userStatusUpdated", {
-                id: result.id,
-                isActive: result.isActive,
-            });
+			return response.success(res, result, "Success Update User");
+		} catch (error) {
+			const err = error as Error;
 
-            response.success(res, result, "Success Update User Status");
-        } catch (error) {
-            const err = error as Error;
-            response.error(res, err, "Failed to Update User Status");
-        }
-    },
+			if (
+				error instanceof Prisma.PrismaClientKnownRequestError &&
+				error.code === "P2002"
+			) {
+				return res.status(409).json({
+					success: false,
+					message: "Email atau nomor telepon sudah digunakan",
+				});
+			}
 
-    async updateUserRole(req: IReqUser, res: Response) {
-        try {
-            const io = req.app.get("io");
+			if (
+				error instanceof Prisma.PrismaClientKnownRequestError &&
+				error.code === "P2025"
+			) {
+				return response.notFound(res, "User Not Found");
+			}
 
-            const { id } = userIdSchema.parse(req.params);
-            const data = updateUserRoleSchema.parse(req.body);
+			if (error instanceof Error && error.name === "ZodError") {
+				return res.status(400).json({
+					success: false,
+					message: "Data pembaruan tidak valid",
+					errors: error.message,
+				});
+			}
 
-            if (id === req.user!.id && data.role !== "ADMIN") {
-                return response.error(
-                    res,
-                    new Error("You cannot remove your own ADMIN role"),
-                    "Failed to Update User Role",
-                );
-            }
+			return response.error(res, err, "Failed to Update User");
+		}
+	},
 
-            const result = await prisma.user.update({
-                where: {
-                    id,
-                },
-                data: {
-                    role: data.role,
-                    updater: {
-                        connect: {
-                            id: req.user!.id,
-                        },
-                    },
-                },
-                omit: USER_OMIT,
-            });
+	// 5. DELETE USER
+	async deleteUser(req: IReqUser, res: Response) {
+		try {
+			const io = req.app.get("io");
+			const params = userIdSchema.parse(req.params);
 
-            io?.emit("userRoleUpdated", {
-                id: result.id,
-                role: result.role,
-            });
+			if (params.id === req.user!.id) {
+				return res.status(400).json({
+					success: false,
+					message: "Tidak dapat menghapus akun sendiri",
+				});
+			}
 
-            response.success(res, result, "Success Update User Role");
-        } catch (error) {
-            const err = error as Error;
-            response.error(res, err, "Failed to Update User Role");
-        }
-    },
+			const result = await prisma.user.delete({
+				where: {
+					id: params.id,
+				},
+				omit: USER_OMIT,
+			});
 
-    async delete(req: IReqUser, res: Response) {
-        try {
-            const io = req.app.get("io");
+			io.emit("userDeleted", {
+				id: result.id,
+			});
 
-            const { id } = userIdSchema.parse(req.params);
+			return response.success(res, result, "Success Delete User");
+		} catch (error) {
+			const err = error as Error;
 
-            if (id === req.user!.id) {
-                return response.error(
-                    res,
-                    new Error("You cannot delete your own account"),
-                    "Failed to Delete User",
-                );
-            }
+			if (
+				error instanceof Prisma.PrismaClientKnownRequestError &&
+				error.code === "P2025"
+			) {
+				return response.notFound(res, "User Not Found");
+			}
 
-            const result = await prisma.user.delete({
-                where: {
-                    id,
-                },
-                omit: USER_OMIT,
-            });
+			if (
+				error instanceof Prisma.PrismaClientKnownRequestError &&
+				error.code === "P2003"
+			) {
+				return res.status(409).json({
+					success: false,
+					message: "User masih memiliki relasi yang digunakan",
+				});
+			}
 
-            io?.emit("userDeleted", {
-                id: result.id,
-            });
+			if (error instanceof Error && error.name === "ZodError") {
+				return res.status(400).json({
+					success: false,
+					message: "ID pengguna tidak valid",
+					errors: error.message,
+				});
+			}
 
-            response.success(res, result, "Success Delete User");
-        } catch (error) {
-            const err = error as Error;
-            response.error(res, err, "Failed to Delete User");
-        }
-    },
+			return response.error(res, err, "Failed to Delete User");
+		}
+	},
 };
