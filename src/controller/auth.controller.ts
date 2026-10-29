@@ -27,10 +27,12 @@ export default {
 				},
 			});
 
+			console.log(data.password)
 			if (!user) return response.unauthorized(res, "Invalid Password or Email");
-
-			const isMatch = compare(data.password, user.password);
-
+			
+			const isMatch = await compare(data.password, user.password);
+			
+			console.log(isMatch)
 			if (!isMatch) return response.unauthorized(res, "Invalid Password or Email");
 
 			const token = jwt.sign(

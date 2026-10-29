@@ -17,6 +17,7 @@ import {
 	getMarineForecastByAreaCode,
 	syncMarineForecast,
 } from "../services/marine.service";
+import { findBMKGAreaByCoordinates } from "../services/bigAdministrative.service";
 
 export default {
 	async createSites(req: IReqUser, res: Response) {
@@ -270,7 +271,7 @@ export default {
 			});
 
 			// 6. Kirim data melalui Socket.IO.
-			io.emit("getOneSites", data);
+			io.emit("getAllSites", data);
 
 			// 7. Kirim response HTTP.
 			return response.success(
@@ -316,9 +317,7 @@ export default {
 
 			// 2. Tentukan rentang waktu pencarian prakiraan.
 			const now = Date.now();
-
 			const startTime = new Date(now - 24 * 60 * 60 * 1000);
-
 			const endTime = new Date(now + 72 * 60 * 60 * 1000);
 
 			// 3. Ambil prakiraan cuaca terdekat dari database.
@@ -343,9 +342,7 @@ export default {
 				.filter((weather) => weather.validAt !== null)
 				.sort((a, b) => {
 					const differenceA = Math.abs(a.validAt!.getTime() - now);
-
 					const differenceB = Math.abs(b.validAt!.getTime() - now);
-
 					return differenceA - differenceB;
 				})[0];
 
@@ -375,7 +372,7 @@ export default {
 			};
 
 			// 6. Kirim event Socket.IO.
-			io.emit("getAllSites", data);
+			io.emit("getOneSites", data);
 
 			// 7. Kirim response HTTP.
 			return response.success(res, data, "Successfully retrieved tourism site");
@@ -389,109 +386,206 @@ export default {
 			const io = req.app.get("io");
 			const { id } = req.params;
 
+			// 1. Validasi ID
 			if (!id || Array.isArray(id)) {
-				return response.notFound(res, "Invalid ID");
+				return response.badRequest(res, "Invalid ID");
 			}
 
+			// 2. Validasi request body
 			const validation = updateTourismSiteSchema.safeParse(req.body);
 
 			if (!validation.success) {
-				return res.status(400).json({
-					message: "Validation failed",
-					errors: validation.error.issues,
-				});
+				return response.badRequest(
+					res,
+					"Validation failed",
+					validation.error.flatten().fieldErrors,
+				);
 			}
 
 			const data = validation.data;
 
-			const result = await prisma.$transaction(async (tx) => {
-				const existingSite = await tx.tourismSite.findUnique({
-					where: { id },
-					include: { location: true },
-				});
+			// 3. Ambil data tempat wisata beserta lokasinya
+			const existingSite = await prisma.tourismSite.findUnique({
+				where: { id },
+				include: {
+					location: true,
+				},
+			});
 
-				if (!existingSite) {
-					throw new Error("Tourism site not found");
-				}
+			if (!existingSite) {
+				return response.notFound(res, "Tourism site not found");
+			}
 
-				const updateData: Prisma.TourismSiteUpdateInput = {};
+			const locationId = existingSite.locationId;
 
-				if (data.name !== undefined) {
-					updateData.name = data.name;
-				}
+			// 4. Tentukan koordinat yang akan digunakan
+			const latitude =
+				data.latitude !== undefined
+					? Number(data.latitude)
+					: Number(existingSite.location.latitude);
 
-				if (data.description !== undefined) {
-					updateData.description = data.description;
-				}
+			const longitude =
+				data.longitude !== undefined
+					? Number(data.longitude)
+					: Number(existingSite.location.longitude);
 
-				if (data.category !== undefined) {
-					updateData.category = data.category;
-				}
+			// 5. Periksa apakah koordinat benar-benar berubah
+			const coordinatesChanged =
+				latitude !== Number(existingSite.location.latitude) ||
+				longitude !== Number(existingSite.location.longitude);
 
-				if (data.address !== undefined) {
-					updateData.address = data.address;
-				}
+			let bmkgAreaCode = existingSite.location.bmkgAreaCode;
+			let bmkgMarineCode = existingSite.location.bmkgMarineCode;
 
-				if (data.imageUrl !== undefined) {
-					updateData.imageUrl = data.imageUrl;
-				}
+			// 6. Cari kode wilayah BMKG jika koordinat berubah
+			if (coordinatesChanged) {
+				const [landArea, marineArea] = await Promise.all([
+					findBMKGAreaByCoordinates(latitude, longitude),
+					findMarineArea(latitude, longitude),
+				]);
 
-				if (data.status !== undefined) {
-					updateData.status = data.status;
-				}
+				bmkgAreaCode = landArea?.adm4 ?? null;
+				bmkgMarineCode = marineArea?.code ?? null;
+			}
 
-				if (data.operationalStatus !== undefined) {
-					updateData.operationalStatus = data.operationalStatus;
-				}
+			// 7. Siapkan perubahan data tempat wisata
+			const updateData: Prisma.TourismSiteUpdateInput = {};
 
-				if (data.capacityLimit !== undefined) {
-					updateData.capacityLimit = data.capacityLimit;
-				}
+			if (data.name !== undefined) {
+				updateData.name = data.name;
+			}
 
-				if (data.openingTime !== undefined) {
-					updateData.openingTime = data.openingTime
-						? new Date(`1970-01-01T${data.openingTime}Z`)
-						: null;
-				}
+			if (data.description !== undefined) {
+				updateData.description = data.description;
+			}
 
-				if (data.closingTime !== undefined) {
-					updateData.closingTime = data.closingTime
-						? new Date(`1970-01-01T${data.closingTime}Z`)
-						: null;
-				}
+			if (data.category !== undefined) {
+				updateData.category = data.category;
+			}
 
-				const locationData: Prisma.LocationUpdateInput = {};
+			if (data.address !== undefined) {
+				updateData.address = data.address;
+			}
 
-				if (data.latitude !== undefined) {
-					locationData.latitude = data.latitude;
-				}
+			if (data.imageUrl !== undefined) {
+				updateData.imageUrl = data.imageUrl;
+			}
 
-				if (data.longitude !== undefined) {
-					locationData.longitude = data.longitude;
-				}
+			if (data.status !== undefined) {
+				updateData.status = data.status;
+			}
 
+			if (data.operationalStatus !== undefined) {
+				updateData.operationalStatus = data.operationalStatus;
+			}
+
+			if (data.capacityLimit !== undefined) {
+				updateData.capacityLimit = data.capacityLimit;
+			}
+
+			if (data.openingTime !== undefined) {
+				updateData.openingTime = data.openingTime
+					? new Date(`1970-01-01T${data.openingTime}Z`)
+					: null;
+			}
+
+			if (data.closingTime !== undefined) {
+				updateData.closingTime = data.closingTime
+					? new Date(`1970-01-01T${data.closingTime}Z`)
+					: null;
+			}
+
+			// 8. Siapkan perubahan lokasi
+			const locationData: Prisma.LocationUpdateInput = {};
+
+			if (data.latitude !== undefined) {
+				locationData.latitude = latitude;
+			}
+
+			if (data.longitude !== undefined) {
+				locationData.longitude = longitude;
+			}
+
+			if (coordinatesChanged) {
+				locationData.bmkgAreaCode = bmkgAreaCode;
+				locationData.bmkgMarineCode = bmkgMarineCode;
+			}
+
+			// 9. Simpan perubahan menggunakan transaksi
+			await prisma.$transaction(async (tx) => {
 				if (Object.keys(locationData).length > 0) {
 					await tx.location.update({
-						where: { id: existingSite.locationId },
+						where: { id: locationId },
 						data: locationData,
 					});
 				}
 
-				return tx.tourismSite.update({
+				await tx.tourismSite.update({
 					where: { id },
 					data: updateData,
-					include: { location: true },
 				});
 			});
 
-			io.emit("updateSites", result);
+			// 10. Sinkronisasi cuaca jika koordinat berubah
+			const weatherSync = {
+				land: "skipped" as "skipped" | "success" | "failed",
+				marine: "skipped" as "skipped" | "success" | "failed",
+			};
 
-			return response.success(res, result, "Success update sites");
-		} catch (error) {
-			if (error instanceof Error && error.message === "Tourism site not found") {
-				return response.notFound(res, error.message);
+			if (coordinatesChanged) {
+				if (bmkgAreaCode) {
+					try {
+						await syncForecastByLocationId(locationId);
+						weatherSync.land = "success";
+					} catch (error) {
+						weatherSync.land = "failed";
+						console.error("Land weather sync failed:", error);
+					}
+				} else {
+					weatherSync.land = "failed";
+				}
+
+				if (bmkgMarineCode) {
+					try {
+						await syncMarineForecast(bmkgMarineCode);
+						weatherSync.marine = "success";
+					} catch (error) {
+						weatherSync.marine = "failed";
+						console.error("Marine weather sync failed:", error);
+					}
+				} else {
+					weatherSync.marine = "failed";
+				}
 			}
 
+			// 11. Ambil data terbaru setelah proses update
+			const result = await prisma.tourismSite.findUnique({
+				where: { id },
+				include: {
+					location: true,
+				},
+			});
+
+			if (!result) {
+				return response.notFound(res, "Tourism site not found");
+			}
+
+			// 12. Emit event Socket.IO
+			io.emit("updateSites", {
+				...result,
+				weatherSync,
+			});
+
+			// 13. Response HTTP sesuai helper yang sudah ada
+			return response.success(
+				res,
+				{
+					...result,
+					weatherSync,
+				},
+				"Success update sites",
+			);
+		} catch (error) {
 			return response.error(res, error, "Failed to update tourism site");
 		}
 	},
@@ -500,42 +594,125 @@ export default {
 			const io = req.app.get("io");
 			const { id } = req.params;
 
+			// 1. Validasi ID
 			if (!id || Array.isArray(id)) {
-				return response.notFound(res, "Invalid ID");
+				return response.badRequest(res, "Invalid ID");
 			}
 
-			const result = await prisma.$transaction(async (tx) => {
-				const tourismSite = await tx.tourismSite.findUnique({
-					where: { id },
-					select: {
-						id: true,
-						locationId: true,
+			// 2. Ambil site beserta informasi lokasinya
+			const existingSite = await prisma.tourismSite.findUnique({
+				where: { id },
+				select: {
+					id: true,
+					name: true,
+					locationId: true,
+					location: {
+						select: {
+							bmkgMarineCode: true,
+						},
 					},
-				});
+				},
+			});
 
-				if (!tourismSite) {
-					throw new Error("Tourism site not found");
-				}
+			if (!existingSite) {
+				return response.notFound(res, "Tourism site not found");
+			}
 
+			// 3. Hapus site dan data terkait dalam satu transaksi
+			const result = await prisma.$transaction(async (tx) => {
+				// Hapus tourism site
 				const deletedSite = await tx.tourismSite.delete({
 					where: { id },
 				});
 
-				await tx.location.delete({
+				// Periksa apakah lokasi masih digunakan site lain
+				const remainingSites = await tx.tourismSite.count({
 					where: {
-						id: tourismSite.locationId,
+						locationId: existingSite.locationId,
 					},
 				});
 
-				return deletedSite;
+				let locationDeleted = false;
+				let weatherLogsDeleted = 0;
+				let marineAreaDeleted = false;
+				let marineForecastsDeleted = 0;
+
+				// 4. Hapus lokasi jika sudah tidak digunakan
+				if (remainingSites === 0) {
+					// Hitung log cuaca sebelum cascade menghapusnya
+					weatherLogsDeleted = await tx.weatherLog.count({
+						where: {
+							locationId: existingSite.locationId,
+						},
+					});
+
+					await tx.location.delete({
+						where: {
+							id: existingSite.locationId,
+						},
+					});
+
+					locationDeleted = true;
+				}
+
+				// 5. Periksa apakah kode area laut masih digunakan lokasi lain
+				const marineCode = existingSite.location.bmkgMarineCode;
+
+				if (marineCode) {
+					const remainingLocations = await tx.location.count({
+						where: {
+							bmkgMarineCode: marineCode,
+						},
+					});
+
+					// 6. Hapus area laut hanya jika tidak digunakan lagi
+					if (remainingLocations === 0) {
+						const marineArea = await tx.marineArea.findUnique({
+							where: {
+								code: marineCode,
+							},
+							select: {
+								id: true,
+							},
+						});
+
+						if (marineArea) {
+							marineForecastsDeleted = await tx.marineForecast.count({
+								where: {
+									areaId: marineArea.id,
+								},
+							});
+
+							await tx.marineArea.delete({
+								where: {
+									id: marineArea.id,
+								},
+							});
+
+							marineAreaDeleted = true;
+						}
+					}
+				}
+
+				return {
+					...deletedSite,
+					cleanup: {
+						locationDeleted,
+						weatherLogsDeleted,
+						marineAreaDeleted,
+						marineForecastsDeleted,
+					},
+				};
 			});
 
+			// 7. Beri tahu client melalui Socket.IO
 			io.emit("deleteSites", result);
 
+			// 8. Response sesuai helper yang sudah tersedia
 			return response.success(
 				res,
 				result,
-				"Successfully deleted tourism site and location",
+				"Successfully deleted tourism site and cleaned up unused weather data",
 			);
 		} catch (error) {
 			return response.error(res, error, "Failed to delete tourism site");
