@@ -1,4 +1,6 @@
 import type { Request, Response } from "express";
+import { getOceanographicData } from "../services/inaflows.service";
+
 import {
 	syncMarineForecast,
 	getMarineForecast,
@@ -144,3 +146,69 @@ export const getMarineForecastByLocationId = async (
 		});
 	}
 };
+
+export async function getOceanographic(req: Request, res: Response) {
+	try {
+		const latitude = Number(req.query.latitude);
+		const longitude = Number(req.query.longitude);
+
+		if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
+			return res.status(400).json({
+				message: "Latitude dan longitude harus valid",
+			});
+		}
+
+		const data = await getOceanographicData(latitude, longitude);
+
+		return res.status(200).json({
+			message: "Oceanographic data berhasil diambil",
+			data,
+		});
+	} catch (error) {
+		console.error("Oceanographic error:", error);
+
+		return res.status(500).json({
+			message: "Gagal mengambil data oceanographic",
+		});
+	}
+}
+
+export async function getOceanographicByLocation(req: Request, res: Response) {
+	try {
+		const locationId = String(req.params.locationId);
+
+		const location = await prisma.location.findUnique({
+			where: {
+				id: locationId,
+			},
+		});
+
+		if (!location) {
+			return res.status(404).json({
+				message: "Lokasi tidak ditemukan",
+			});
+		}
+
+		const oceanographicData = await getOceanographicData(
+			Number(location.latitude),
+			Number(location.longitude),
+		);
+
+		return res.status(200).json({
+			message: "Oceanographic data berhasil diambil",
+			location: {
+				id: location.id,
+				address: location.address,
+				latitude: location.latitude,
+				longitude: location.longitude,
+			},
+			data: oceanographicData,
+		});
+	} catch (error) {
+		console.error("Get oceanographic data error:", error);
+
+		return res.status(500).json({
+			message: "Gagal mengambil oceanographic data",
+		});
+	}
+}

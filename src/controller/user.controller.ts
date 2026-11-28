@@ -25,17 +25,21 @@ export default {
 
 			const data: createUserDTO = createUserSchema.parse(req.body);
 
+			const defaultPassword = process.env.DEFAULT_USER_PASSWORD;
+
+			if (!defaultPassword) {
+				throw new Error("DEFAULT_USER_PASSWORD is not configured");
+			}
+
 			const result = await prisma.user.create({
 				data: {
 					name: data.name,
 					email: data.email,
-					password: await encrypt(data.password),
+					password: await encrypt(defaultPassword),
 					role: data.role ?? "WISATAWAN",
 					phone: data.phone ?? null,
-					photo: data.photo ?? null,
 					createdBy: req.user!.id,
 				},
-				omit: USER_OMIT,
 			});
 
 			io.emit("userCreated", result);
@@ -52,7 +56,7 @@ export default {
 					success: false,
 					message: "Email atau nomor telepon sudah digunakan",
 				});
-			}	
+			}
 			if (error instanceof Error && error.name === "ZodError") {
 				return res.status(400).json({
 					success: false,
@@ -237,6 +241,9 @@ export default {
 
 				...(data.role !== undefined && {
 					role: data.role,
+				}),
+				...(data.isActive !== undefined && {
+					isActive: data.isActive,
 				}),
 
 				updater: {
