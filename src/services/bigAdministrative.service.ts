@@ -1,7 +1,7 @@
 import { prisma } from "../utils/prisma";
 
 const BIG_LAYER_URL =
-	"https://geoservices.big.go.id/gis/rest/services/BAPANAS/Batas_Administrasi/MapServer/2/query";
+	"https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/Administrasi_AR_KelDesa_10K/MapServer/0/query";
 
 interface BIGAdministrativeArea {
 	village: string;
@@ -74,6 +74,8 @@ export async function findBMKGAreaByCoordinates(
 ) {
 	// 1. Cari wilayah administrasi berdasarkan koordinat
 	const bigArea = await findBIGAdministrativeArea(latitude, longitude);
+
+	console.log("[WEATHER DEBUG] BIG Area:", bigArea);
 
 	if (!bigArea) {
 		throw new Error("Wilayah administrasi tidak ditemukan di BIG.");

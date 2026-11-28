@@ -107,6 +107,8 @@ export const getMarineForecastByLocationId = async (
 			});
 		}
 
+		await syncMarineForecast(location.bmkgMarineCode);
+
 		const marine = await getMarineForecastByAreaCode(location.bmkgMarineCode);
 
 		if (!marine) {

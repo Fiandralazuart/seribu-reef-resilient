@@ -89,6 +89,7 @@ export default {
 				return tourismSite;
 			});
 
+			console.log("Teest weather");
 			// 2. Ambil prakiraan cuaca.
 			// Jika gagal, tempat wisata tetap berhasil dibuat.
 			let weather = null;
@@ -612,7 +613,7 @@ export default {
 							bmkgMarineCode: true,
 						},
 					},
-					imageUrl: true
+					imageUrl: true,
 				},
 			});
 

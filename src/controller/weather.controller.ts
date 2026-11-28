@@ -423,6 +423,15 @@ export default {
 				return response.error(res, null, "Location tidak ditemukan");
 			}
 
+			console.log("\n========== DEBUG GET FORECAST ==========");
+			console.log("Location ID:", location.id);
+			console.log("Address:", location.address);
+			console.log("Latitude:", location.latitude);
+			console.log("Longitude:", location.longitude);
+			console.log("BMKG Area Code:", location.bmkgAreaCode);
+			console.log("BMKG Marine Code:", location.bmkgMarineCode);
+			console.log("========================================\n");
+
 			// 3. Pastikan lokasi sudah memiliki kode BMKG
 			const bmkgAreaCode = location.bmkgAreaCode;
 

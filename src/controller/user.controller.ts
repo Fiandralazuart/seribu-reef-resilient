@@ -52,7 +52,7 @@ export default {
 					success: false,
 					message: "Email atau nomor telepon sudah digunakan",
 				});
-			}
+			}	
 			if (error instanceof Error && error.name === "ZodError") {
 				return res.status(400).json({
 					success: false,
