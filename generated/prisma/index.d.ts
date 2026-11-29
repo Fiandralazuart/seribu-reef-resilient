@@ -14,6 +14,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model EmergencyReport
+ * 
+ */
+export type EmergencyReport = $Result.DefaultSelection<Prisma.$EmergencyReportPayload>
+/**
  * Model Location
  * 
  */
@@ -68,7 +73,38 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * Enums
  */
 export namespace $Enums {
-  export const OperationalStatus: {
+  export const EmergencyCategory: {
+  MEDICAL_ACCIDENT: 'MEDICAL_ACCIDENT',
+  NATURAL_CONDITION: 'NATURAL_CONDITION',
+  SAFETY_SECURITY: 'SAFETY_SECURITY',
+  ENVIRONMENT: 'ENVIRONMENT',
+  OTHER: 'OTHER'
+};
+
+export type EmergencyCategory = (typeof EmergencyCategory)[keyof typeof EmergencyCategory]
+
+
+export const EmergencyUrgency: {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH'
+};
+
+export type EmergencyUrgency = (typeof EmergencyUrgency)[keyof typeof EmergencyUrgency]
+
+
+export const EmergencyStatus: {
+  OPEN: 'OPEN',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+};
+
+export type EmergencyStatus = (typeof EmergencyStatus)[keyof typeof EmergencyStatus]
+
+
+export const OperationalStatus: {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
   MAINTENANCE: 'MAINTENANCE'
@@ -157,6 +193,18 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 }
 
+export type EmergencyCategory = $Enums.EmergencyCategory
+
+export const EmergencyCategory: typeof $Enums.EmergencyCategory
+
+export type EmergencyUrgency = $Enums.EmergencyUrgency
+
+export const EmergencyUrgency: typeof $Enums.EmergencyUrgency
+
+export type EmergencyStatus = $Enums.EmergencyStatus
+
+export const EmergencyStatus: typeof $Enums.EmergencyStatus
+
 export type OperationalStatus = $Enums.OperationalStatus
 
 export const OperationalStatus: typeof $Enums.OperationalStatus
@@ -200,8 +248,8 @@ export const UserRole: typeof $Enums.UserRole
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Locations
- * const locations = await prisma.location.findMany()
+ * // Fetch zero or more EmergencyReports
+ * const emergencyReports = await prisma.emergencyReport.findMany()
  * ```
  *
  *
@@ -221,8 +269,8 @@ export class PrismaClient<
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more Locations
-   * const locations = await prisma.location.findMany()
+   * // Fetch zero or more EmergencyReports
+   * const emergencyReports = await prisma.emergencyReport.findMany()
    * ```
    *
    *
@@ -312,6 +360,16 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.emergencyReport`: Exposes CRUD operations for the **EmergencyReport** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmergencyReports
+    * const emergencyReports = await prisma.emergencyReport.findMany()
+    * ```
+    */
+  get emergencyReport(): Prisma.EmergencyReportDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.location`: Exposes CRUD operations for the **Location** model.
     * Example usage:
     * ```ts
@@ -851,6 +909,7 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    EmergencyReport: 'EmergencyReport',
     Location: 'Location',
     WeatherLog: 'WeatherLog',
     BMKGArea: 'BMKGArea',
@@ -879,10 +938,84 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "location" | "weatherLog" | "bMKGArea" | "marineArea" | "marineForecast" | "tripReport" | "tripReportPhoto" | "tripReportReview" | "tourismSite" | "user"
+      modelProps: "emergencyReport" | "location" | "weatherLog" | "bMKGArea" | "marineArea" | "marineForecast" | "tripReport" | "tripReportPhoto" | "tripReportReview" | "tourismSite" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      EmergencyReport: {
+        payload: Prisma.$EmergencyReportPayload<ExtArgs>
+        fields: Prisma.EmergencyReportFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmergencyReportFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmergencyReportFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>
+          }
+          findFirst: {
+            args: Prisma.EmergencyReportFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmergencyReportFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>
+          }
+          findMany: {
+            args: Prisma.EmergencyReportFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>[]
+          }
+          create: {
+            args: Prisma.EmergencyReportCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>
+          }
+          createMany: {
+            args: Prisma.EmergencyReportCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmergencyReportCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>[]
+          }
+          delete: {
+            args: Prisma.EmergencyReportDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>
+          }
+          update: {
+            args: Prisma.EmergencyReportUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>
+          }
+          deleteMany: {
+            args: Prisma.EmergencyReportDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmergencyReportUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmergencyReportUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>[]
+          }
+          upsert: {
+            args: Prisma.EmergencyReportUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmergencyReportPayload>
+          }
+          aggregate: {
+            args: Prisma.EmergencyReportAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmergencyReport>
+          }
+          groupBy: {
+            args: Prisma.EmergencyReportGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmergencyReportGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmergencyReportCountArgs<ExtArgs>
+            result: $Utils.Optional<EmergencyReportCountAggregateOutputType> | number
+          }
+        }
+      }
       Location: {
         payload: Prisma.$LocationPayload<ExtArgs>
         fields: Prisma.LocationFieldRefs
@@ -1719,6 +1852,7 @@ export namespace Prisma {
     omit?: Prisma.GlobalOmitConfig
   }
   export type GlobalOmitConfig = {
+    emergencyReport?: EmergencyReportOmit
     location?: LocationOmit
     weatherLog?: WeatherLogOmit
     bMKGArea?: BMKGAreaOmit
@@ -1920,10 +2054,12 @@ export namespace Prisma {
    */
 
   export type TourismSiteCountOutputType = {
+    emergencyReports: number
     tripReports: number
   }
 
   export type TourismSiteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    emergencyReports?: boolean | TourismSiteCountOutputTypeCountEmergencyReportsArgs
     tripReports?: boolean | TourismSiteCountOutputTypeCountTripReportsArgs
   }
 
@@ -1936,6 +2072,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the TourismSiteCountOutputType
      */
     select?: TourismSiteCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TourismSiteCountOutputType without action
+   */
+  export type TourismSiteCountOutputTypeCountEmergencyReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmergencyReportWhereInput
   }
 
   /**
@@ -1956,6 +2099,8 @@ export namespace Prisma {
     tripReportsAsGuide: number
     tripReportsReviewed: number
     tripReportReviewHistory: number
+    emergencyReports: number
+    handledEmergencyReports: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1964,6 +2109,8 @@ export namespace Prisma {
     tripReportsAsGuide?: boolean | UserCountOutputTypeCountTripReportsAsGuideArgs
     tripReportsReviewed?: boolean | UserCountOutputTypeCountTripReportsReviewedArgs
     tripReportReviewHistory?: boolean | UserCountOutputTypeCountTripReportReviewHistoryArgs
+    emergencyReports?: boolean | UserCountOutputTypeCountEmergencyReportsArgs
+    handledEmergencyReports?: boolean | UserCountOutputTypeCountHandledEmergencyReportsArgs
   }
 
   // Custom InputTypes
@@ -2012,10 +2159,1286 @@ export namespace Prisma {
     where?: TripReportReviewWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountEmergencyReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmergencyReportWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountHandledEmergencyReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmergencyReportWhereInput
+  }
+
 
   /**
    * Models
    */
+
+  /**
+   * Model EmergencyReport
+   */
+
+  export type AggregateEmergencyReport = {
+    _count: EmergencyReportCountAggregateOutputType | null
+    _min: EmergencyReportMinAggregateOutputType | null
+    _max: EmergencyReportMaxAggregateOutputType | null
+  }
+
+  export type EmergencyReportMinAggregateOutputType = {
+    id: string | null
+    reportCode: string | null
+    category: $Enums.EmergencyCategory | null
+    urgency: $Enums.EmergencyUrgency | null
+    description: string | null
+    specificLocation: string | null
+    initialAction: string | null
+    photoUrl: string | null
+    destinationId: string | null
+    reporterId: string | null
+    handledById: string | null
+    status: $Enums.EmergencyStatus | null
+    handlingNotes: string | null
+    acknowledgedAt: Date | null
+    resolvedAt: Date | null
+    closedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type EmergencyReportMaxAggregateOutputType = {
+    id: string | null
+    reportCode: string | null
+    category: $Enums.EmergencyCategory | null
+    urgency: $Enums.EmergencyUrgency | null
+    description: string | null
+    specificLocation: string | null
+    initialAction: string | null
+    photoUrl: string | null
+    destinationId: string | null
+    reporterId: string | null
+    handledById: string | null
+    status: $Enums.EmergencyStatus | null
+    handlingNotes: string | null
+    acknowledgedAt: Date | null
+    resolvedAt: Date | null
+    closedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type EmergencyReportCountAggregateOutputType = {
+    id: number
+    reportCode: number
+    category: number
+    urgency: number
+    description: number
+    specificLocation: number
+    initialAction: number
+    photoUrl: number
+    destinationId: number
+    reporterId: number
+    handledById: number
+    status: number
+    handlingNotes: number
+    acknowledgedAt: number
+    resolvedAt: number
+    closedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type EmergencyReportMinAggregateInputType = {
+    id?: true
+    reportCode?: true
+    category?: true
+    urgency?: true
+    description?: true
+    specificLocation?: true
+    initialAction?: true
+    photoUrl?: true
+    destinationId?: true
+    reporterId?: true
+    handledById?: true
+    status?: true
+    handlingNotes?: true
+    acknowledgedAt?: true
+    resolvedAt?: true
+    closedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type EmergencyReportMaxAggregateInputType = {
+    id?: true
+    reportCode?: true
+    category?: true
+    urgency?: true
+    description?: true
+    specificLocation?: true
+    initialAction?: true
+    photoUrl?: true
+    destinationId?: true
+    reporterId?: true
+    handledById?: true
+    status?: true
+    handlingNotes?: true
+    acknowledgedAt?: true
+    resolvedAt?: true
+    closedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type EmergencyReportCountAggregateInputType = {
+    id?: true
+    reportCode?: true
+    category?: true
+    urgency?: true
+    description?: true
+    specificLocation?: true
+    initialAction?: true
+    photoUrl?: true
+    destinationId?: true
+    reporterId?: true
+    handledById?: true
+    status?: true
+    handlingNotes?: true
+    acknowledgedAt?: true
+    resolvedAt?: true
+    closedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type EmergencyReportAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmergencyReport to aggregate.
+     */
+    where?: EmergencyReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmergencyReports to fetch.
+     */
+    orderBy?: EmergencyReportOrderByWithRelationInput | EmergencyReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmergencyReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmergencyReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmergencyReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmergencyReports
+    **/
+    _count?: true | EmergencyReportCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmergencyReportMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmergencyReportMaxAggregateInputType
+  }
+
+  export type GetEmergencyReportAggregateType<T extends EmergencyReportAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmergencyReport]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmergencyReport[P]>
+      : GetScalarType<T[P], AggregateEmergencyReport[P]>
+  }
+
+
+
+
+  export type EmergencyReportGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmergencyReportWhereInput
+    orderBy?: EmergencyReportOrderByWithAggregationInput | EmergencyReportOrderByWithAggregationInput[]
+    by: EmergencyReportScalarFieldEnum[] | EmergencyReportScalarFieldEnum
+    having?: EmergencyReportScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmergencyReportCountAggregateInputType | true
+    _min?: EmergencyReportMinAggregateInputType
+    _max?: EmergencyReportMaxAggregateInputType
+  }
+
+  export type EmergencyReportGroupByOutputType = {
+    id: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency: $Enums.EmergencyUrgency
+    description: string
+    specificLocation: string | null
+    initialAction: string | null
+    photoUrl: string | null
+    destinationId: string
+    reporterId: string
+    handledById: string | null
+    status: $Enums.EmergencyStatus
+    handlingNotes: string | null
+    acknowledgedAt: Date | null
+    resolvedAt: Date | null
+    closedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: EmergencyReportCountAggregateOutputType | null
+    _min: EmergencyReportMinAggregateOutputType | null
+    _max: EmergencyReportMaxAggregateOutputType | null
+  }
+
+  type GetEmergencyReportGroupByPayload<T extends EmergencyReportGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmergencyReportGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmergencyReportGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmergencyReportGroupByOutputType[P]>
+            : GetScalarType<T[P], EmergencyReportGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmergencyReportSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportCode?: boolean
+    category?: boolean
+    urgency?: boolean
+    description?: boolean
+    specificLocation?: boolean
+    initialAction?: boolean
+    photoUrl?: boolean
+    destinationId?: boolean
+    reporterId?: boolean
+    handledById?: boolean
+    status?: boolean
+    handlingNotes?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    closedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+  }, ExtArgs["result"]["emergencyReport"]>
+
+  export type EmergencyReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportCode?: boolean
+    category?: boolean
+    urgency?: boolean
+    description?: boolean
+    specificLocation?: boolean
+    initialAction?: boolean
+    photoUrl?: boolean
+    destinationId?: boolean
+    reporterId?: boolean
+    handledById?: boolean
+    status?: boolean
+    handlingNotes?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    closedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+  }, ExtArgs["result"]["emergencyReport"]>
+
+  export type EmergencyReportSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportCode?: boolean
+    category?: boolean
+    urgency?: boolean
+    description?: boolean
+    specificLocation?: boolean
+    initialAction?: boolean
+    photoUrl?: boolean
+    destinationId?: boolean
+    reporterId?: boolean
+    handledById?: boolean
+    status?: boolean
+    handlingNotes?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    closedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+  }, ExtArgs["result"]["emergencyReport"]>
+
+  export type EmergencyReportSelectScalar = {
+    id?: boolean
+    reportCode?: boolean
+    category?: boolean
+    urgency?: boolean
+    description?: boolean
+    specificLocation?: boolean
+    initialAction?: boolean
+    photoUrl?: boolean
+    destinationId?: boolean
+    reporterId?: boolean
+    handledById?: boolean
+    status?: boolean
+    handlingNotes?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    closedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type EmergencyReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reportCode" | "category" | "urgency" | "description" | "specificLocation" | "initialAction" | "photoUrl" | "destinationId" | "reporterId" | "handledById" | "status" | "handlingNotes" | "acknowledgedAt" | "resolvedAt" | "closedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["emergencyReport"]>
+  export type EmergencyReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+  }
+  export type EmergencyReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+  }
+  export type EmergencyReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reporter?: boolean | UserDefaultArgs<ExtArgs>
+    handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+  }
+
+  export type $EmergencyReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmergencyReport"
+    objects: {
+      destination: Prisma.$TourismSitePayload<ExtArgs>
+      reporter: Prisma.$UserPayload<ExtArgs>
+      handler: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      reportCode: string
+      category: $Enums.EmergencyCategory
+      urgency: $Enums.EmergencyUrgency
+      description: string
+      specificLocation: string | null
+      initialAction: string | null
+      photoUrl: string | null
+      destinationId: string
+      reporterId: string
+      handledById: string | null
+      status: $Enums.EmergencyStatus
+      handlingNotes: string | null
+      acknowledgedAt: Date | null
+      resolvedAt: Date | null
+      closedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["emergencyReport"]>
+    composites: {}
+  }
+
+  type EmergencyReportGetPayload<S extends boolean | null | undefined | EmergencyReportDefaultArgs> = $Result.GetResult<Prisma.$EmergencyReportPayload, S>
+
+  type EmergencyReportCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmergencyReportFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmergencyReportCountAggregateInputType | true
+    }
+
+  export interface EmergencyReportDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmergencyReport'], meta: { name: 'EmergencyReport' } }
+    /**
+     * Find zero or one EmergencyReport that matches the filter.
+     * @param {EmergencyReportFindUniqueArgs} args - Arguments to find a EmergencyReport
+     * @example
+     * // Get one EmergencyReport
+     * const emergencyReport = await prisma.emergencyReport.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmergencyReportFindUniqueArgs>(args: SelectSubset<T, EmergencyReportFindUniqueArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmergencyReport that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmergencyReportFindUniqueOrThrowArgs} args - Arguments to find a EmergencyReport
+     * @example
+     * // Get one EmergencyReport
+     * const emergencyReport = await prisma.emergencyReport.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmergencyReportFindUniqueOrThrowArgs>(args: SelectSubset<T, EmergencyReportFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmergencyReport that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmergencyReportFindFirstArgs} args - Arguments to find a EmergencyReport
+     * @example
+     * // Get one EmergencyReport
+     * const emergencyReport = await prisma.emergencyReport.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmergencyReportFindFirstArgs>(args?: SelectSubset<T, EmergencyReportFindFirstArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmergencyReport that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmergencyReportFindFirstOrThrowArgs} args - Arguments to find a EmergencyReport
+     * @example
+     * // Get one EmergencyReport
+     * const emergencyReport = await prisma.emergencyReport.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmergencyReportFindFirstOrThrowArgs>(args?: SelectSubset<T, EmergencyReportFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmergencyReports that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmergencyReportFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmergencyReports
+     * const emergencyReports = await prisma.emergencyReport.findMany()
+     * 
+     * // Get first 10 EmergencyReports
+     * const emergencyReports = await prisma.emergencyReport.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const emergencyReportWithIdOnly = await prisma.emergencyReport.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmergencyReportFindManyArgs>(args?: SelectSubset<T, EmergencyReportFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmergencyReport.
+     * @param {EmergencyReportCreateArgs} args - Arguments to create a EmergencyReport.
+     * @example
+     * // Create one EmergencyReport
+     * const EmergencyReport = await prisma.emergencyReport.create({
+     *   data: {
+     *     // ... data to create a EmergencyReport
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmergencyReportCreateArgs>(args: SelectSubset<T, EmergencyReportCreateArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmergencyReports.
+     * @param {EmergencyReportCreateManyArgs} args - Arguments to create many EmergencyReports.
+     * @example
+     * // Create many EmergencyReports
+     * const emergencyReport = await prisma.emergencyReport.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmergencyReportCreateManyArgs>(args?: SelectSubset<T, EmergencyReportCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EmergencyReports and returns the data saved in the database.
+     * @param {EmergencyReportCreateManyAndReturnArgs} args - Arguments to create many EmergencyReports.
+     * @example
+     * // Create many EmergencyReports
+     * const emergencyReport = await prisma.emergencyReport.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EmergencyReports and only return the `id`
+     * const emergencyReportWithIdOnly = await prisma.emergencyReport.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmergencyReportCreateManyAndReturnArgs>(args?: SelectSubset<T, EmergencyReportCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EmergencyReport.
+     * @param {EmergencyReportDeleteArgs} args - Arguments to delete one EmergencyReport.
+     * @example
+     * // Delete one EmergencyReport
+     * const EmergencyReport = await prisma.emergencyReport.delete({
+     *   where: {
+     *     // ... filter to delete one EmergencyReport
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmergencyReportDeleteArgs>(args: SelectSubset<T, EmergencyReportDeleteArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmergencyReport.
+     * @param {EmergencyReportUpdateArgs} args - Arguments to update one EmergencyReport.
+     * @example
+     * // Update one EmergencyReport
+     * const emergencyReport = await prisma.emergencyReport.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmergencyReportUpdateArgs>(args: SelectSubset<T, EmergencyReportUpdateArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmergencyReports.
+     * @param {EmergencyReportDeleteManyArgs} args - Arguments to filter EmergencyReports to delete.
+     * @example
+     * // Delete a few EmergencyReports
+     * const { count } = await prisma.emergencyReport.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmergencyReportDeleteManyArgs>(args?: SelectSubset<T, EmergencyReportDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmergencyReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmergencyReportUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmergencyReports
+     * const emergencyReport = await prisma.emergencyReport.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmergencyReportUpdateManyArgs>(args: SelectSubset<T, EmergencyReportUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmergencyReports and returns the data updated in the database.
+     * @param {EmergencyReportUpdateManyAndReturnArgs} args - Arguments to update many EmergencyReports.
+     * @example
+     * // Update many EmergencyReports
+     * const emergencyReport = await prisma.emergencyReport.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EmergencyReports and only return the `id`
+     * const emergencyReportWithIdOnly = await prisma.emergencyReport.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmergencyReportUpdateManyAndReturnArgs>(args: SelectSubset<T, EmergencyReportUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EmergencyReport.
+     * @param {EmergencyReportUpsertArgs} args - Arguments to update or create a EmergencyReport.
+     * @example
+     * // Update or create a EmergencyReport
+     * const emergencyReport = await prisma.emergencyReport.upsert({
+     *   create: {
+     *     // ... data to create a EmergencyReport
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmergencyReport we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmergencyReportUpsertArgs>(args: SelectSubset<T, EmergencyReportUpsertArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmergencyReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmergencyReportCountArgs} args - Arguments to filter EmergencyReports to count.
+     * @example
+     * // Count the number of EmergencyReports
+     * const count = await prisma.emergencyReport.count({
+     *   where: {
+     *     // ... the filter for the EmergencyReports we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmergencyReportCountArgs>(
+      args?: Subset<T, EmergencyReportCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmergencyReportCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmergencyReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmergencyReportAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmergencyReportAggregateArgs>(args: Subset<T, EmergencyReportAggregateArgs>): Prisma.PrismaPromise<GetEmergencyReportAggregateType<T>>
+
+    /**
+     * Group by EmergencyReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmergencyReportGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmergencyReportGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmergencyReportGroupByArgs['orderBy'] }
+        : { orderBy?: EmergencyReportGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmergencyReportGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmergencyReportGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmergencyReport model
+   */
+  readonly fields: EmergencyReportFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmergencyReport.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmergencyReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    destination<T extends TourismSiteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TourismSiteDefaultArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reporter<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    handler<T extends EmergencyReport$handlerArgs<ExtArgs> = {}>(args?: Subset<T, EmergencyReport$handlerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmergencyReport model
+   */
+  interface EmergencyReportFieldRefs {
+    readonly id: FieldRef<"EmergencyReport", 'String'>
+    readonly reportCode: FieldRef<"EmergencyReport", 'String'>
+    readonly category: FieldRef<"EmergencyReport", 'EmergencyCategory'>
+    readonly urgency: FieldRef<"EmergencyReport", 'EmergencyUrgency'>
+    readonly description: FieldRef<"EmergencyReport", 'String'>
+    readonly specificLocation: FieldRef<"EmergencyReport", 'String'>
+    readonly initialAction: FieldRef<"EmergencyReport", 'String'>
+    readonly photoUrl: FieldRef<"EmergencyReport", 'String'>
+    readonly destinationId: FieldRef<"EmergencyReport", 'String'>
+    readonly reporterId: FieldRef<"EmergencyReport", 'String'>
+    readonly handledById: FieldRef<"EmergencyReport", 'String'>
+    readonly status: FieldRef<"EmergencyReport", 'EmergencyStatus'>
+    readonly handlingNotes: FieldRef<"EmergencyReport", 'String'>
+    readonly acknowledgedAt: FieldRef<"EmergencyReport", 'DateTime'>
+    readonly resolvedAt: FieldRef<"EmergencyReport", 'DateTime'>
+    readonly closedAt: FieldRef<"EmergencyReport", 'DateTime'>
+    readonly createdAt: FieldRef<"EmergencyReport", 'DateTime'>
+    readonly updatedAt: FieldRef<"EmergencyReport", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmergencyReport findUnique
+   */
+  export type EmergencyReportFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * Filter, which EmergencyReport to fetch.
+     */
+    where: EmergencyReportWhereUniqueInput
+  }
+
+  /**
+   * EmergencyReport findUniqueOrThrow
+   */
+  export type EmergencyReportFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * Filter, which EmergencyReport to fetch.
+     */
+    where: EmergencyReportWhereUniqueInput
+  }
+
+  /**
+   * EmergencyReport findFirst
+   */
+  export type EmergencyReportFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * Filter, which EmergencyReport to fetch.
+     */
+    where?: EmergencyReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmergencyReports to fetch.
+     */
+    orderBy?: EmergencyReportOrderByWithRelationInput | EmergencyReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmergencyReports.
+     */
+    cursor?: EmergencyReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmergencyReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmergencyReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmergencyReports.
+     */
+    distinct?: EmergencyReportScalarFieldEnum | EmergencyReportScalarFieldEnum[]
+  }
+
+  /**
+   * EmergencyReport findFirstOrThrow
+   */
+  export type EmergencyReportFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * Filter, which EmergencyReport to fetch.
+     */
+    where?: EmergencyReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmergencyReports to fetch.
+     */
+    orderBy?: EmergencyReportOrderByWithRelationInput | EmergencyReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmergencyReports.
+     */
+    cursor?: EmergencyReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmergencyReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmergencyReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmergencyReports.
+     */
+    distinct?: EmergencyReportScalarFieldEnum | EmergencyReportScalarFieldEnum[]
+  }
+
+  /**
+   * EmergencyReport findMany
+   */
+  export type EmergencyReportFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * Filter, which EmergencyReports to fetch.
+     */
+    where?: EmergencyReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmergencyReports to fetch.
+     */
+    orderBy?: EmergencyReportOrderByWithRelationInput | EmergencyReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmergencyReports.
+     */
+    cursor?: EmergencyReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmergencyReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmergencyReports.
+     */
+    skip?: number
+    distinct?: EmergencyReportScalarFieldEnum | EmergencyReportScalarFieldEnum[]
+  }
+
+  /**
+   * EmergencyReport create
+   */
+  export type EmergencyReportCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EmergencyReport.
+     */
+    data: XOR<EmergencyReportCreateInput, EmergencyReportUncheckedCreateInput>
+  }
+
+  /**
+   * EmergencyReport createMany
+   */
+  export type EmergencyReportCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmergencyReports.
+     */
+    data: EmergencyReportCreateManyInput | EmergencyReportCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmergencyReport createManyAndReturn
+   */
+  export type EmergencyReportCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * The data used to create many EmergencyReports.
+     */
+    data: EmergencyReportCreateManyInput | EmergencyReportCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmergencyReport update
+   */
+  export type EmergencyReportUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EmergencyReport.
+     */
+    data: XOR<EmergencyReportUpdateInput, EmergencyReportUncheckedUpdateInput>
+    /**
+     * Choose, which EmergencyReport to update.
+     */
+    where: EmergencyReportWhereUniqueInput
+  }
+
+  /**
+   * EmergencyReport updateMany
+   */
+  export type EmergencyReportUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmergencyReports.
+     */
+    data: XOR<EmergencyReportUpdateManyMutationInput, EmergencyReportUncheckedUpdateManyInput>
+    /**
+     * Filter which EmergencyReports to update
+     */
+    where?: EmergencyReportWhereInput
+    /**
+     * Limit how many EmergencyReports to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmergencyReport updateManyAndReturn
+   */
+  export type EmergencyReportUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * The data used to update EmergencyReports.
+     */
+    data: XOR<EmergencyReportUpdateManyMutationInput, EmergencyReportUncheckedUpdateManyInput>
+    /**
+     * Filter which EmergencyReports to update
+     */
+    where?: EmergencyReportWhereInput
+    /**
+     * Limit how many EmergencyReports to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmergencyReport upsert
+   */
+  export type EmergencyReportUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EmergencyReport to update in case it exists.
+     */
+    where: EmergencyReportWhereUniqueInput
+    /**
+     * In case the EmergencyReport found by the `where` argument doesn't exist, create a new EmergencyReport with this data.
+     */
+    create: XOR<EmergencyReportCreateInput, EmergencyReportUncheckedCreateInput>
+    /**
+     * In case the EmergencyReport was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmergencyReportUpdateInput, EmergencyReportUncheckedUpdateInput>
+  }
+
+  /**
+   * EmergencyReport delete
+   */
+  export type EmergencyReportDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    /**
+     * Filter which EmergencyReport to delete.
+     */
+    where: EmergencyReportWhereUniqueInput
+  }
+
+  /**
+   * EmergencyReport deleteMany
+   */
+  export type EmergencyReportDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmergencyReports to delete
+     */
+    where?: EmergencyReportWhereInput
+    /**
+     * Limit how many EmergencyReports to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmergencyReport.handler
+   */
+  export type EmergencyReport$handlerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * EmergencyReport without action
+   */
+  export type EmergencyReportDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+  }
+
 
   /**
    * Model Location
@@ -11732,6 +13155,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    emergencyReports?: boolean | TourismSite$emergencyReportsArgs<ExtArgs>
     tripReports?: boolean | TourismSite$tripReportsArgs<ExtArgs>
     _count?: boolean | TourismSiteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tourismSite"]>
@@ -11792,6 +13216,7 @@ export namespace Prisma {
   export type TourismSiteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "locationId" | "name" | "description" | "category" | "address" | "imageUrl" | "status" | "operationalStatus" | "capacityLimit" | "openingTime" | "closingTime" | "createdAt" | "updatedAt", ExtArgs["result"]["tourismSite"]>
   export type TourismSiteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    emergencyReports?: boolean | TourismSite$emergencyReportsArgs<ExtArgs>
     tripReports?: boolean | TourismSite$tripReportsArgs<ExtArgs>
     _count?: boolean | TourismSiteCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -11806,6 +13231,7 @@ export namespace Prisma {
     name: "TourismSite"
     objects: {
       location: Prisma.$LocationPayload<ExtArgs>
+      emergencyReports: Prisma.$EmergencyReportPayload<ExtArgs>[]
       tripReports: Prisma.$TripReportPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -12218,6 +13644,7 @@ export namespace Prisma {
   export interface Prisma__TourismSiteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    emergencyReports<T extends TourismSite$emergencyReportsArgs<ExtArgs> = {}>(args?: Subset<T, TourismSite$emergencyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tripReports<T extends TourismSite$tripReportsArgs<ExtArgs> = {}>(args?: Subset<T, TourismSite$tripReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -12658,6 +14085,30 @@ export namespace Prisma {
   }
 
   /**
+   * TourismSite.emergencyReports
+   */
+  export type TourismSite$emergencyReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    where?: EmergencyReportWhereInput
+    orderBy?: EmergencyReportOrderByWithRelationInput | EmergencyReportOrderByWithRelationInput[]
+    cursor?: EmergencyReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmergencyReportScalarFieldEnum | EmergencyReportScalarFieldEnum[]
+  }
+
+  /**
    * TourismSite.tripReports
    */
   export type TourismSite$tripReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12943,6 +14394,8 @@ export namespace Prisma {
     tripReportsAsGuide?: boolean | User$tripReportsAsGuideArgs<ExtArgs>
     tripReportsReviewed?: boolean | User$tripReportsReviewedArgs<ExtArgs>
     tripReportReviewHistory?: boolean | User$tripReportReviewHistoryArgs<ExtArgs>
+    emergencyReports?: boolean | User$emergencyReportsArgs<ExtArgs>
+    handledEmergencyReports?: boolean | User$handledEmergencyReportsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -13010,6 +14463,8 @@ export namespace Prisma {
     tripReportsAsGuide?: boolean | User$tripReportsAsGuideArgs<ExtArgs>
     tripReportsReviewed?: boolean | User$tripReportsReviewedArgs<ExtArgs>
     tripReportReviewHistory?: boolean | User$tripReportReviewHistoryArgs<ExtArgs>
+    emergencyReports?: boolean | User$emergencyReportsArgs<ExtArgs>
+    handledEmergencyReports?: boolean | User$handledEmergencyReportsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13031,6 +14486,8 @@ export namespace Prisma {
       tripReportsAsGuide: Prisma.$TripReportPayload<ExtArgs>[]
       tripReportsReviewed: Prisma.$TripReportPayload<ExtArgs>[]
       tripReportReviewHistory: Prisma.$TripReportReviewPayload<ExtArgs>[]
+      emergencyReports: Prisma.$EmergencyReportPayload<ExtArgs>[]
+      handledEmergencyReports: Prisma.$EmergencyReportPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13448,6 +14905,8 @@ export namespace Prisma {
     tripReportsAsGuide<T extends User$tripReportsAsGuideArgs<ExtArgs> = {}>(args?: Subset<T, User$tripReportsAsGuideArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tripReportsReviewed<T extends User$tripReportsReviewedArgs<ExtArgs> = {}>(args?: Subset<T, User$tripReportsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tripReportReviewHistory<T extends User$tripReportReviewHistoryArgs<ExtArgs> = {}>(args?: Subset<T, User$tripReportReviewHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    emergencyReports<T extends User$emergencyReportsArgs<ExtArgs> = {}>(args?: Subset<T, User$emergencyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    handledEmergencyReports<T extends User$handledEmergencyReportsArgs<ExtArgs> = {}>(args?: Subset<T, User$handledEmergencyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14045,6 +15504,54 @@ export namespace Prisma {
   }
 
   /**
+   * User.emergencyReports
+   */
+  export type User$emergencyReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    where?: EmergencyReportWhereInput
+    orderBy?: EmergencyReportOrderByWithRelationInput | EmergencyReportOrderByWithRelationInput[]
+    cursor?: EmergencyReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmergencyReportScalarFieldEnum | EmergencyReportScalarFieldEnum[]
+  }
+
+  /**
+   * User.handledEmergencyReports
+   */
+  export type User$handledEmergencyReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    where?: EmergencyReportWhereInput
+    orderBy?: EmergencyReportOrderByWithRelationInput | EmergencyReportOrderByWithRelationInput[]
+    cursor?: EmergencyReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmergencyReportScalarFieldEnum | EmergencyReportScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14075,6 +15582,30 @@ export namespace Prisma {
   };
 
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+  export const EmergencyReportScalarFieldEnum: {
+    id: 'id',
+    reportCode: 'reportCode',
+    category: 'category',
+    urgency: 'urgency',
+    description: 'description',
+    specificLocation: 'specificLocation',
+    initialAction: 'initialAction',
+    photoUrl: 'photoUrl',
+    destinationId: 'destinationId',
+    reporterId: 'reporterId',
+    handledById: 'handledById',
+    status: 'status',
+    handlingNotes: 'handlingNotes',
+    acknowledgedAt: 'acknowledgedAt',
+    resolvedAt: 'resolvedAt',
+    closedAt: 'closedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type EmergencyReportScalarFieldEnum = (typeof EmergencyReportScalarFieldEnum)[keyof typeof EmergencyReportScalarFieldEnum]
 
 
   export const LocationScalarFieldEnum: {
@@ -14301,16 +15832,44 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Decimal'
+   * Reference to a field of type 'EmergencyCategory'
    */
-  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+  export type EnumEmergencyCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyCategory'>
     
 
 
   /**
-   * Reference to a field of type 'Decimal[]'
+   * Reference to a field of type 'EmergencyCategory[]'
    */
-  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+  export type ListEnumEmergencyCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmergencyUrgency'
+   */
+  export type EnumEmergencyUrgencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyUrgency'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmergencyUrgency[]'
+   */
+  export type ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyUrgency[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmergencyStatus'
+   */
+  export type EnumEmergencyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmergencyStatus[]'
+   */
+  export type ListEnumEmergencyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyStatus[]'>
     
 
 
@@ -14325,6 +15884,20 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal'
+   */
+  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal[]'
+   */
+  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -14491,6 +16064,132 @@ export namespace Prisma {
    * Deep Input Types
    */
 
+
+  export type EmergencyReportWhereInput = {
+    AND?: EmergencyReportWhereInput | EmergencyReportWhereInput[]
+    OR?: EmergencyReportWhereInput[]
+    NOT?: EmergencyReportWhereInput | EmergencyReportWhereInput[]
+    id?: UuidFilter<"EmergencyReport"> | string
+    reportCode?: StringFilter<"EmergencyReport"> | string
+    category?: EnumEmergencyCategoryFilter<"EmergencyReport"> | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFilter<"EmergencyReport"> | $Enums.EmergencyUrgency
+    description?: StringFilter<"EmergencyReport"> | string
+    specificLocation?: StringNullableFilter<"EmergencyReport"> | string | null
+    initialAction?: StringNullableFilter<"EmergencyReport"> | string | null
+    photoUrl?: StringNullableFilter<"EmergencyReport"> | string | null
+    destinationId?: UuidFilter<"EmergencyReport"> | string
+    reporterId?: StringFilter<"EmergencyReport"> | string
+    handledById?: StringNullableFilter<"EmergencyReport"> | string | null
+    status?: EnumEmergencyStatusFilter<"EmergencyReport"> | $Enums.EmergencyStatus
+    handlingNotes?: StringNullableFilter<"EmergencyReport"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    resolvedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    closedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    createdAt?: DateTimeFilter<"EmergencyReport"> | Date | string
+    updatedAt?: DateTimeFilter<"EmergencyReport"> | Date | string
+    destination?: XOR<TourismSiteScalarRelationFilter, TourismSiteWhereInput>
+    reporter?: XOR<UserScalarRelationFilter, UserWhereInput>
+    handler?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type EmergencyReportOrderByWithRelationInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    category?: SortOrder
+    urgency?: SortOrder
+    description?: SortOrder
+    specificLocation?: SortOrderInput | SortOrder
+    initialAction?: SortOrderInput | SortOrder
+    photoUrl?: SortOrderInput | SortOrder
+    destinationId?: SortOrder
+    reporterId?: SortOrder
+    handledById?: SortOrderInput | SortOrder
+    status?: SortOrder
+    handlingNotes?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    destination?: TourismSiteOrderByWithRelationInput
+    reporter?: UserOrderByWithRelationInput
+    handler?: UserOrderByWithRelationInput
+  }
+
+  export type EmergencyReportWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    reportCode?: string
+    AND?: EmergencyReportWhereInput | EmergencyReportWhereInput[]
+    OR?: EmergencyReportWhereInput[]
+    NOT?: EmergencyReportWhereInput | EmergencyReportWhereInput[]
+    category?: EnumEmergencyCategoryFilter<"EmergencyReport"> | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFilter<"EmergencyReport"> | $Enums.EmergencyUrgency
+    description?: StringFilter<"EmergencyReport"> | string
+    specificLocation?: StringNullableFilter<"EmergencyReport"> | string | null
+    initialAction?: StringNullableFilter<"EmergencyReport"> | string | null
+    photoUrl?: StringNullableFilter<"EmergencyReport"> | string | null
+    destinationId?: UuidFilter<"EmergencyReport"> | string
+    reporterId?: StringFilter<"EmergencyReport"> | string
+    handledById?: StringNullableFilter<"EmergencyReport"> | string | null
+    status?: EnumEmergencyStatusFilter<"EmergencyReport"> | $Enums.EmergencyStatus
+    handlingNotes?: StringNullableFilter<"EmergencyReport"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    resolvedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    closedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    createdAt?: DateTimeFilter<"EmergencyReport"> | Date | string
+    updatedAt?: DateTimeFilter<"EmergencyReport"> | Date | string
+    destination?: XOR<TourismSiteScalarRelationFilter, TourismSiteWhereInput>
+    reporter?: XOR<UserScalarRelationFilter, UserWhereInput>
+    handler?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "reportCode">
+
+  export type EmergencyReportOrderByWithAggregationInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    category?: SortOrder
+    urgency?: SortOrder
+    description?: SortOrder
+    specificLocation?: SortOrderInput | SortOrder
+    initialAction?: SortOrderInput | SortOrder
+    photoUrl?: SortOrderInput | SortOrder
+    destinationId?: SortOrder
+    reporterId?: SortOrder
+    handledById?: SortOrderInput | SortOrder
+    status?: SortOrder
+    handlingNotes?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: EmergencyReportCountOrderByAggregateInput
+    _max?: EmergencyReportMaxOrderByAggregateInput
+    _min?: EmergencyReportMinOrderByAggregateInput
+  }
+
+  export type EmergencyReportScalarWhereWithAggregatesInput = {
+    AND?: EmergencyReportScalarWhereWithAggregatesInput | EmergencyReportScalarWhereWithAggregatesInput[]
+    OR?: EmergencyReportScalarWhereWithAggregatesInput[]
+    NOT?: EmergencyReportScalarWhereWithAggregatesInput | EmergencyReportScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"EmergencyReport"> | string
+    reportCode?: StringWithAggregatesFilter<"EmergencyReport"> | string
+    category?: EnumEmergencyCategoryWithAggregatesFilter<"EmergencyReport"> | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyWithAggregatesFilter<"EmergencyReport"> | $Enums.EmergencyUrgency
+    description?: StringWithAggregatesFilter<"EmergencyReport"> | string
+    specificLocation?: StringNullableWithAggregatesFilter<"EmergencyReport"> | string | null
+    initialAction?: StringNullableWithAggregatesFilter<"EmergencyReport"> | string | null
+    photoUrl?: StringNullableWithAggregatesFilter<"EmergencyReport"> | string | null
+    destinationId?: UuidWithAggregatesFilter<"EmergencyReport"> | string
+    reporterId?: StringWithAggregatesFilter<"EmergencyReport"> | string
+    handledById?: StringNullableWithAggregatesFilter<"EmergencyReport"> | string | null
+    status?: EnumEmergencyStatusWithAggregatesFilter<"EmergencyReport"> | $Enums.EmergencyStatus
+    handlingNotes?: StringNullableWithAggregatesFilter<"EmergencyReport"> | string | null
+    acknowledgedAt?: DateTimeNullableWithAggregatesFilter<"EmergencyReport"> | Date | string | null
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"EmergencyReport"> | Date | string | null
+    closedAt?: DateTimeNullableWithAggregatesFilter<"EmergencyReport"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"EmergencyReport"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"EmergencyReport"> | Date | string
+  }
 
   export type LocationWhereInput = {
     AND?: LocationWhereInput | LocationWhereInput[]
@@ -15237,6 +16936,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TourismSite"> | Date | string
     updatedAt?: DateTimeFilter<"TourismSite"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    emergencyReports?: EmergencyReportListRelationFilter
     tripReports?: TripReportListRelationFilter
   }
 
@@ -15256,6 +16956,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     location?: LocationOrderByWithRelationInput
+    emergencyReports?: EmergencyReportOrderByRelationAggregateInput
     tripReports?: TripReportOrderByRelationAggregateInput
   }
 
@@ -15278,6 +16979,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TourismSite"> | Date | string
     updatedAt?: DateTimeFilter<"TourismSite"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    emergencyReports?: EmergencyReportListRelationFilter
     tripReports?: TripReportListRelationFilter
   }, "id">
 
@@ -15348,6 +17050,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportListRelationFilter
     tripReportsReviewed?: TripReportListRelationFilter
     tripReportReviewHistory?: TripReportReviewListRelationFilter
+    emergencyReports?: EmergencyReportListRelationFilter
+    handledEmergencyReports?: EmergencyReportListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -15372,6 +17076,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportOrderByRelationAggregateInput
     tripReportsReviewed?: TripReportOrderByRelationAggregateInput
     tripReportReviewHistory?: TripReportReviewOrderByRelationAggregateInput
+    emergencyReports?: EmergencyReportOrderByRelationAggregateInput
+    handledEmergencyReports?: EmergencyReportOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -15399,6 +17105,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportListRelationFilter
     tripReportsReviewed?: TripReportListRelationFilter
     tripReportReviewHistory?: TripReportReviewListRelationFilter
+    emergencyReports?: EmergencyReportListRelationFilter
+    handledEmergencyReports?: EmergencyReportListRelationFilter
   }, "id" | "email" | "phone">
 
   export type UserOrderByWithAggregationInput = {
@@ -15439,6 +17147,150 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     createdBy?: StringNullableWithAggregatesFilter<"User"> | string | null
     updatedBy?: StringNullableWithAggregatesFilter<"User"> | string | null
+  }
+
+  export type EmergencyReportCreateInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination: TourismSiteCreateNestedOneWithoutEmergencyReportsInput
+    reporter: UserCreateNestedOneWithoutEmergencyReportsInput
+    handler?: UserCreateNestedOneWithoutHandledEmergencyReportsInput
+  }
+
+  export type EmergencyReportUncheckedCreateInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    destinationId: string
+    reporterId: string
+    handledById?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmergencyReportUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    reporter?: UserUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    handler?: UserUpdateOneWithoutHandledEmergencyReportsNestedInput
+  }
+
+  export type EmergencyReportUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    handledById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmergencyReportCreateManyInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    destinationId: string
+    reporterId: string
+    handledById?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmergencyReportUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmergencyReportUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    handledById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LocationCreateInput = {
@@ -16274,6 +18126,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutTourismSitesInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportCreateNestedManyWithoutDestinationInput
   }
 
@@ -16292,6 +18145,7 @@ export namespace Prisma {
     closingTime?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
   }
 
@@ -16310,6 +18164,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
   }
 
@@ -16328,6 +18183,7 @@ export namespace Prisma {
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
@@ -16401,6 +18257,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -16423,6 +18281,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUpdateInput = {
@@ -16445,6 +18305,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -16467,6 +18329,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -16530,6 +18394,35 @@ export namespace Prisma {
     not?: NestedUuidFilter<$PrismaModel> | string
   }
 
+  export type StringFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringFilter<$PrismaModel> | string
+  }
+
+  export type EnumEmergencyCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyCategoryFilter<$PrismaModel> | $Enums.EmergencyCategory
+  }
+
+  export type EnumEmergencyUrgencyFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyUrgencyFilter<$PrismaModel> | $Enums.EmergencyUrgency
+  }
+
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -16545,15 +18438,22 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type DecimalFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  export type EnumEmergencyStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyStatusFilter<$PrismaModel> | $Enums.EmergencyStatus
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -16567,6 +18467,209 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type TourismSiteScalarRelationFilter = {
+    is?: TourismSiteWhereInput
+    isNot?: TourismSiteWhereInput
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type EmergencyReportCountOrderByAggregateInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    category?: SortOrder
+    urgency?: SortOrder
+    description?: SortOrder
+    specificLocation?: SortOrder
+    initialAction?: SortOrder
+    photoUrl?: SortOrder
+    destinationId?: SortOrder
+    reporterId?: SortOrder
+    handledById?: SortOrder
+    status?: SortOrder
+    handlingNotes?: SortOrder
+    acknowledgedAt?: SortOrder
+    resolvedAt?: SortOrder
+    closedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EmergencyReportMaxOrderByAggregateInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    category?: SortOrder
+    urgency?: SortOrder
+    description?: SortOrder
+    specificLocation?: SortOrder
+    initialAction?: SortOrder
+    photoUrl?: SortOrder
+    destinationId?: SortOrder
+    reporterId?: SortOrder
+    handledById?: SortOrder
+    status?: SortOrder
+    handlingNotes?: SortOrder
+    acknowledgedAt?: SortOrder
+    resolvedAt?: SortOrder
+    closedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EmergencyReportMinOrderByAggregateInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    category?: SortOrder
+    urgency?: SortOrder
+    description?: SortOrder
+    specificLocation?: SortOrder
+    initialAction?: SortOrder
+    photoUrl?: SortOrder
+    destinationId?: SortOrder
+    reporterId?: SortOrder
+    handledById?: SortOrder
+    status?: SortOrder
+    handlingNotes?: SortOrder
+    acknowledgedAt?: SortOrder
+    resolvedAt?: SortOrder
+    closedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type EnumEmergencyCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyCategoryWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyUrgency
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type EnumEmergencyStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyStatusFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyStatusFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type DecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
   export type WeatherLogListRelationFilter = {
     every?: WeatherLogWhereInput
     some?: WeatherLogWhereInput
@@ -16577,11 +18680,6 @@ export namespace Prisma {
     every?: TourismSiteWhereInput
     some?: TourismSiteWhereInput
     none?: TourismSiteWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type WeatherLogOrderByRelationAggregateInput = {
@@ -16635,39 +18733,6 @@ export namespace Prisma {
     longitude?: SortOrder
   }
 
-  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -16682,20 +18747,6 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type DecimalNullableFilter<$PrismaModel = never> = {
@@ -16714,32 +18765,6 @@ export namespace Prisma {
     in?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
     notIn?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumWeatherDataTypeFilter<$PrismaModel> | $Enums.WeatherDataType
-  }
-
-  export type StringFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type LocationScalarRelationFilter = {
@@ -16839,38 +18864,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
     _max?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
-  }
-
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type BMKGAreaCountOrderByAggregateInput = {
@@ -17153,21 +19146,6 @@ export namespace Prisma {
     not?: NestedEnumTripReportStatusFilter<$PrismaModel> | $Enums.TripReportStatus
   }
 
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
-  }
-
-  export type TourismSiteScalarRelationFilter = {
-    is?: TourismSiteWhereInput
-    isNot?: TourismSiteWhereInput
-  }
-
-  export type UserNullableScalarRelationFilter = {
-    is?: UserWhereInput | null
-    isNot?: UserWhereInput | null
-  }
-
   export type TripReportPhotoListRelationFilter = {
     every?: TripReportPhotoWhereInput
     some?: TripReportPhotoWhereInput
@@ -17396,10 +19374,20 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type EmergencyReportListRelationFilter = {
+    every?: EmergencyReportWhereInput
+    some?: EmergencyReportWhereInput
+    none?: EmergencyReportWhereInput
+  }
+
   export type TripReportListRelationFilter = {
     every?: TripReportWhereInput
     some?: TripReportWhereInput
     none?: TripReportWhereInput
+  }
+
+  export type EmergencyReportOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type TripReportOrderByRelationAggregateInput = {
@@ -17592,6 +19580,78 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type TourismSiteCreateNestedOneWithoutEmergencyReportsInput = {
+    create?: XOR<TourismSiteCreateWithoutEmergencyReportsInput, TourismSiteUncheckedCreateWithoutEmergencyReportsInput>
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutEmergencyReportsInput
+    connect?: TourismSiteWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutEmergencyReportsInput = {
+    create?: XOR<UserCreateWithoutEmergencyReportsInput, UserUncheckedCreateWithoutEmergencyReportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutEmergencyReportsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutHandledEmergencyReportsInput = {
+    create?: XOR<UserCreateWithoutHandledEmergencyReportsInput, UserUncheckedCreateWithoutHandledEmergencyReportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutHandledEmergencyReportsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type StringFieldUpdateOperationsInput = {
+    set?: string
+  }
+
+  export type EnumEmergencyCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.EmergencyCategory
+  }
+
+  export type EnumEmergencyUrgencyFieldUpdateOperationsInput = {
+    set?: $Enums.EmergencyUrgency
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
+  export type EnumEmergencyStatusFieldUpdateOperationsInput = {
+    set?: $Enums.EmergencyStatus
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput = {
+    create?: XOR<TourismSiteCreateWithoutEmergencyReportsInput, TourismSiteUncheckedCreateWithoutEmergencyReportsInput>
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutEmergencyReportsInput
+    upsert?: TourismSiteUpsertWithoutEmergencyReportsInput
+    connect?: TourismSiteWhereUniqueInput
+    update?: XOR<XOR<TourismSiteUpdateToOneWithWhereWithoutEmergencyReportsInput, TourismSiteUpdateWithoutEmergencyReportsInput>, TourismSiteUncheckedUpdateWithoutEmergencyReportsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutEmergencyReportsNestedInput = {
+    create?: XOR<UserCreateWithoutEmergencyReportsInput, UserUncheckedCreateWithoutEmergencyReportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutEmergencyReportsInput
+    upsert?: UserUpsertWithoutEmergencyReportsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutEmergencyReportsInput, UserUpdateWithoutEmergencyReportsInput>, UserUncheckedUpdateWithoutEmergencyReportsInput>
+  }
+
+  export type UserUpdateOneWithoutHandledEmergencyReportsNestedInput = {
+    create?: XOR<UserCreateWithoutHandledEmergencyReportsInput, UserUncheckedCreateWithoutHandledEmergencyReportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutHandledEmergencyReportsInput
+    upsert?: UserUpsertWithoutHandledEmergencyReportsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutHandledEmergencyReportsInput, UserUpdateWithoutHandledEmergencyReportsInput>, UserUncheckedUpdateWithoutHandledEmergencyReportsInput>
+  }
+
   export type WeatherLogCreateNestedManyWithoutLocationInput = {
     create?: XOR<WeatherLogCreateWithoutLocationInput, WeatherLogUncheckedCreateWithoutLocationInput> | WeatherLogCreateWithoutLocationInput[] | WeatherLogUncheckedCreateWithoutLocationInput[]
     connectOrCreate?: WeatherLogCreateOrConnectWithoutLocationInput | WeatherLogCreateOrConnectWithoutLocationInput[]
@@ -17620,24 +19680,12 @@ export namespace Prisma {
     connect?: TourismSiteWhereUniqueInput | TourismSiteWhereUniqueInput[]
   }
 
-  export type StringFieldUpdateOperationsInput = {
-    set?: string
-  }
-
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
-  }
-
   export type DecimalFieldUpdateOperationsInput = {
     set?: Decimal | DecimalJsLike | number | string
     increment?: Decimal | DecimalJsLike | number | string
     decrement?: Decimal | DecimalJsLike | number | string
     multiply?: Decimal | DecimalJsLike | number | string
     divide?: Decimal | DecimalJsLike | number | string
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type WeatherLogUpdateManyWithoutLocationNestedInput = {
@@ -17712,10 +19760,6 @@ export namespace Prisma {
 
   export type EnumWeatherDataTypeFieldUpdateOperationsInput = {
     set?: $Enums.WeatherDataType
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type LocationUpdateOneRequiredWithoutWeatherLogsNestedInput = {
@@ -17994,11 +20038,25 @@ export namespace Prisma {
     connect?: LocationWhereUniqueInput
   }
 
+  export type EmergencyReportCreateNestedManyWithoutDestinationInput = {
+    create?: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput> | EmergencyReportCreateWithoutDestinationInput[] | EmergencyReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutDestinationInput | EmergencyReportCreateOrConnectWithoutDestinationInput[]
+    createMany?: EmergencyReportCreateManyDestinationInputEnvelope
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+  }
+
   export type TripReportCreateNestedManyWithoutDestinationInput = {
     create?: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput> | TripReportCreateWithoutDestinationInput[] | TripReportUncheckedCreateWithoutDestinationInput[]
     connectOrCreate?: TripReportCreateOrConnectWithoutDestinationInput | TripReportCreateOrConnectWithoutDestinationInput[]
     createMany?: TripReportCreateManyDestinationInputEnvelope
     connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+  }
+
+  export type EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput = {
+    create?: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput> | EmergencyReportCreateWithoutDestinationInput[] | EmergencyReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutDestinationInput | EmergencyReportCreateOrConnectWithoutDestinationInput[]
+    createMany?: EmergencyReportCreateManyDestinationInputEnvelope
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
   }
 
   export type TripReportUncheckedCreateNestedManyWithoutDestinationInput = {
@@ -18032,6 +20090,20 @@ export namespace Prisma {
     update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutTourismSitesInput, LocationUpdateWithoutTourismSitesInput>, LocationUncheckedUpdateWithoutTourismSitesInput>
   }
 
+  export type EmergencyReportUpdateManyWithoutDestinationNestedInput = {
+    create?: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput> | EmergencyReportCreateWithoutDestinationInput[] | EmergencyReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutDestinationInput | EmergencyReportCreateOrConnectWithoutDestinationInput[]
+    upsert?: EmergencyReportUpsertWithWhereUniqueWithoutDestinationInput | EmergencyReportUpsertWithWhereUniqueWithoutDestinationInput[]
+    createMany?: EmergencyReportCreateManyDestinationInputEnvelope
+    set?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    disconnect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    delete?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    update?: EmergencyReportUpdateWithWhereUniqueWithoutDestinationInput | EmergencyReportUpdateWithWhereUniqueWithoutDestinationInput[]
+    updateMany?: EmergencyReportUpdateManyWithWhereWithoutDestinationInput | EmergencyReportUpdateManyWithWhereWithoutDestinationInput[]
+    deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
+  }
+
   export type TripReportUpdateManyWithoutDestinationNestedInput = {
     create?: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput> | TripReportCreateWithoutDestinationInput[] | TripReportUncheckedCreateWithoutDestinationInput[]
     connectOrCreate?: TripReportCreateOrConnectWithoutDestinationInput | TripReportCreateOrConnectWithoutDestinationInput[]
@@ -18044,6 +20116,20 @@ export namespace Prisma {
     update?: TripReportUpdateWithWhereUniqueWithoutDestinationInput | TripReportUpdateWithWhereUniqueWithoutDestinationInput[]
     updateMany?: TripReportUpdateManyWithWhereWithoutDestinationInput | TripReportUpdateManyWithWhereWithoutDestinationInput[]
     deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+  }
+
+  export type EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput = {
+    create?: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput> | EmergencyReportCreateWithoutDestinationInput[] | EmergencyReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutDestinationInput | EmergencyReportCreateOrConnectWithoutDestinationInput[]
+    upsert?: EmergencyReportUpsertWithWhereUniqueWithoutDestinationInput | EmergencyReportUpsertWithWhereUniqueWithoutDestinationInput[]
+    createMany?: EmergencyReportCreateManyDestinationInputEnvelope
+    set?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    disconnect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    delete?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    update?: EmergencyReportUpdateWithWhereUniqueWithoutDestinationInput | EmergencyReportUpdateWithWhereUniqueWithoutDestinationInput[]
+    updateMany?: EmergencyReportUpdateManyWithWhereWithoutDestinationInput | EmergencyReportUpdateManyWithWhereWithoutDestinationInput[]
+    deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
   }
 
   export type TripReportUncheckedUpdateManyWithoutDestinationNestedInput = {
@@ -18107,6 +20193,20 @@ export namespace Prisma {
     connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
   }
 
+  export type EmergencyReportCreateNestedManyWithoutReporterInput = {
+    create?: XOR<EmergencyReportCreateWithoutReporterInput, EmergencyReportUncheckedCreateWithoutReporterInput> | EmergencyReportCreateWithoutReporterInput[] | EmergencyReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutReporterInput | EmergencyReportCreateOrConnectWithoutReporterInput[]
+    createMany?: EmergencyReportCreateManyReporterInputEnvelope
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+  }
+
+  export type EmergencyReportCreateNestedManyWithoutHandlerInput = {
+    create?: XOR<EmergencyReportCreateWithoutHandlerInput, EmergencyReportUncheckedCreateWithoutHandlerInput> | EmergencyReportCreateWithoutHandlerInput[] | EmergencyReportUncheckedCreateWithoutHandlerInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutHandlerInput | EmergencyReportCreateOrConnectWithoutHandlerInput[]
+    createMany?: EmergencyReportCreateManyHandlerInputEnvelope
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutCreatorInput = {
     create?: XOR<UserCreateWithoutCreatorInput, UserUncheckedCreateWithoutCreatorInput> | UserCreateWithoutCreatorInput[] | UserUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCreatorInput | UserCreateOrConnectWithoutCreatorInput[]
@@ -18140,6 +20240,20 @@ export namespace Prisma {
     connectOrCreate?: TripReportReviewCreateOrConnectWithoutReviewerInput | TripReportReviewCreateOrConnectWithoutReviewerInput[]
     createMany?: TripReportReviewCreateManyReviewerInputEnvelope
     connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+  }
+
+  export type EmergencyReportUncheckedCreateNestedManyWithoutReporterInput = {
+    create?: XOR<EmergencyReportCreateWithoutReporterInput, EmergencyReportUncheckedCreateWithoutReporterInput> | EmergencyReportCreateWithoutReporterInput[] | EmergencyReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutReporterInput | EmergencyReportCreateOrConnectWithoutReporterInput[]
+    createMany?: EmergencyReportCreateManyReporterInputEnvelope
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+  }
+
+  export type EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput = {
+    create?: XOR<EmergencyReportCreateWithoutHandlerInput, EmergencyReportUncheckedCreateWithoutHandlerInput> | EmergencyReportCreateWithoutHandlerInput[] | EmergencyReportUncheckedCreateWithoutHandlerInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutHandlerInput | EmergencyReportCreateOrConnectWithoutHandlerInput[]
+    createMany?: EmergencyReportCreateManyHandlerInputEnvelope
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
   }
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -18240,6 +20354,34 @@ export namespace Prisma {
     deleteMany?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
   }
 
+  export type EmergencyReportUpdateManyWithoutReporterNestedInput = {
+    create?: XOR<EmergencyReportCreateWithoutReporterInput, EmergencyReportUncheckedCreateWithoutReporterInput> | EmergencyReportCreateWithoutReporterInput[] | EmergencyReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutReporterInput | EmergencyReportCreateOrConnectWithoutReporterInput[]
+    upsert?: EmergencyReportUpsertWithWhereUniqueWithoutReporterInput | EmergencyReportUpsertWithWhereUniqueWithoutReporterInput[]
+    createMany?: EmergencyReportCreateManyReporterInputEnvelope
+    set?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    disconnect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    delete?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    update?: EmergencyReportUpdateWithWhereUniqueWithoutReporterInput | EmergencyReportUpdateWithWhereUniqueWithoutReporterInput[]
+    updateMany?: EmergencyReportUpdateManyWithWhereWithoutReporterInput | EmergencyReportUpdateManyWithWhereWithoutReporterInput[]
+    deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
+  }
+
+  export type EmergencyReportUpdateManyWithoutHandlerNestedInput = {
+    create?: XOR<EmergencyReportCreateWithoutHandlerInput, EmergencyReportUncheckedCreateWithoutHandlerInput> | EmergencyReportCreateWithoutHandlerInput[] | EmergencyReportUncheckedCreateWithoutHandlerInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutHandlerInput | EmergencyReportCreateOrConnectWithoutHandlerInput[]
+    upsert?: EmergencyReportUpsertWithWhereUniqueWithoutHandlerInput | EmergencyReportUpsertWithWhereUniqueWithoutHandlerInput[]
+    createMany?: EmergencyReportCreateManyHandlerInputEnvelope
+    set?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    disconnect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    delete?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    update?: EmergencyReportUpdateWithWhereUniqueWithoutHandlerInput | EmergencyReportUpdateWithWhereUniqueWithoutHandlerInput[]
+    updateMany?: EmergencyReportUpdateManyWithWhereWithoutHandlerInput | EmergencyReportUpdateManyWithWhereWithoutHandlerInput[]
+    deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutCreatorNestedInput = {
     create?: XOR<UserCreateWithoutCreatorInput, UserUncheckedCreateWithoutCreatorInput> | UserCreateWithoutCreatorInput[] | UserUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCreatorInput | UserCreateOrConnectWithoutCreatorInput[]
@@ -18310,6 +20452,34 @@ export namespace Prisma {
     deleteMany?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
   }
 
+  export type EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput = {
+    create?: XOR<EmergencyReportCreateWithoutReporterInput, EmergencyReportUncheckedCreateWithoutReporterInput> | EmergencyReportCreateWithoutReporterInput[] | EmergencyReportUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutReporterInput | EmergencyReportCreateOrConnectWithoutReporterInput[]
+    upsert?: EmergencyReportUpsertWithWhereUniqueWithoutReporterInput | EmergencyReportUpsertWithWhereUniqueWithoutReporterInput[]
+    createMany?: EmergencyReportCreateManyReporterInputEnvelope
+    set?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    disconnect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    delete?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    update?: EmergencyReportUpdateWithWhereUniqueWithoutReporterInput | EmergencyReportUpdateWithWhereUniqueWithoutReporterInput[]
+    updateMany?: EmergencyReportUpdateManyWithWhereWithoutReporterInput | EmergencyReportUpdateManyWithWhereWithoutReporterInput[]
+    deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
+  }
+
+  export type EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput = {
+    create?: XOR<EmergencyReportCreateWithoutHandlerInput, EmergencyReportUncheckedCreateWithoutHandlerInput> | EmergencyReportCreateWithoutHandlerInput[] | EmergencyReportUncheckedCreateWithoutHandlerInput[]
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutHandlerInput | EmergencyReportCreateOrConnectWithoutHandlerInput[]
+    upsert?: EmergencyReportUpsertWithWhereUniqueWithoutHandlerInput | EmergencyReportUpsertWithWhereUniqueWithoutHandlerInput[]
+    createMany?: EmergencyReportCreateManyHandlerInputEnvelope
+    set?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    disconnect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    delete?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+    update?: EmergencyReportUpdateWithWhereUniqueWithoutHandlerInput | EmergencyReportUpdateWithWhereUniqueWithoutHandlerInput[]
+    updateMany?: EmergencyReportUpdateManyWithWhereWithoutHandlerInput | EmergencyReportUpdateManyWithWhereWithoutHandlerInput[]
+    deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -18319,6 +20489,34 @@ export namespace Prisma {
     gt?: string | StringFieldRefInput<$PrismaModel>
     gte?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
+  export type NestedStringFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringFilter<$PrismaModel> | string
+  }
+
+  export type NestedEnumEmergencyCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyCategoryFilter<$PrismaModel> | $Enums.EmergencyCategory
+  }
+
+  export type NestedEnumEmergencyUrgencyFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyUrgencyFilter<$PrismaModel> | $Enums.EmergencyUrgency
   }
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -18335,15 +20533,22 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type NestedDecimalFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  export type NestedEnumEmergencyStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyStatusFilter<$PrismaModel> | $Enums.EmergencyStatus
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -18382,7 +20587,7 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type NestedStringFilter<$PrismaModel = never> = {
+  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
     notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -18393,7 +20598,30 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringFilter<$PrismaModel> | string
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmergencyCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyCategoryWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyUrgency
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -18424,20 +20652,28 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  export type NestedEnumEmergencyStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyStatus
     _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedDecimalFilter<$PrismaModel>
-    _sum?: NestedDecimalFilter<$PrismaModel>
-    _min?: NestedDecimalFilter<$PrismaModel>
-    _max?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyStatusFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyStatusFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -18452,6 +20688,33 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
   }
 
   export type NestedDecimalNullableFilter<$PrismaModel = never> = {
@@ -18470,17 +20733,6 @@ export namespace Prisma {
     in?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
     notIn?: $Enums.WeatherDataType[] | ListEnumWeatherDataTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumWeatherDataTypeFilter<$PrismaModel> | $Enums.WeatherDataType
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -18507,37 +20759,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
     _max?: NestedEnumWeatherDataTypeFilter<$PrismaModel>
-  }
-
-  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -18759,6 +20980,310 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type TourismSiteCreateWithoutEmergencyReportsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutTourismSitesInput
+    tripReports?: TripReportCreateNestedManyWithoutDestinationInput
+  }
+
+  export type TourismSiteUncheckedCreateWithoutEmergencyReportsInput = {
+    id?: string
+    locationId: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
+  }
+
+  export type TourismSiteCreateOrConnectWithoutEmergencyReportsInput = {
+    where: TourismSiteWhereUniqueInput
+    create: XOR<TourismSiteCreateWithoutEmergencyReportsInput, TourismSiteUncheckedCreateWithoutEmergencyReportsInput>
+  }
+
+  export type UserCreateWithoutEmergencyReportsInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UserCreateNestedManyWithoutCreatorInput
+    updater?: UserCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+  }
+
+  export type UserUncheckedCreateWithoutEmergencyReportsInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: string | null
+    updatedBy?: string | null
+    createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
+    updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+  }
+
+  export type UserCreateOrConnectWithoutEmergencyReportsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutEmergencyReportsInput, UserUncheckedCreateWithoutEmergencyReportsInput>
+  }
+
+  export type UserCreateWithoutHandledEmergencyReportsInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UserCreateNestedManyWithoutCreatorInput
+    updater?: UserCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+  }
+
+  export type UserUncheckedCreateWithoutHandledEmergencyReportsInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: string | null
+    updatedBy?: string | null
+    createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
+    updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+  }
+
+  export type UserCreateOrConnectWithoutHandledEmergencyReportsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutHandledEmergencyReportsInput, UserUncheckedCreateWithoutHandledEmergencyReportsInput>
+  }
+
+  export type TourismSiteUpsertWithoutEmergencyReportsInput = {
+    update: XOR<TourismSiteUpdateWithoutEmergencyReportsInput, TourismSiteUncheckedUpdateWithoutEmergencyReportsInput>
+    create: XOR<TourismSiteCreateWithoutEmergencyReportsInput, TourismSiteUncheckedCreateWithoutEmergencyReportsInput>
+    where?: TourismSiteWhereInput
+  }
+
+  export type TourismSiteUpdateToOneWithWhereWithoutEmergencyReportsInput = {
+    where?: TourismSiteWhereInput
+    data: XOR<TourismSiteUpdateWithoutEmergencyReportsInput, TourismSiteUncheckedUpdateWithoutEmergencyReportsInput>
+  }
+
+  export type TourismSiteUpdateWithoutEmergencyReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
+    tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
+  }
+
+  export type TourismSiteUncheckedUpdateWithoutEmergencyReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    locationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
+  }
+
+  export type UserUpsertWithoutEmergencyReportsInput = {
+    update: XOR<UserUpdateWithoutEmergencyReportsInput, UserUncheckedUpdateWithoutEmergencyReportsInput>
+    create: XOR<UserCreateWithoutEmergencyReportsInput, UserUncheckedCreateWithoutEmergencyReportsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutEmergencyReportsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutEmergencyReportsInput, UserUncheckedUpdateWithoutEmergencyReportsInput>
+  }
+
+  export type UserUpdateWithoutEmergencyReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UserUpdateManyWithoutCreatorNestedInput
+    updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutEmergencyReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
+    updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+  }
+
+  export type UserUpsertWithoutHandledEmergencyReportsInput = {
+    update: XOR<UserUpdateWithoutHandledEmergencyReportsInput, UserUncheckedUpdateWithoutHandledEmergencyReportsInput>
+    create: XOR<UserCreateWithoutHandledEmergencyReportsInput, UserUncheckedCreateWithoutHandledEmergencyReportsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutHandledEmergencyReportsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutHandledEmergencyReportsInput, UserUncheckedUpdateWithoutHandledEmergencyReportsInput>
+  }
+
+  export type UserUpdateWithoutHandledEmergencyReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UserUpdateManyWithoutCreatorNestedInput
+    updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutHandledEmergencyReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
+    updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+  }
+
   export type WeatherLogCreateWithoutLocationInput = {
     id?: string
     temperature?: Decimal | DecimalJsLike | number | string | null
@@ -18817,6 +21342,7 @@ export namespace Prisma {
     closingTime?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportCreateNestedManyWithoutDestinationInput
   }
 
@@ -18834,6 +21360,7 @@ export namespace Prisma {
     closingTime?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
   }
 
@@ -19165,6 +21692,8 @@ export namespace Prisma {
     updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateWithoutTripReportsAsGuideInput = {
@@ -19186,6 +21715,8 @@ export namespace Prisma {
     updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserCreateOrConnectWithoutTripReportsAsGuideInput = {
@@ -19208,6 +21739,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutTourismSitesInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUncheckedCreateWithoutTripReportsInput = {
@@ -19225,6 +21757,7 @@ export namespace Prisma {
     closingTime?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteCreateOrConnectWithoutTripReportsInput = {
@@ -19251,6 +21784,8 @@ export namespace Prisma {
     updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
     tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateWithoutTripReportsReviewedInput = {
@@ -19272,6 +21807,8 @@ export namespace Prisma {
     updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
     tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserCreateOrConnectWithoutTripReportsReviewedInput = {
@@ -19359,6 +21896,8 @@ export namespace Prisma {
     updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTripReportsAsGuideInput = {
@@ -19380,6 +21919,8 @@ export namespace Prisma {
     updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type TourismSiteUpsertWithoutTripReportsInput = {
@@ -19408,6 +21949,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateWithoutTripReportsInput = {
@@ -19425,6 +21967,7 @@ export namespace Prisma {
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
   export type UserUpsertWithoutTripReportsReviewedInput = {
@@ -19457,6 +22000,8 @@ export namespace Prisma {
     updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
     tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTripReportsReviewedInput = {
@@ -19478,6 +22023,8 @@ export namespace Prisma {
     updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
     tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type TripReportPhotoUpsertWithWhereUniqueWithoutTripReportInput = {
@@ -19719,6 +22266,8 @@ export namespace Prisma {
     updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
     tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateWithoutTripReportReviewHistoryInput = {
@@ -19740,6 +22289,8 @@ export namespace Prisma {
     updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
     tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserCreateOrConnectWithoutTripReportReviewHistoryInput = {
@@ -19836,6 +22387,8 @@ export namespace Prisma {
     updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
     tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTripReportReviewHistoryInput = {
@@ -19857,6 +22410,8 @@ export namespace Prisma {
     updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
     tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type LocationCreateWithoutTourismSitesInput = {
@@ -19886,6 +22441,56 @@ export namespace Prisma {
   export type LocationCreateOrConnectWithoutTourismSitesInput = {
     where: LocationWhereUniqueInput
     create: XOR<LocationCreateWithoutTourismSitesInput, LocationUncheckedCreateWithoutTourismSitesInput>
+  }
+
+  export type EmergencyReportCreateWithoutDestinationInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reporter: UserCreateNestedOneWithoutEmergencyReportsInput
+    handler?: UserCreateNestedOneWithoutHandledEmergencyReportsInput
+  }
+
+  export type EmergencyReportUncheckedCreateWithoutDestinationInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    reporterId: string
+    handledById?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmergencyReportCreateOrConnectWithoutDestinationInput = {
+    where: EmergencyReportWhereUniqueInput
+    create: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput>
+  }
+
+  export type EmergencyReportCreateManyDestinationInputEnvelope = {
+    data: EmergencyReportCreateManyDestinationInput | EmergencyReportCreateManyDestinationInput[]
+    skipDuplicates?: boolean
   }
 
   export type TripReportCreateWithoutDestinationInput = {
@@ -19981,6 +22586,46 @@ export namespace Prisma {
     weatherLogs?: WeatherLogUncheckedUpdateManyWithoutLocationNestedInput
   }
 
+  export type EmergencyReportUpsertWithWhereUniqueWithoutDestinationInput = {
+    where: EmergencyReportWhereUniqueInput
+    update: XOR<EmergencyReportUpdateWithoutDestinationInput, EmergencyReportUncheckedUpdateWithoutDestinationInput>
+    create: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput>
+  }
+
+  export type EmergencyReportUpdateWithWhereUniqueWithoutDestinationInput = {
+    where: EmergencyReportWhereUniqueInput
+    data: XOR<EmergencyReportUpdateWithoutDestinationInput, EmergencyReportUncheckedUpdateWithoutDestinationInput>
+  }
+
+  export type EmergencyReportUpdateManyWithWhereWithoutDestinationInput = {
+    where: EmergencyReportScalarWhereInput
+    data: XOR<EmergencyReportUpdateManyMutationInput, EmergencyReportUncheckedUpdateManyWithoutDestinationInput>
+  }
+
+  export type EmergencyReportScalarWhereInput = {
+    AND?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
+    OR?: EmergencyReportScalarWhereInput[]
+    NOT?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
+    id?: UuidFilter<"EmergencyReport"> | string
+    reportCode?: StringFilter<"EmergencyReport"> | string
+    category?: EnumEmergencyCategoryFilter<"EmergencyReport"> | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFilter<"EmergencyReport"> | $Enums.EmergencyUrgency
+    description?: StringFilter<"EmergencyReport"> | string
+    specificLocation?: StringNullableFilter<"EmergencyReport"> | string | null
+    initialAction?: StringNullableFilter<"EmergencyReport"> | string | null
+    photoUrl?: StringNullableFilter<"EmergencyReport"> | string | null
+    destinationId?: UuidFilter<"EmergencyReport"> | string
+    reporterId?: StringFilter<"EmergencyReport"> | string
+    handledById?: StringNullableFilter<"EmergencyReport"> | string | null
+    status?: EnumEmergencyStatusFilter<"EmergencyReport"> | $Enums.EmergencyStatus
+    handlingNotes?: StringNullableFilter<"EmergencyReport"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    resolvedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    closedAt?: DateTimeNullableFilter<"EmergencyReport"> | Date | string | null
+    createdAt?: DateTimeFilter<"EmergencyReport"> | Date | string
+    updatedAt?: DateTimeFilter<"EmergencyReport"> | Date | string
+  }
+
   export type TripReportUpsertWithWhereUniqueWithoutDestinationInput = {
     where: TripReportWhereUniqueInput
     update: XOR<TripReportUpdateWithoutDestinationInput, TripReportUncheckedUpdateWithoutDestinationInput>
@@ -20042,6 +22687,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateWithoutCreatedUsersInput = {
@@ -20063,6 +22710,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserCreateOrConnectWithoutCreatedUsersInput = {
@@ -20089,6 +22738,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateWithoutCreatorInput = {
@@ -20110,6 +22761,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserCreateOrConnectWithoutCreatorInput = {
@@ -20141,6 +22794,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateWithoutUpdatedUsersInput = {
@@ -20162,6 +22817,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserCreateOrConnectWithoutUpdatedUsersInput = {
@@ -20188,6 +22845,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
   }
 
   export type UserUncheckedCreateWithoutUpdaterInput = {
@@ -20209,6 +22868,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
   }
 
   export type UserCreateOrConnectWithoutUpdaterInput = {
@@ -20363,6 +23024,106 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EmergencyReportCreateWithoutReporterInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination: TourismSiteCreateNestedOneWithoutEmergencyReportsInput
+    handler?: UserCreateNestedOneWithoutHandledEmergencyReportsInput
+  }
+
+  export type EmergencyReportUncheckedCreateWithoutReporterInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    destinationId: string
+    handledById?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmergencyReportCreateOrConnectWithoutReporterInput = {
+    where: EmergencyReportWhereUniqueInput
+    create: XOR<EmergencyReportCreateWithoutReporterInput, EmergencyReportUncheckedCreateWithoutReporterInput>
+  }
+
+  export type EmergencyReportCreateManyReporterInputEnvelope = {
+    data: EmergencyReportCreateManyReporterInput | EmergencyReportCreateManyReporterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmergencyReportCreateWithoutHandlerInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination: TourismSiteCreateNestedOneWithoutEmergencyReportsInput
+    reporter: UserCreateNestedOneWithoutEmergencyReportsInput
+  }
+
+  export type EmergencyReportUncheckedCreateWithoutHandlerInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    destinationId: string
+    reporterId: string
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmergencyReportCreateOrConnectWithoutHandlerInput = {
+    where: EmergencyReportWhereUniqueInput
+    create: XOR<EmergencyReportCreateWithoutHandlerInput, EmergencyReportUncheckedCreateWithoutHandlerInput>
+  }
+
+  export type EmergencyReportCreateManyHandlerInputEnvelope = {
+    data: EmergencyReportCreateManyHandlerInput | EmergencyReportCreateManyHandlerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutCreatedUsersInput = {
     update: XOR<UserUpdateWithoutCreatedUsersInput, UserUncheckedUpdateWithoutCreatedUsersInput>
     create: XOR<UserCreateWithoutCreatedUsersInput, UserUncheckedCreateWithoutCreatedUsersInput>
@@ -20393,6 +23154,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedUsersInput = {
@@ -20414,6 +23177,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutCreatorInput = {
@@ -20482,6 +23247,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUpdatedUsersInput = {
@@ -20503,6 +23270,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutUpdaterInput = {
@@ -20567,6 +23336,38 @@ export namespace Prisma {
   export type TripReportReviewUpdateManyWithWhereWithoutReviewerInput = {
     where: TripReportReviewScalarWhereInput
     data: XOR<TripReportReviewUpdateManyMutationInput, TripReportReviewUncheckedUpdateManyWithoutReviewerInput>
+  }
+
+  export type EmergencyReportUpsertWithWhereUniqueWithoutReporterInput = {
+    where: EmergencyReportWhereUniqueInput
+    update: XOR<EmergencyReportUpdateWithoutReporterInput, EmergencyReportUncheckedUpdateWithoutReporterInput>
+    create: XOR<EmergencyReportCreateWithoutReporterInput, EmergencyReportUncheckedCreateWithoutReporterInput>
+  }
+
+  export type EmergencyReportUpdateWithWhereUniqueWithoutReporterInput = {
+    where: EmergencyReportWhereUniqueInput
+    data: XOR<EmergencyReportUpdateWithoutReporterInput, EmergencyReportUncheckedUpdateWithoutReporterInput>
+  }
+
+  export type EmergencyReportUpdateManyWithWhereWithoutReporterInput = {
+    where: EmergencyReportScalarWhereInput
+    data: XOR<EmergencyReportUpdateManyMutationInput, EmergencyReportUncheckedUpdateManyWithoutReporterInput>
+  }
+
+  export type EmergencyReportUpsertWithWhereUniqueWithoutHandlerInput = {
+    where: EmergencyReportWhereUniqueInput
+    update: XOR<EmergencyReportUpdateWithoutHandlerInput, EmergencyReportUncheckedUpdateWithoutHandlerInput>
+    create: XOR<EmergencyReportCreateWithoutHandlerInput, EmergencyReportUncheckedCreateWithoutHandlerInput>
+  }
+
+  export type EmergencyReportUpdateWithWhereUniqueWithoutHandlerInput = {
+    where: EmergencyReportWhereUniqueInput
+    data: XOR<EmergencyReportUpdateWithoutHandlerInput, EmergencyReportUncheckedUpdateWithoutHandlerInput>
+  }
+
+  export type EmergencyReportUpdateManyWithWhereWithoutHandlerInput = {
+    where: EmergencyReportScalarWhereInput
+    data: XOR<EmergencyReportUpdateManyMutationInput, EmergencyReportUncheckedUpdateManyWithoutHandlerInput>
   }
 
   export type WeatherLogCreateManyLocationInput = {
@@ -20667,6 +23468,7 @@ export namespace Prisma {
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    emergencyReports?: EmergencyReportUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
   }
 
@@ -20684,6 +23486,7 @@ export namespace Prisma {
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
@@ -20830,6 +23633,26 @@ export namespace Prisma {
     reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EmergencyReportCreateManyDestinationInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    reporterId: string
+    handledById?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type TripReportCreateManyDestinationInput = {
     id?: string
     reportCode: string
@@ -20850,6 +23673,66 @@ export namespace Prisma {
     reviewNotes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type EmergencyReportUpdateWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reporter?: UserUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    handler?: UserUpdateOneWithoutHandledEmergencyReportsNestedInput
+  }
+
+  export type EmergencyReportUncheckedUpdateWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    reporterId?: StringFieldUpdateOperationsInput | string
+    handledById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmergencyReportUncheckedUpdateManyWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    reporterId?: StringFieldUpdateOperationsInput | string
+    handledById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TripReportUpdateWithoutDestinationInput = {
@@ -21006,6 +23889,46 @@ export namespace Prisma {
     reviewedAt?: Date | string
   }
 
+  export type EmergencyReportCreateManyReporterInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    destinationId: string
+    handledById?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmergencyReportCreateManyHandlerInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    destinationId: string
+    reporterId: string
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserUpdateWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -21025,6 +23948,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatorInput = {
@@ -21046,6 +23971,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCreatorInput = {
@@ -21083,6 +24010,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUpdaterInput = {
@@ -21104,6 +24033,8 @@ export namespace Prisma {
     tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutUpdaterInput = {
@@ -21284,6 +24215,126 @@ export namespace Prisma {
     status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmergencyReportUpdateWithoutReporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    handler?: UserUpdateOneWithoutHandledEmergencyReportsNestedInput
+  }
+
+  export type EmergencyReportUncheckedUpdateWithoutReporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    handledById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmergencyReportUncheckedUpdateManyWithoutReporterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    handledById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmergencyReportUpdateWithoutHandlerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    reporter?: UserUpdateOneRequiredWithoutEmergencyReportsNestedInput
+  }
+
+  export type EmergencyReportUncheckedUpdateWithoutHandlerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmergencyReportUncheckedUpdateManyWithoutHandlerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

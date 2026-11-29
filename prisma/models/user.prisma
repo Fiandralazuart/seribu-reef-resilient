@@ -1,39 +1,42 @@
 enum UserRole {
-  ADMIN
-  GUIDE
-  WISATAWAN
+    ADMIN
+    GUIDE
+    WISATAWAN
 }
 
 model User {
-  id            String    @id @default(cuid())
-  role          UserRole  @default(WISATAWAN)
-  name          String
-  email         String    @unique
-  password      String
-  phone         String?   @unique
-  photo         String?
-  isActive      Boolean   @default(true)
-  emailVerified Boolean   @default(false)
-  lastLoginAt   DateTime?
+    id            String    @id @default(cuid())
+    role          UserRole  @default(WISATAWAN)
+    name          String
+    email         String    @unique
+    password      String
+    phone         String?   @unique
+    photo         String?
+    isActive      Boolean   @default(true)
+    emailVerified Boolean   @default(false)
+    lastLoginAt   DateTime?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
 
-  createdBy String?
-  updatedBy String?
+    createdBy String?
+    updatedBy String?
 
-  creator      User?  @relation("UserCreatedBy", fields: [createdBy], references: [id])
-  createdUsers User[] @relation("UserCreatedBy")
+    creator      User?  @relation("UserCreatedBy", fields: [createdBy], references: [id])
+    createdUsers User[] @relation("UserCreatedBy")
 
-  updater      User?  @relation("UserUpdatedBy", fields: [updatedBy], references: [id])
-  updatedUsers User[] @relation("UserUpdatedBy")
+    updater      User?  @relation("UserUpdatedBy", fields: [updatedBy], references: [id])
+    updatedUsers User[] @relation("UserUpdatedBy")
 
-  tripReportsAsGuide      TripReport[]       @relation("TripReportGuide")
-  tripReportsReviewed     TripReport[]       @relation("TripReportReviewer")
-  tripReportReviewHistory TripReportReview[] @relation("TripReportReviewReviewer")
+    tripReportsAsGuide      TripReport[]       @relation("TripReportGuide")
+    tripReportsReviewed     TripReport[]       @relation("TripReportReviewer")
+    tripReportReviewHistory TripReportReview[] @relation("TripReportReviewReviewer")
 
-  @@index([role])
-  @@index([createdBy])
-  @@index([updatedBy])
-  @@map("users")
+    emergencyReports        EmergencyReport[] @relation("EmergencyReporter")
+    handledEmergencyReports EmergencyReport[] @relation("EmergencyHandler")
+
+    @@index([role])
+    @@index([createdBy])
+    @@index([updatedBy])
+    @@map("users")
 }

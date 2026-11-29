@@ -7,6 +7,7 @@ import mediaApi from "./media.api";
 import weatherApi from "./weather.api";
 import marineApi from "./marine.api";
 import reportApi from "./report.api";
+import analyticApi from "./analytic.api";
 
 const router = express.Router();
 
@@ -18,5 +19,6 @@ router.use("/", mediaApi);
 router.use("/", weatherApi);
 router.use("/marine", marineApi);
 router.use("/", reportApi);
+router.use("/", analyticApi);
 
 export default router;

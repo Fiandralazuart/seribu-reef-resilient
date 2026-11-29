@@ -121,6 +121,27 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.EmergencyReportScalarFieldEnum = {
+  id: 'id',
+  reportCode: 'reportCode',
+  category: 'category',
+  urgency: 'urgency',
+  description: 'description',
+  specificLocation: 'specificLocation',
+  initialAction: 'initialAction',
+  photoUrl: 'photoUrl',
+  destinationId: 'destinationId',
+  reporterId: 'reporterId',
+  handledById: 'handledById',
+  status: 'status',
+  handlingNotes: 'handlingNotes',
+  acknowledgedAt: 'acknowledgedAt',
+  resolvedAt: 'resolvedAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.LocationScalarFieldEnum = {
   id: 'id',
   address: 'address',
@@ -285,6 +306,28 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.EmergencyCategory = exports.$Enums.EmergencyCategory = {
+  MEDICAL_ACCIDENT: 'MEDICAL_ACCIDENT',
+  NATURAL_CONDITION: 'NATURAL_CONDITION',
+  SAFETY_SECURITY: 'SAFETY_SECURITY',
+  ENVIRONMENT: 'ENVIRONMENT',
+  OTHER: 'OTHER'
+};
+
+exports.EmergencyUrgency = exports.$Enums.EmergencyUrgency = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH'
+};
+
+exports.EmergencyStatus = exports.$Enums.EmergencyStatus = {
+  OPEN: 'OPEN',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+};
+
 exports.WeatherDataType = exports.$Enums.WeatherDataType = {
   FORECAST: 'FORECAST',
   HISTORICAL: 'HISTORICAL'
@@ -347,6 +390,7 @@ exports.UserRole = exports.$Enums.UserRole = {
 };
 
 exports.Prisma.ModelName = {
+  EmergencyReport: 'EmergencyReport',
   Location: 'Location',
   WeatherLog: 'WeatherLog',
   BMKGArea: 'BMKGArea',

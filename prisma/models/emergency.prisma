@@ -1,0 +1,67 @@
+enum EmergencyCategory {
+    MEDICAL_ACCIDENT
+    NATURAL_CONDITION
+    SAFETY_SECURITY
+    ENVIRONMENT
+    OTHER
+
+    @@map("emergency_category")
+}
+
+enum EmergencyUrgency {
+    LOW
+    MEDIUM
+    HIGH
+
+    @@map("emergency_urgency")
+}
+
+enum EmergencyStatus {
+    OPEN
+    ACKNOWLEDGED
+    IN_PROGRESS
+    RESOLVED
+    CLOSED
+
+    @@map("emergency_status")
+}
+
+model EmergencyReport {
+    id         String @id @default(uuid()) @db.Uuid
+    reportCode String @unique @map("report_code") @db.VarChar(30)
+
+    category    EmergencyCategory
+    urgency     EmergencyUrgency  @default(MEDIUM)
+    description String            @db.Text
+
+    specificLocation String? @map("specific_location") @db.VarChar(255)
+    initialAction    String? @map("initial_action") @db.Text
+    photoUrl         String? @map("photo_url") @db.Text
+
+    destinationId String  @map("destination_id") @db.Uuid
+    reporterId    String  @map("reporter_id")
+    handledById   String? @map("handled_by_id")
+
+    status        EmergencyStatus @default(OPEN)
+    handlingNotes String?         @map("handling_notes") @db.Text
+
+    acknowledgedAt DateTime? @map("acknowledged_at") @db.Timestamptz
+    resolvedAt     DateTime? @map("resolved_at") @db.Timestamptz
+    closedAt       DateTime? @map("closed_at") @db.Timestamptz
+
+    createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+    updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+    destination TourismSite @relation(fields: [destinationId], references: [id])
+    reporter    User        @relation("EmergencyReporter", fields: [reporterId], references: [id])
+    handler     User?       @relation("EmergencyHandler", fields: [handledById], references: [id])
+
+    @@index([destinationId])
+    @@index([reporterId])
+    @@index([handledById])
+    @@index([status])
+    @@index([category])
+    @@index([urgency])
+    @@index([createdAt])
+    @@map("emergency_reports")
+}
