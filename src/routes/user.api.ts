@@ -15,5 +15,3 @@ router
 	.delete(authMiddleware, userController.deleteUser);
 
 export default router;
-
-

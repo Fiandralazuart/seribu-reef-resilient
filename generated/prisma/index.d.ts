@@ -39,6 +39,21 @@ export type MarineArea = $Result.DefaultSelection<Prisma.$MarineAreaPayload>
  */
 export type MarineForecast = $Result.DefaultSelection<Prisma.$MarineForecastPayload>
 /**
+ * Model TripReport
+ * 
+ */
+export type TripReport = $Result.DefaultSelection<Prisma.$TripReportPayload>
+/**
+ * Model TripReportPhoto
+ * 
+ */
+export type TripReportPhoto = $Result.DefaultSelection<Prisma.$TripReportPhotoPayload>
+/**
+ * Model TripReportReview
+ * 
+ */
+export type TripReportReview = $Result.DefaultSelection<Prisma.$TripReportReviewPayload>
+/**
  * Model TourismSite
  * 
  */
@@ -70,6 +85,59 @@ export const WeatherDataType: {
 export type WeatherDataType = (typeof WeatherDataType)[keyof typeof WeatherDataType]
 
 
+export const TripReportStatus: {
+  MENUNGGU: 'MENUNGGU',
+  TERVERIFIKASI: 'TERVERIFIKASI',
+  PERLU_PERBAIKAN: 'PERLU_PERBAIKAN',
+  DITOLAK: 'DITOLAK'
+};
+
+export type TripReportStatus = (typeof TripReportStatus)[keyof typeof TripReportStatus]
+
+
+export const CoralCondition: {
+  BAIK: 'BAIK',
+  SEDANG: 'SEDANG',
+  BURUK: 'BURUK',
+  TIDAK_DIAMATI: 'TIDAK_DIAMATI'
+};
+
+export type CoralCondition = (typeof CoralCondition)[keyof typeof CoralCondition]
+
+
+export const WaterCondition: {
+  JERNIH: 'JERNIH',
+  AGAK_KERUH: 'AGAK_KERUH',
+  KERUH: 'KERUH',
+  TIDAK_DIAMATI: 'TIDAK_DIAMATI'
+};
+
+export type WaterCondition = (typeof WaterCondition)[keyof typeof WaterCondition]
+
+
+export const MarineWasteLevel: {
+  TIDAK_ADA: 'TIDAK_ADA',
+  RENDAH: 'RENDAH',
+  SEDANG: 'SEDANG',
+  TINGGI: 'TINGGI',
+  TIDAK_DIAMATI: 'TIDAK_DIAMATI'
+};
+
+export type MarineWasteLevel = (typeof MarineWasteLevel)[keyof typeof MarineWasteLevel]
+
+
+export const WeatherCondition: {
+  CERAH: 'CERAH',
+  CERAH_BERAWAN: 'CERAH_BERAWAN',
+  BERAWAN: 'BERAWAN',
+  HUJAN: 'HUJAN',
+  BADAI: 'BADAI',
+  LAINNYA: 'LAINNYA'
+};
+
+export type WeatherCondition = (typeof WeatherCondition)[keyof typeof WeatherCondition]
+
+
 export const TourismStatus: {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED',
@@ -96,6 +164,26 @@ export const OperationalStatus: typeof $Enums.OperationalStatus
 export type WeatherDataType = $Enums.WeatherDataType
 
 export const WeatherDataType: typeof $Enums.WeatherDataType
+
+export type TripReportStatus = $Enums.TripReportStatus
+
+export const TripReportStatus: typeof $Enums.TripReportStatus
+
+export type CoralCondition = $Enums.CoralCondition
+
+export const CoralCondition: typeof $Enums.CoralCondition
+
+export type WaterCondition = $Enums.WaterCondition
+
+export const WaterCondition: typeof $Enums.WaterCondition
+
+export type MarineWasteLevel = $Enums.MarineWasteLevel
+
+export const MarineWasteLevel: typeof $Enums.MarineWasteLevel
+
+export type WeatherCondition = $Enums.WeatherCondition
+
+export const WeatherCondition: typeof $Enums.WeatherCondition
 
 export type TourismStatus = $Enums.TourismStatus
 
@@ -272,6 +360,36 @@ export class PrismaClient<
     * ```
     */
   get marineForecast(): Prisma.MarineForecastDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tripReport`: Exposes CRUD operations for the **TripReport** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TripReports
+    * const tripReports = await prisma.tripReport.findMany()
+    * ```
+    */
+  get tripReport(): Prisma.TripReportDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tripReportPhoto`: Exposes CRUD operations for the **TripReportPhoto** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TripReportPhotos
+    * const tripReportPhotos = await prisma.tripReportPhoto.findMany()
+    * ```
+    */
+  get tripReportPhoto(): Prisma.TripReportPhotoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tripReportReview`: Exposes CRUD operations for the **TripReportReview** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TripReportReviews
+    * const tripReportReviews = await prisma.tripReportReview.findMany()
+    * ```
+    */
+  get tripReportReview(): Prisma.TripReportReviewDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.tourismSite`: Exposes CRUD operations for the **TourismSite** model.
@@ -738,6 +856,9 @@ export namespace Prisma {
     BMKGArea: 'BMKGArea',
     MarineArea: 'MarineArea',
     MarineForecast: 'MarineForecast',
+    TripReport: 'TripReport',
+    TripReportPhoto: 'TripReportPhoto',
+    TripReportReview: 'TripReportReview',
     TourismSite: 'TourismSite',
     User: 'User'
   };
@@ -758,7 +879,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "location" | "weatherLog" | "bMKGArea" | "marineArea" | "marineForecast" | "tourismSite" | "user"
+      modelProps: "location" | "weatherLog" | "bMKGArea" | "marineArea" | "marineForecast" | "tripReport" | "tripReportPhoto" | "tripReportReview" | "tourismSite" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1132,6 +1253,228 @@ export namespace Prisma {
           }
         }
       }
+      TripReport: {
+        payload: Prisma.$TripReportPayload<ExtArgs>
+        fields: Prisma.TripReportFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TripReportFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TripReportFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>
+          }
+          findFirst: {
+            args: Prisma.TripReportFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TripReportFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>
+          }
+          findMany: {
+            args: Prisma.TripReportFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>[]
+          }
+          create: {
+            args: Prisma.TripReportCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>
+          }
+          createMany: {
+            args: Prisma.TripReportCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TripReportCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>[]
+          }
+          delete: {
+            args: Prisma.TripReportDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>
+          }
+          update: {
+            args: Prisma.TripReportUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>
+          }
+          deleteMany: {
+            args: Prisma.TripReportDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TripReportUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TripReportUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>[]
+          }
+          upsert: {
+            args: Prisma.TripReportUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPayload>
+          }
+          aggregate: {
+            args: Prisma.TripReportAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTripReport>
+          }
+          groupBy: {
+            args: Prisma.TripReportGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TripReportGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TripReportCountArgs<ExtArgs>
+            result: $Utils.Optional<TripReportCountAggregateOutputType> | number
+          }
+        }
+      }
+      TripReportPhoto: {
+        payload: Prisma.$TripReportPhotoPayload<ExtArgs>
+        fields: Prisma.TripReportPhotoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TripReportPhotoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TripReportPhotoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>
+          }
+          findFirst: {
+            args: Prisma.TripReportPhotoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TripReportPhotoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>
+          }
+          findMany: {
+            args: Prisma.TripReportPhotoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>[]
+          }
+          create: {
+            args: Prisma.TripReportPhotoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>
+          }
+          createMany: {
+            args: Prisma.TripReportPhotoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TripReportPhotoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>[]
+          }
+          delete: {
+            args: Prisma.TripReportPhotoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>
+          }
+          update: {
+            args: Prisma.TripReportPhotoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>
+          }
+          deleteMany: {
+            args: Prisma.TripReportPhotoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TripReportPhotoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TripReportPhotoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>[]
+          }
+          upsert: {
+            args: Prisma.TripReportPhotoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportPhotoPayload>
+          }
+          aggregate: {
+            args: Prisma.TripReportPhotoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTripReportPhoto>
+          }
+          groupBy: {
+            args: Prisma.TripReportPhotoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TripReportPhotoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TripReportPhotoCountArgs<ExtArgs>
+            result: $Utils.Optional<TripReportPhotoCountAggregateOutputType> | number
+          }
+        }
+      }
+      TripReportReview: {
+        payload: Prisma.$TripReportReviewPayload<ExtArgs>
+        fields: Prisma.TripReportReviewFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TripReportReviewFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TripReportReviewFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>
+          }
+          findFirst: {
+            args: Prisma.TripReportReviewFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TripReportReviewFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>
+          }
+          findMany: {
+            args: Prisma.TripReportReviewFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>[]
+          }
+          create: {
+            args: Prisma.TripReportReviewCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>
+          }
+          createMany: {
+            args: Prisma.TripReportReviewCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TripReportReviewCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>[]
+          }
+          delete: {
+            args: Prisma.TripReportReviewDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>
+          }
+          update: {
+            args: Prisma.TripReportReviewUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>
+          }
+          deleteMany: {
+            args: Prisma.TripReportReviewDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TripReportReviewUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TripReportReviewUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>[]
+          }
+          upsert: {
+            args: Prisma.TripReportReviewUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TripReportReviewPayload>
+          }
+          aggregate: {
+            args: Prisma.TripReportReviewAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTripReportReview>
+          }
+          groupBy: {
+            args: Prisma.TripReportReviewGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TripReportReviewGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TripReportReviewCountArgs<ExtArgs>
+            result: $Utils.Optional<TripReportReviewCountAggregateOutputType> | number
+          }
+        }
+      }
       TourismSite: {
         payload: Prisma.$TourismSitePayload<ExtArgs>
         fields: Prisma.TourismSiteFieldRefs
@@ -1381,6 +1724,9 @@ export namespace Prisma {
     bMKGArea?: BMKGAreaOmit
     marineArea?: MarineAreaOmit
     marineForecast?: MarineForecastOmit
+    tripReport?: TripReportOmit
+    tripReportPhoto?: TripReportPhotoOmit
+    tripReportReview?: TripReportReviewOmit
     tourismSite?: TourismSiteOmit
     user?: UserOmit
   }
@@ -1530,17 +1876,94 @@ export namespace Prisma {
 
 
   /**
+   * Count Type TripReportCountOutputType
+   */
+
+  export type TripReportCountOutputType = {
+    photos: number
+    reviews: number
+  }
+
+  export type TripReportCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    photos?: boolean | TripReportCountOutputTypeCountPhotosArgs
+    reviews?: boolean | TripReportCountOutputTypeCountReviewsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TripReportCountOutputType without action
+   */
+  export type TripReportCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportCountOutputType
+     */
+    select?: TripReportCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TripReportCountOutputType without action
+   */
+  export type TripReportCountOutputTypeCountPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportPhotoWhereInput
+  }
+
+  /**
+   * TripReportCountOutputType without action
+   */
+  export type TripReportCountOutputTypeCountReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportReviewWhereInput
+  }
+
+
+  /**
+   * Count Type TourismSiteCountOutputType
+   */
+
+  export type TourismSiteCountOutputType = {
+    tripReports: number
+  }
+
+  export type TourismSiteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tripReports?: boolean | TourismSiteCountOutputTypeCountTripReportsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TourismSiteCountOutputType without action
+   */
+  export type TourismSiteCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSiteCountOutputType
+     */
+    select?: TourismSiteCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TourismSiteCountOutputType without action
+   */
+  export type TourismSiteCountOutputTypeCountTripReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportWhereInput
+  }
+
+
+  /**
    * Count Type UserCountOutputType
    */
 
   export type UserCountOutputType = {
     createdUsers: number
     updatedUsers: number
+    tripReportsAsGuide: number
+    tripReportsReviewed: number
+    tripReportReviewHistory: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdUsers?: boolean | UserCountOutputTypeCountCreatedUsersArgs
     updatedUsers?: boolean | UserCountOutputTypeCountUpdatedUsersArgs
+    tripReportsAsGuide?: boolean | UserCountOutputTypeCountTripReportsAsGuideArgs
+    tripReportsReviewed?: boolean | UserCountOutputTypeCountTripReportsReviewedArgs
+    tripReportReviewHistory?: boolean | UserCountOutputTypeCountTripReportReviewHistoryArgs
   }
 
   // Custom InputTypes
@@ -1566,6 +1989,27 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountUpdatedUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountTripReportsAsGuideArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountTripReportsReviewedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountTripReportReviewHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportReviewWhereInput
   }
 
 
@@ -7501,6 +7945,3523 @@ export namespace Prisma {
 
 
   /**
+   * Model TripReport
+   */
+
+  export type AggregateTripReport = {
+    _count: TripReportCountAggregateOutputType | null
+    _avg: TripReportAvgAggregateOutputType | null
+    _sum: TripReportSumAggregateOutputType | null
+    _min: TripReportMinAggregateOutputType | null
+    _max: TripReportMaxAggregateOutputType | null
+  }
+
+  export type TripReportAvgAggregateOutputType = {
+    visitorCount: number | null
+  }
+
+  export type TripReportSumAggregateOutputType = {
+    visitorCount: number | null
+  }
+
+  export type TripReportMinAggregateOutputType = {
+    id: string | null
+    reportCode: string | null
+    tripId: string | null
+    guideId: string | null
+    destinationId: string | null
+    visitDate: Date | null
+    visitorCount: number | null
+    weatherCondition: $Enums.WeatherCondition | null
+    coralCondition: $Enums.CoralCondition | null
+    waterCondition: $Enums.WaterCondition | null
+    marineWasteLevel: $Enums.MarineWasteLevel | null
+    actionTaken: string | null
+    observationNotes: string | null
+    status: $Enums.TripReportStatus | null
+    submittedAt: Date | null
+    reviewedAt: Date | null
+    reviewerId: string | null
+    reviewNotes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TripReportMaxAggregateOutputType = {
+    id: string | null
+    reportCode: string | null
+    tripId: string | null
+    guideId: string | null
+    destinationId: string | null
+    visitDate: Date | null
+    visitorCount: number | null
+    weatherCondition: $Enums.WeatherCondition | null
+    coralCondition: $Enums.CoralCondition | null
+    waterCondition: $Enums.WaterCondition | null
+    marineWasteLevel: $Enums.MarineWasteLevel | null
+    actionTaken: string | null
+    observationNotes: string | null
+    status: $Enums.TripReportStatus | null
+    submittedAt: Date | null
+    reviewedAt: Date | null
+    reviewerId: string | null
+    reviewNotes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TripReportCountAggregateOutputType = {
+    id: number
+    reportCode: number
+    tripId: number
+    guideId: number
+    destinationId: number
+    visitDate: number
+    visitorCount: number
+    weatherCondition: number
+    coralCondition: number
+    waterCondition: number
+    marineWasteLevel: number
+    actionTaken: number
+    observationNotes: number
+    status: number
+    submittedAt: number
+    reviewedAt: number
+    reviewerId: number
+    reviewNotes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TripReportAvgAggregateInputType = {
+    visitorCount?: true
+  }
+
+  export type TripReportSumAggregateInputType = {
+    visitorCount?: true
+  }
+
+  export type TripReportMinAggregateInputType = {
+    id?: true
+    reportCode?: true
+    tripId?: true
+    guideId?: true
+    destinationId?: true
+    visitDate?: true
+    visitorCount?: true
+    weatherCondition?: true
+    coralCondition?: true
+    waterCondition?: true
+    marineWasteLevel?: true
+    actionTaken?: true
+    observationNotes?: true
+    status?: true
+    submittedAt?: true
+    reviewedAt?: true
+    reviewerId?: true
+    reviewNotes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TripReportMaxAggregateInputType = {
+    id?: true
+    reportCode?: true
+    tripId?: true
+    guideId?: true
+    destinationId?: true
+    visitDate?: true
+    visitorCount?: true
+    weatherCondition?: true
+    coralCondition?: true
+    waterCondition?: true
+    marineWasteLevel?: true
+    actionTaken?: true
+    observationNotes?: true
+    status?: true
+    submittedAt?: true
+    reviewedAt?: true
+    reviewerId?: true
+    reviewNotes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TripReportCountAggregateInputType = {
+    id?: true
+    reportCode?: true
+    tripId?: true
+    guideId?: true
+    destinationId?: true
+    visitDate?: true
+    visitorCount?: true
+    weatherCondition?: true
+    coralCondition?: true
+    waterCondition?: true
+    marineWasteLevel?: true
+    actionTaken?: true
+    observationNotes?: true
+    status?: true
+    submittedAt?: true
+    reviewedAt?: true
+    reviewerId?: true
+    reviewNotes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TripReportAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TripReport to aggregate.
+     */
+    where?: TripReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReports to fetch.
+     */
+    orderBy?: TripReportOrderByWithRelationInput | TripReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TripReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TripReports
+    **/
+    _count?: true | TripReportCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TripReportAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TripReportSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TripReportMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TripReportMaxAggregateInputType
+  }
+
+  export type GetTripReportAggregateType<T extends TripReportAggregateArgs> = {
+        [P in keyof T & keyof AggregateTripReport]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTripReport[P]>
+      : GetScalarType<T[P], AggregateTripReport[P]>
+  }
+
+
+
+
+  export type TripReportGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportWhereInput
+    orderBy?: TripReportOrderByWithAggregationInput | TripReportOrderByWithAggregationInput[]
+    by: TripReportScalarFieldEnum[] | TripReportScalarFieldEnum
+    having?: TripReportScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TripReportCountAggregateInputType | true
+    _avg?: TripReportAvgAggregateInputType
+    _sum?: TripReportSumAggregateInputType
+    _min?: TripReportMinAggregateInputType
+    _max?: TripReportMaxAggregateInputType
+  }
+
+  export type TripReportGroupByOutputType = {
+    id: string
+    reportCode: string
+    tripId: string | null
+    guideId: string
+    destinationId: string
+    visitDate: Date
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken: string | null
+    observationNotes: string | null
+    status: $Enums.TripReportStatus
+    submittedAt: Date
+    reviewedAt: Date | null
+    reviewerId: string | null
+    reviewNotes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: TripReportCountAggregateOutputType | null
+    _avg: TripReportAvgAggregateOutputType | null
+    _sum: TripReportSumAggregateOutputType | null
+    _min: TripReportMinAggregateOutputType | null
+    _max: TripReportMaxAggregateOutputType | null
+  }
+
+  type GetTripReportGroupByPayload<T extends TripReportGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TripReportGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TripReportGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TripReportGroupByOutputType[P]>
+            : GetScalarType<T[P], TripReportGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TripReportSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportCode?: boolean
+    tripId?: boolean
+    guideId?: boolean
+    destinationId?: boolean
+    visitDate?: boolean
+    visitorCount?: boolean
+    weatherCondition?: boolean
+    coralCondition?: boolean
+    waterCondition?: boolean
+    marineWasteLevel?: boolean
+    actionTaken?: boolean
+    observationNotes?: boolean
+    status?: boolean
+    submittedAt?: boolean
+    reviewedAt?: boolean
+    reviewerId?: boolean
+    reviewNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    guide?: boolean | UserDefaultArgs<ExtArgs>
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reviewer?: boolean | TripReport$reviewerArgs<ExtArgs>
+    photos?: boolean | TripReport$photosArgs<ExtArgs>
+    reviews?: boolean | TripReport$reviewsArgs<ExtArgs>
+    _count?: boolean | TripReportCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReport"]>
+
+  export type TripReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportCode?: boolean
+    tripId?: boolean
+    guideId?: boolean
+    destinationId?: boolean
+    visitDate?: boolean
+    visitorCount?: boolean
+    weatherCondition?: boolean
+    coralCondition?: boolean
+    waterCondition?: boolean
+    marineWasteLevel?: boolean
+    actionTaken?: boolean
+    observationNotes?: boolean
+    status?: boolean
+    submittedAt?: boolean
+    reviewedAt?: boolean
+    reviewerId?: boolean
+    reviewNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    guide?: boolean | UserDefaultArgs<ExtArgs>
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reviewer?: boolean | TripReport$reviewerArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReport"]>
+
+  export type TripReportSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reportCode?: boolean
+    tripId?: boolean
+    guideId?: boolean
+    destinationId?: boolean
+    visitDate?: boolean
+    visitorCount?: boolean
+    weatherCondition?: boolean
+    coralCondition?: boolean
+    waterCondition?: boolean
+    marineWasteLevel?: boolean
+    actionTaken?: boolean
+    observationNotes?: boolean
+    status?: boolean
+    submittedAt?: boolean
+    reviewedAt?: boolean
+    reviewerId?: boolean
+    reviewNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    guide?: boolean | UserDefaultArgs<ExtArgs>
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reviewer?: boolean | TripReport$reviewerArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReport"]>
+
+  export type TripReportSelectScalar = {
+    id?: boolean
+    reportCode?: boolean
+    tripId?: boolean
+    guideId?: boolean
+    destinationId?: boolean
+    visitDate?: boolean
+    visitorCount?: boolean
+    weatherCondition?: boolean
+    coralCondition?: boolean
+    waterCondition?: boolean
+    marineWasteLevel?: boolean
+    actionTaken?: boolean
+    observationNotes?: boolean
+    status?: boolean
+    submittedAt?: boolean
+    reviewedAt?: boolean
+    reviewerId?: boolean
+    reviewNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TripReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reportCode" | "tripId" | "guideId" | "destinationId" | "visitDate" | "visitorCount" | "weatherCondition" | "coralCondition" | "waterCondition" | "marineWasteLevel" | "actionTaken" | "observationNotes" | "status" | "submittedAt" | "reviewedAt" | "reviewerId" | "reviewNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["tripReport"]>
+  export type TripReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    guide?: boolean | UserDefaultArgs<ExtArgs>
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reviewer?: boolean | TripReport$reviewerArgs<ExtArgs>
+    photos?: boolean | TripReport$photosArgs<ExtArgs>
+    reviews?: boolean | TripReport$reviewsArgs<ExtArgs>
+    _count?: boolean | TripReportCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TripReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    guide?: boolean | UserDefaultArgs<ExtArgs>
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reviewer?: boolean | TripReport$reviewerArgs<ExtArgs>
+  }
+  export type TripReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    guide?: boolean | UserDefaultArgs<ExtArgs>
+    destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
+    reviewer?: boolean | TripReport$reviewerArgs<ExtArgs>
+  }
+
+  export type $TripReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TripReport"
+    objects: {
+      guide: Prisma.$UserPayload<ExtArgs>
+      destination: Prisma.$TourismSitePayload<ExtArgs>
+      reviewer: Prisma.$UserPayload<ExtArgs> | null
+      photos: Prisma.$TripReportPhotoPayload<ExtArgs>[]
+      reviews: Prisma.$TripReportReviewPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      reportCode: string
+      tripId: string | null
+      guideId: string
+      destinationId: string
+      visitDate: Date
+      visitorCount: number
+      weatherCondition: $Enums.WeatherCondition
+      coralCondition: $Enums.CoralCondition
+      waterCondition: $Enums.WaterCondition
+      marineWasteLevel: $Enums.MarineWasteLevel
+      actionTaken: string | null
+      observationNotes: string | null
+      status: $Enums.TripReportStatus
+      submittedAt: Date
+      reviewedAt: Date | null
+      reviewerId: string | null
+      reviewNotes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tripReport"]>
+    composites: {}
+  }
+
+  type TripReportGetPayload<S extends boolean | null | undefined | TripReportDefaultArgs> = $Result.GetResult<Prisma.$TripReportPayload, S>
+
+  type TripReportCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TripReportFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TripReportCountAggregateInputType | true
+    }
+
+  export interface TripReportDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TripReport'], meta: { name: 'TripReport' } }
+    /**
+     * Find zero or one TripReport that matches the filter.
+     * @param {TripReportFindUniqueArgs} args - Arguments to find a TripReport
+     * @example
+     * // Get one TripReport
+     * const tripReport = await prisma.tripReport.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TripReportFindUniqueArgs>(args: SelectSubset<T, TripReportFindUniqueArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TripReport that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TripReportFindUniqueOrThrowArgs} args - Arguments to find a TripReport
+     * @example
+     * // Get one TripReport
+     * const tripReport = await prisma.tripReport.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TripReportFindUniqueOrThrowArgs>(args: SelectSubset<T, TripReportFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TripReport that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportFindFirstArgs} args - Arguments to find a TripReport
+     * @example
+     * // Get one TripReport
+     * const tripReport = await prisma.tripReport.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TripReportFindFirstArgs>(args?: SelectSubset<T, TripReportFindFirstArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TripReport that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportFindFirstOrThrowArgs} args - Arguments to find a TripReport
+     * @example
+     * // Get one TripReport
+     * const tripReport = await prisma.tripReport.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TripReportFindFirstOrThrowArgs>(args?: SelectSubset<T, TripReportFindFirstOrThrowArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TripReports that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TripReports
+     * const tripReports = await prisma.tripReport.findMany()
+     * 
+     * // Get first 10 TripReports
+     * const tripReports = await prisma.tripReport.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tripReportWithIdOnly = await prisma.tripReport.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TripReportFindManyArgs>(args?: SelectSubset<T, TripReportFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TripReport.
+     * @param {TripReportCreateArgs} args - Arguments to create a TripReport.
+     * @example
+     * // Create one TripReport
+     * const TripReport = await prisma.tripReport.create({
+     *   data: {
+     *     // ... data to create a TripReport
+     *   }
+     * })
+     * 
+     */
+    create<T extends TripReportCreateArgs>(args: SelectSubset<T, TripReportCreateArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TripReports.
+     * @param {TripReportCreateManyArgs} args - Arguments to create many TripReports.
+     * @example
+     * // Create many TripReports
+     * const tripReport = await prisma.tripReport.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TripReportCreateManyArgs>(args?: SelectSubset<T, TripReportCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TripReports and returns the data saved in the database.
+     * @param {TripReportCreateManyAndReturnArgs} args - Arguments to create many TripReports.
+     * @example
+     * // Create many TripReports
+     * const tripReport = await prisma.tripReport.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TripReports and only return the `id`
+     * const tripReportWithIdOnly = await prisma.tripReport.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TripReportCreateManyAndReturnArgs>(args?: SelectSubset<T, TripReportCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TripReport.
+     * @param {TripReportDeleteArgs} args - Arguments to delete one TripReport.
+     * @example
+     * // Delete one TripReport
+     * const TripReport = await prisma.tripReport.delete({
+     *   where: {
+     *     // ... filter to delete one TripReport
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TripReportDeleteArgs>(args: SelectSubset<T, TripReportDeleteArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TripReport.
+     * @param {TripReportUpdateArgs} args - Arguments to update one TripReport.
+     * @example
+     * // Update one TripReport
+     * const tripReport = await prisma.tripReport.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TripReportUpdateArgs>(args: SelectSubset<T, TripReportUpdateArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TripReports.
+     * @param {TripReportDeleteManyArgs} args - Arguments to filter TripReports to delete.
+     * @example
+     * // Delete a few TripReports
+     * const { count } = await prisma.tripReport.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TripReportDeleteManyArgs>(args?: SelectSubset<T, TripReportDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TripReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TripReports
+     * const tripReport = await prisma.tripReport.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TripReportUpdateManyArgs>(args: SelectSubset<T, TripReportUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TripReports and returns the data updated in the database.
+     * @param {TripReportUpdateManyAndReturnArgs} args - Arguments to update many TripReports.
+     * @example
+     * // Update many TripReports
+     * const tripReport = await prisma.tripReport.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TripReports and only return the `id`
+     * const tripReportWithIdOnly = await prisma.tripReport.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TripReportUpdateManyAndReturnArgs>(args: SelectSubset<T, TripReportUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TripReport.
+     * @param {TripReportUpsertArgs} args - Arguments to update or create a TripReport.
+     * @example
+     * // Update or create a TripReport
+     * const tripReport = await prisma.tripReport.upsert({
+     *   create: {
+     *     // ... data to create a TripReport
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TripReport we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TripReportUpsertArgs>(args: SelectSubset<T, TripReportUpsertArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TripReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportCountArgs} args - Arguments to filter TripReports to count.
+     * @example
+     * // Count the number of TripReports
+     * const count = await prisma.tripReport.count({
+     *   where: {
+     *     // ... the filter for the TripReports we want to count
+     *   }
+     * })
+    **/
+    count<T extends TripReportCountArgs>(
+      args?: Subset<T, TripReportCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TripReportCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TripReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TripReportAggregateArgs>(args: Subset<T, TripReportAggregateArgs>): Prisma.PrismaPromise<GetTripReportAggregateType<T>>
+
+    /**
+     * Group by TripReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TripReportGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TripReportGroupByArgs['orderBy'] }
+        : { orderBy?: TripReportGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TripReportGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTripReportGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TripReport model
+   */
+  readonly fields: TripReportFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TripReport.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TripReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    guide<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    destination<T extends TourismSiteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TourismSiteDefaultArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reviewer<T extends TripReport$reviewerArgs<ExtArgs> = {}>(args?: Subset<T, TripReport$reviewerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    photos<T extends TripReport$photosArgs<ExtArgs> = {}>(args?: Subset<T, TripReport$photosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reviews<T extends TripReport$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, TripReport$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TripReport model
+   */
+  interface TripReportFieldRefs {
+    readonly id: FieldRef<"TripReport", 'String'>
+    readonly reportCode: FieldRef<"TripReport", 'String'>
+    readonly tripId: FieldRef<"TripReport", 'String'>
+    readonly guideId: FieldRef<"TripReport", 'String'>
+    readonly destinationId: FieldRef<"TripReport", 'String'>
+    readonly visitDate: FieldRef<"TripReport", 'DateTime'>
+    readonly visitorCount: FieldRef<"TripReport", 'Int'>
+    readonly weatherCondition: FieldRef<"TripReport", 'WeatherCondition'>
+    readonly coralCondition: FieldRef<"TripReport", 'CoralCondition'>
+    readonly waterCondition: FieldRef<"TripReport", 'WaterCondition'>
+    readonly marineWasteLevel: FieldRef<"TripReport", 'MarineWasteLevel'>
+    readonly actionTaken: FieldRef<"TripReport", 'String'>
+    readonly observationNotes: FieldRef<"TripReport", 'String'>
+    readonly status: FieldRef<"TripReport", 'TripReportStatus'>
+    readonly submittedAt: FieldRef<"TripReport", 'DateTime'>
+    readonly reviewedAt: FieldRef<"TripReport", 'DateTime'>
+    readonly reviewerId: FieldRef<"TripReport", 'String'>
+    readonly reviewNotes: FieldRef<"TripReport", 'String'>
+    readonly createdAt: FieldRef<"TripReport", 'DateTime'>
+    readonly updatedAt: FieldRef<"TripReport", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TripReport findUnique
+   */
+  export type TripReportFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReport to fetch.
+     */
+    where: TripReportWhereUniqueInput
+  }
+
+  /**
+   * TripReport findUniqueOrThrow
+   */
+  export type TripReportFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReport to fetch.
+     */
+    where: TripReportWhereUniqueInput
+  }
+
+  /**
+   * TripReport findFirst
+   */
+  export type TripReportFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReport to fetch.
+     */
+    where?: TripReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReports to fetch.
+     */
+    orderBy?: TripReportOrderByWithRelationInput | TripReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TripReports.
+     */
+    cursor?: TripReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TripReports.
+     */
+    distinct?: TripReportScalarFieldEnum | TripReportScalarFieldEnum[]
+  }
+
+  /**
+   * TripReport findFirstOrThrow
+   */
+  export type TripReportFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReport to fetch.
+     */
+    where?: TripReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReports to fetch.
+     */
+    orderBy?: TripReportOrderByWithRelationInput | TripReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TripReports.
+     */
+    cursor?: TripReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TripReports.
+     */
+    distinct?: TripReportScalarFieldEnum | TripReportScalarFieldEnum[]
+  }
+
+  /**
+   * TripReport findMany
+   */
+  export type TripReportFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReports to fetch.
+     */
+    where?: TripReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReports to fetch.
+     */
+    orderBy?: TripReportOrderByWithRelationInput | TripReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TripReports.
+     */
+    cursor?: TripReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReports.
+     */
+    skip?: number
+    distinct?: TripReportScalarFieldEnum | TripReportScalarFieldEnum[]
+  }
+
+  /**
+   * TripReport create
+   */
+  export type TripReportCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TripReport.
+     */
+    data: XOR<TripReportCreateInput, TripReportUncheckedCreateInput>
+  }
+
+  /**
+   * TripReport createMany
+   */
+  export type TripReportCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TripReports.
+     */
+    data: TripReportCreateManyInput | TripReportCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TripReport createManyAndReturn
+   */
+  export type TripReportCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * The data used to create many TripReports.
+     */
+    data: TripReportCreateManyInput | TripReportCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TripReport update
+   */
+  export type TripReportUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TripReport.
+     */
+    data: XOR<TripReportUpdateInput, TripReportUncheckedUpdateInput>
+    /**
+     * Choose, which TripReport to update.
+     */
+    where: TripReportWhereUniqueInput
+  }
+
+  /**
+   * TripReport updateMany
+   */
+  export type TripReportUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TripReports.
+     */
+    data: XOR<TripReportUpdateManyMutationInput, TripReportUncheckedUpdateManyInput>
+    /**
+     * Filter which TripReports to update
+     */
+    where?: TripReportWhereInput
+    /**
+     * Limit how many TripReports to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TripReport updateManyAndReturn
+   */
+  export type TripReportUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * The data used to update TripReports.
+     */
+    data: XOR<TripReportUpdateManyMutationInput, TripReportUncheckedUpdateManyInput>
+    /**
+     * Filter which TripReports to update
+     */
+    where?: TripReportWhereInput
+    /**
+     * Limit how many TripReports to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TripReport upsert
+   */
+  export type TripReportUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TripReport to update in case it exists.
+     */
+    where: TripReportWhereUniqueInput
+    /**
+     * In case the TripReport found by the `where` argument doesn't exist, create a new TripReport with this data.
+     */
+    create: XOR<TripReportCreateInput, TripReportUncheckedCreateInput>
+    /**
+     * In case the TripReport was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TripReportUpdateInput, TripReportUncheckedUpdateInput>
+  }
+
+  /**
+   * TripReport delete
+   */
+  export type TripReportDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    /**
+     * Filter which TripReport to delete.
+     */
+    where: TripReportWhereUniqueInput
+  }
+
+  /**
+   * TripReport deleteMany
+   */
+  export type TripReportDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TripReports to delete
+     */
+    where?: TripReportWhereInput
+    /**
+     * Limit how many TripReports to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TripReport.reviewer
+   */
+  export type TripReport$reviewerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * TripReport.photos
+   */
+  export type TripReport$photosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    where?: TripReportPhotoWhereInput
+    orderBy?: TripReportPhotoOrderByWithRelationInput | TripReportPhotoOrderByWithRelationInput[]
+    cursor?: TripReportPhotoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TripReportPhotoScalarFieldEnum | TripReportPhotoScalarFieldEnum[]
+  }
+
+  /**
+   * TripReport.reviews
+   */
+  export type TripReport$reviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    where?: TripReportReviewWhereInput
+    orderBy?: TripReportReviewOrderByWithRelationInput | TripReportReviewOrderByWithRelationInput[]
+    cursor?: TripReportReviewWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TripReportReviewScalarFieldEnum | TripReportReviewScalarFieldEnum[]
+  }
+
+  /**
+   * TripReport without action
+   */
+  export type TripReportDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TripReportPhoto
+   */
+
+  export type AggregateTripReportPhoto = {
+    _count: TripReportPhotoCountAggregateOutputType | null
+    _min: TripReportPhotoMinAggregateOutputType | null
+    _max: TripReportPhotoMaxAggregateOutputType | null
+  }
+
+  export type TripReportPhotoMinAggregateOutputType = {
+    id: string | null
+    tripReportId: string | null
+    photoUrl: string | null
+    caption: string | null
+    createdAt: Date | null
+  }
+
+  export type TripReportPhotoMaxAggregateOutputType = {
+    id: string | null
+    tripReportId: string | null
+    photoUrl: string | null
+    caption: string | null
+    createdAt: Date | null
+  }
+
+  export type TripReportPhotoCountAggregateOutputType = {
+    id: number
+    tripReportId: number
+    photoUrl: number
+    caption: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type TripReportPhotoMinAggregateInputType = {
+    id?: true
+    tripReportId?: true
+    photoUrl?: true
+    caption?: true
+    createdAt?: true
+  }
+
+  export type TripReportPhotoMaxAggregateInputType = {
+    id?: true
+    tripReportId?: true
+    photoUrl?: true
+    caption?: true
+    createdAt?: true
+  }
+
+  export type TripReportPhotoCountAggregateInputType = {
+    id?: true
+    tripReportId?: true
+    photoUrl?: true
+    caption?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type TripReportPhotoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TripReportPhoto to aggregate.
+     */
+    where?: TripReportPhotoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportPhotos to fetch.
+     */
+    orderBy?: TripReportPhotoOrderByWithRelationInput | TripReportPhotoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TripReportPhotoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportPhotos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportPhotos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TripReportPhotos
+    **/
+    _count?: true | TripReportPhotoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TripReportPhotoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TripReportPhotoMaxAggregateInputType
+  }
+
+  export type GetTripReportPhotoAggregateType<T extends TripReportPhotoAggregateArgs> = {
+        [P in keyof T & keyof AggregateTripReportPhoto]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTripReportPhoto[P]>
+      : GetScalarType<T[P], AggregateTripReportPhoto[P]>
+  }
+
+
+
+
+  export type TripReportPhotoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportPhotoWhereInput
+    orderBy?: TripReportPhotoOrderByWithAggregationInput | TripReportPhotoOrderByWithAggregationInput[]
+    by: TripReportPhotoScalarFieldEnum[] | TripReportPhotoScalarFieldEnum
+    having?: TripReportPhotoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TripReportPhotoCountAggregateInputType | true
+    _min?: TripReportPhotoMinAggregateInputType
+    _max?: TripReportPhotoMaxAggregateInputType
+  }
+
+  export type TripReportPhotoGroupByOutputType = {
+    id: string
+    tripReportId: string
+    photoUrl: string
+    caption: string | null
+    createdAt: Date
+    _count: TripReportPhotoCountAggregateOutputType | null
+    _min: TripReportPhotoMinAggregateOutputType | null
+    _max: TripReportPhotoMaxAggregateOutputType | null
+  }
+
+  type GetTripReportPhotoGroupByPayload<T extends TripReportPhotoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TripReportPhotoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TripReportPhotoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TripReportPhotoGroupByOutputType[P]>
+            : GetScalarType<T[P], TripReportPhotoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TripReportPhotoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tripReportId?: boolean
+    photoUrl?: boolean
+    caption?: boolean
+    createdAt?: boolean
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReportPhoto"]>
+
+  export type TripReportPhotoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tripReportId?: boolean
+    photoUrl?: boolean
+    caption?: boolean
+    createdAt?: boolean
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReportPhoto"]>
+
+  export type TripReportPhotoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tripReportId?: boolean
+    photoUrl?: boolean
+    caption?: boolean
+    createdAt?: boolean
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReportPhoto"]>
+
+  export type TripReportPhotoSelectScalar = {
+    id?: boolean
+    tripReportId?: boolean
+    photoUrl?: boolean
+    caption?: boolean
+    createdAt?: boolean
+  }
+
+  export type TripReportPhotoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tripReportId" | "photoUrl" | "caption" | "createdAt", ExtArgs["result"]["tripReportPhoto"]>
+  export type TripReportPhotoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+  }
+  export type TripReportPhotoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+  }
+  export type TripReportPhotoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+  }
+
+  export type $TripReportPhotoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TripReportPhoto"
+    objects: {
+      tripReport: Prisma.$TripReportPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tripReportId: string
+      photoUrl: string
+      caption: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["tripReportPhoto"]>
+    composites: {}
+  }
+
+  type TripReportPhotoGetPayload<S extends boolean | null | undefined | TripReportPhotoDefaultArgs> = $Result.GetResult<Prisma.$TripReportPhotoPayload, S>
+
+  type TripReportPhotoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TripReportPhotoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TripReportPhotoCountAggregateInputType | true
+    }
+
+  export interface TripReportPhotoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TripReportPhoto'], meta: { name: 'TripReportPhoto' } }
+    /**
+     * Find zero or one TripReportPhoto that matches the filter.
+     * @param {TripReportPhotoFindUniqueArgs} args - Arguments to find a TripReportPhoto
+     * @example
+     * // Get one TripReportPhoto
+     * const tripReportPhoto = await prisma.tripReportPhoto.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TripReportPhotoFindUniqueArgs>(args: SelectSubset<T, TripReportPhotoFindUniqueArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TripReportPhoto that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TripReportPhotoFindUniqueOrThrowArgs} args - Arguments to find a TripReportPhoto
+     * @example
+     * // Get one TripReportPhoto
+     * const tripReportPhoto = await prisma.tripReportPhoto.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TripReportPhotoFindUniqueOrThrowArgs>(args: SelectSubset<T, TripReportPhotoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TripReportPhoto that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportPhotoFindFirstArgs} args - Arguments to find a TripReportPhoto
+     * @example
+     * // Get one TripReportPhoto
+     * const tripReportPhoto = await prisma.tripReportPhoto.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TripReportPhotoFindFirstArgs>(args?: SelectSubset<T, TripReportPhotoFindFirstArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TripReportPhoto that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportPhotoFindFirstOrThrowArgs} args - Arguments to find a TripReportPhoto
+     * @example
+     * // Get one TripReportPhoto
+     * const tripReportPhoto = await prisma.tripReportPhoto.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TripReportPhotoFindFirstOrThrowArgs>(args?: SelectSubset<T, TripReportPhotoFindFirstOrThrowArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TripReportPhotos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportPhotoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TripReportPhotos
+     * const tripReportPhotos = await prisma.tripReportPhoto.findMany()
+     * 
+     * // Get first 10 TripReportPhotos
+     * const tripReportPhotos = await prisma.tripReportPhoto.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tripReportPhotoWithIdOnly = await prisma.tripReportPhoto.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TripReportPhotoFindManyArgs>(args?: SelectSubset<T, TripReportPhotoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TripReportPhoto.
+     * @param {TripReportPhotoCreateArgs} args - Arguments to create a TripReportPhoto.
+     * @example
+     * // Create one TripReportPhoto
+     * const TripReportPhoto = await prisma.tripReportPhoto.create({
+     *   data: {
+     *     // ... data to create a TripReportPhoto
+     *   }
+     * })
+     * 
+     */
+    create<T extends TripReportPhotoCreateArgs>(args: SelectSubset<T, TripReportPhotoCreateArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TripReportPhotos.
+     * @param {TripReportPhotoCreateManyArgs} args - Arguments to create many TripReportPhotos.
+     * @example
+     * // Create many TripReportPhotos
+     * const tripReportPhoto = await prisma.tripReportPhoto.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TripReportPhotoCreateManyArgs>(args?: SelectSubset<T, TripReportPhotoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TripReportPhotos and returns the data saved in the database.
+     * @param {TripReportPhotoCreateManyAndReturnArgs} args - Arguments to create many TripReportPhotos.
+     * @example
+     * // Create many TripReportPhotos
+     * const tripReportPhoto = await prisma.tripReportPhoto.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TripReportPhotos and only return the `id`
+     * const tripReportPhotoWithIdOnly = await prisma.tripReportPhoto.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TripReportPhotoCreateManyAndReturnArgs>(args?: SelectSubset<T, TripReportPhotoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TripReportPhoto.
+     * @param {TripReportPhotoDeleteArgs} args - Arguments to delete one TripReportPhoto.
+     * @example
+     * // Delete one TripReportPhoto
+     * const TripReportPhoto = await prisma.tripReportPhoto.delete({
+     *   where: {
+     *     // ... filter to delete one TripReportPhoto
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TripReportPhotoDeleteArgs>(args: SelectSubset<T, TripReportPhotoDeleteArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TripReportPhoto.
+     * @param {TripReportPhotoUpdateArgs} args - Arguments to update one TripReportPhoto.
+     * @example
+     * // Update one TripReportPhoto
+     * const tripReportPhoto = await prisma.tripReportPhoto.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TripReportPhotoUpdateArgs>(args: SelectSubset<T, TripReportPhotoUpdateArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TripReportPhotos.
+     * @param {TripReportPhotoDeleteManyArgs} args - Arguments to filter TripReportPhotos to delete.
+     * @example
+     * // Delete a few TripReportPhotos
+     * const { count } = await prisma.tripReportPhoto.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TripReportPhotoDeleteManyArgs>(args?: SelectSubset<T, TripReportPhotoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TripReportPhotos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportPhotoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TripReportPhotos
+     * const tripReportPhoto = await prisma.tripReportPhoto.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TripReportPhotoUpdateManyArgs>(args: SelectSubset<T, TripReportPhotoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TripReportPhotos and returns the data updated in the database.
+     * @param {TripReportPhotoUpdateManyAndReturnArgs} args - Arguments to update many TripReportPhotos.
+     * @example
+     * // Update many TripReportPhotos
+     * const tripReportPhoto = await prisma.tripReportPhoto.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TripReportPhotos and only return the `id`
+     * const tripReportPhotoWithIdOnly = await prisma.tripReportPhoto.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TripReportPhotoUpdateManyAndReturnArgs>(args: SelectSubset<T, TripReportPhotoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TripReportPhoto.
+     * @param {TripReportPhotoUpsertArgs} args - Arguments to update or create a TripReportPhoto.
+     * @example
+     * // Update or create a TripReportPhoto
+     * const tripReportPhoto = await prisma.tripReportPhoto.upsert({
+     *   create: {
+     *     // ... data to create a TripReportPhoto
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TripReportPhoto we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TripReportPhotoUpsertArgs>(args: SelectSubset<T, TripReportPhotoUpsertArgs<ExtArgs>>): Prisma__TripReportPhotoClient<$Result.GetResult<Prisma.$TripReportPhotoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TripReportPhotos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportPhotoCountArgs} args - Arguments to filter TripReportPhotos to count.
+     * @example
+     * // Count the number of TripReportPhotos
+     * const count = await prisma.tripReportPhoto.count({
+     *   where: {
+     *     // ... the filter for the TripReportPhotos we want to count
+     *   }
+     * })
+    **/
+    count<T extends TripReportPhotoCountArgs>(
+      args?: Subset<T, TripReportPhotoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TripReportPhotoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TripReportPhoto.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportPhotoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TripReportPhotoAggregateArgs>(args: Subset<T, TripReportPhotoAggregateArgs>): Prisma.PrismaPromise<GetTripReportPhotoAggregateType<T>>
+
+    /**
+     * Group by TripReportPhoto.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportPhotoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TripReportPhotoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TripReportPhotoGroupByArgs['orderBy'] }
+        : { orderBy?: TripReportPhotoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TripReportPhotoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTripReportPhotoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TripReportPhoto model
+   */
+  readonly fields: TripReportPhotoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TripReportPhoto.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TripReportPhotoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tripReport<T extends TripReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TripReportDefaultArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TripReportPhoto model
+   */
+  interface TripReportPhotoFieldRefs {
+    readonly id: FieldRef<"TripReportPhoto", 'String'>
+    readonly tripReportId: FieldRef<"TripReportPhoto", 'String'>
+    readonly photoUrl: FieldRef<"TripReportPhoto", 'String'>
+    readonly caption: FieldRef<"TripReportPhoto", 'String'>
+    readonly createdAt: FieldRef<"TripReportPhoto", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TripReportPhoto findUnique
+   */
+  export type TripReportPhotoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportPhoto to fetch.
+     */
+    where: TripReportPhotoWhereUniqueInput
+  }
+
+  /**
+   * TripReportPhoto findUniqueOrThrow
+   */
+  export type TripReportPhotoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportPhoto to fetch.
+     */
+    where: TripReportPhotoWhereUniqueInput
+  }
+
+  /**
+   * TripReportPhoto findFirst
+   */
+  export type TripReportPhotoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportPhoto to fetch.
+     */
+    where?: TripReportPhotoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportPhotos to fetch.
+     */
+    orderBy?: TripReportPhotoOrderByWithRelationInput | TripReportPhotoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TripReportPhotos.
+     */
+    cursor?: TripReportPhotoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportPhotos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportPhotos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TripReportPhotos.
+     */
+    distinct?: TripReportPhotoScalarFieldEnum | TripReportPhotoScalarFieldEnum[]
+  }
+
+  /**
+   * TripReportPhoto findFirstOrThrow
+   */
+  export type TripReportPhotoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportPhoto to fetch.
+     */
+    where?: TripReportPhotoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportPhotos to fetch.
+     */
+    orderBy?: TripReportPhotoOrderByWithRelationInput | TripReportPhotoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TripReportPhotos.
+     */
+    cursor?: TripReportPhotoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportPhotos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportPhotos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TripReportPhotos.
+     */
+    distinct?: TripReportPhotoScalarFieldEnum | TripReportPhotoScalarFieldEnum[]
+  }
+
+  /**
+   * TripReportPhoto findMany
+   */
+  export type TripReportPhotoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportPhotos to fetch.
+     */
+    where?: TripReportPhotoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportPhotos to fetch.
+     */
+    orderBy?: TripReportPhotoOrderByWithRelationInput | TripReportPhotoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TripReportPhotos.
+     */
+    cursor?: TripReportPhotoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportPhotos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportPhotos.
+     */
+    skip?: number
+    distinct?: TripReportPhotoScalarFieldEnum | TripReportPhotoScalarFieldEnum[]
+  }
+
+  /**
+   * TripReportPhoto create
+   */
+  export type TripReportPhotoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TripReportPhoto.
+     */
+    data: XOR<TripReportPhotoCreateInput, TripReportPhotoUncheckedCreateInput>
+  }
+
+  /**
+   * TripReportPhoto createMany
+   */
+  export type TripReportPhotoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TripReportPhotos.
+     */
+    data: TripReportPhotoCreateManyInput | TripReportPhotoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TripReportPhoto createManyAndReturn
+   */
+  export type TripReportPhotoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * The data used to create many TripReportPhotos.
+     */
+    data: TripReportPhotoCreateManyInput | TripReportPhotoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TripReportPhoto update
+   */
+  export type TripReportPhotoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TripReportPhoto.
+     */
+    data: XOR<TripReportPhotoUpdateInput, TripReportPhotoUncheckedUpdateInput>
+    /**
+     * Choose, which TripReportPhoto to update.
+     */
+    where: TripReportPhotoWhereUniqueInput
+  }
+
+  /**
+   * TripReportPhoto updateMany
+   */
+  export type TripReportPhotoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TripReportPhotos.
+     */
+    data: XOR<TripReportPhotoUpdateManyMutationInput, TripReportPhotoUncheckedUpdateManyInput>
+    /**
+     * Filter which TripReportPhotos to update
+     */
+    where?: TripReportPhotoWhereInput
+    /**
+     * Limit how many TripReportPhotos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TripReportPhoto updateManyAndReturn
+   */
+  export type TripReportPhotoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * The data used to update TripReportPhotos.
+     */
+    data: XOR<TripReportPhotoUpdateManyMutationInput, TripReportPhotoUncheckedUpdateManyInput>
+    /**
+     * Filter which TripReportPhotos to update
+     */
+    where?: TripReportPhotoWhereInput
+    /**
+     * Limit how many TripReportPhotos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TripReportPhoto upsert
+   */
+  export type TripReportPhotoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TripReportPhoto to update in case it exists.
+     */
+    where: TripReportPhotoWhereUniqueInput
+    /**
+     * In case the TripReportPhoto found by the `where` argument doesn't exist, create a new TripReportPhoto with this data.
+     */
+    create: XOR<TripReportPhotoCreateInput, TripReportPhotoUncheckedCreateInput>
+    /**
+     * In case the TripReportPhoto was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TripReportPhotoUpdateInput, TripReportPhotoUncheckedUpdateInput>
+  }
+
+  /**
+   * TripReportPhoto delete
+   */
+  export type TripReportPhotoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+    /**
+     * Filter which TripReportPhoto to delete.
+     */
+    where: TripReportPhotoWhereUniqueInput
+  }
+
+  /**
+   * TripReportPhoto deleteMany
+   */
+  export type TripReportPhotoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TripReportPhotos to delete
+     */
+    where?: TripReportPhotoWhereInput
+    /**
+     * Limit how many TripReportPhotos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TripReportPhoto without action
+   */
+  export type TripReportPhotoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportPhoto
+     */
+    select?: TripReportPhotoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportPhoto
+     */
+    omit?: TripReportPhotoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportPhotoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TripReportReview
+   */
+
+  export type AggregateTripReportReview = {
+    _count: TripReportReviewCountAggregateOutputType | null
+    _min: TripReportReviewMinAggregateOutputType | null
+    _max: TripReportReviewMaxAggregateOutputType | null
+  }
+
+  export type TripReportReviewMinAggregateOutputType = {
+    id: string | null
+    tripReportId: string | null
+    reviewerId: string | null
+    status: $Enums.TripReportStatus | null
+    notes: string | null
+    reviewedAt: Date | null
+  }
+
+  export type TripReportReviewMaxAggregateOutputType = {
+    id: string | null
+    tripReportId: string | null
+    reviewerId: string | null
+    status: $Enums.TripReportStatus | null
+    notes: string | null
+    reviewedAt: Date | null
+  }
+
+  export type TripReportReviewCountAggregateOutputType = {
+    id: number
+    tripReportId: number
+    reviewerId: number
+    status: number
+    notes: number
+    reviewedAt: number
+    _all: number
+  }
+
+
+  export type TripReportReviewMinAggregateInputType = {
+    id?: true
+    tripReportId?: true
+    reviewerId?: true
+    status?: true
+    notes?: true
+    reviewedAt?: true
+  }
+
+  export type TripReportReviewMaxAggregateInputType = {
+    id?: true
+    tripReportId?: true
+    reviewerId?: true
+    status?: true
+    notes?: true
+    reviewedAt?: true
+  }
+
+  export type TripReportReviewCountAggregateInputType = {
+    id?: true
+    tripReportId?: true
+    reviewerId?: true
+    status?: true
+    notes?: true
+    reviewedAt?: true
+    _all?: true
+  }
+
+  export type TripReportReviewAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TripReportReview to aggregate.
+     */
+    where?: TripReportReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportReviews to fetch.
+     */
+    orderBy?: TripReportReviewOrderByWithRelationInput | TripReportReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TripReportReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportReviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TripReportReviews
+    **/
+    _count?: true | TripReportReviewCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TripReportReviewMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TripReportReviewMaxAggregateInputType
+  }
+
+  export type GetTripReportReviewAggregateType<T extends TripReportReviewAggregateArgs> = {
+        [P in keyof T & keyof AggregateTripReportReview]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTripReportReview[P]>
+      : GetScalarType<T[P], AggregateTripReportReview[P]>
+  }
+
+
+
+
+  export type TripReportReviewGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TripReportReviewWhereInput
+    orderBy?: TripReportReviewOrderByWithAggregationInput | TripReportReviewOrderByWithAggregationInput[]
+    by: TripReportReviewScalarFieldEnum[] | TripReportReviewScalarFieldEnum
+    having?: TripReportReviewScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TripReportReviewCountAggregateInputType | true
+    _min?: TripReportReviewMinAggregateInputType
+    _max?: TripReportReviewMaxAggregateInputType
+  }
+
+  export type TripReportReviewGroupByOutputType = {
+    id: string
+    tripReportId: string
+    reviewerId: string
+    status: $Enums.TripReportStatus
+    notes: string | null
+    reviewedAt: Date
+    _count: TripReportReviewCountAggregateOutputType | null
+    _min: TripReportReviewMinAggregateOutputType | null
+    _max: TripReportReviewMaxAggregateOutputType | null
+  }
+
+  type GetTripReportReviewGroupByPayload<T extends TripReportReviewGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TripReportReviewGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TripReportReviewGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TripReportReviewGroupByOutputType[P]>
+            : GetScalarType<T[P], TripReportReviewGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TripReportReviewSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tripReportId?: boolean
+    reviewerId?: boolean
+    status?: boolean
+    notes?: boolean
+    reviewedAt?: boolean
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReportReview"]>
+
+  export type TripReportReviewSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tripReportId?: boolean
+    reviewerId?: boolean
+    status?: boolean
+    notes?: boolean
+    reviewedAt?: boolean
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReportReview"]>
+
+  export type TripReportReviewSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tripReportId?: boolean
+    reviewerId?: boolean
+    status?: boolean
+    notes?: boolean
+    reviewedAt?: boolean
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tripReportReview"]>
+
+  export type TripReportReviewSelectScalar = {
+    id?: boolean
+    tripReportId?: boolean
+    reviewerId?: boolean
+    status?: boolean
+    notes?: boolean
+    reviewedAt?: boolean
+  }
+
+  export type TripReportReviewOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tripReportId" | "reviewerId" | "status" | "notes" | "reviewedAt", ExtArgs["result"]["tripReportReview"]>
+  export type TripReportReviewInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TripReportReviewIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TripReportReviewIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tripReport?: boolean | TripReportDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $TripReportReviewPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TripReportReview"
+    objects: {
+      tripReport: Prisma.$TripReportPayload<ExtArgs>
+      reviewer: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tripReportId: string
+      reviewerId: string
+      status: $Enums.TripReportStatus
+      notes: string | null
+      reviewedAt: Date
+    }, ExtArgs["result"]["tripReportReview"]>
+    composites: {}
+  }
+
+  type TripReportReviewGetPayload<S extends boolean | null | undefined | TripReportReviewDefaultArgs> = $Result.GetResult<Prisma.$TripReportReviewPayload, S>
+
+  type TripReportReviewCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TripReportReviewFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TripReportReviewCountAggregateInputType | true
+    }
+
+  export interface TripReportReviewDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TripReportReview'], meta: { name: 'TripReportReview' } }
+    /**
+     * Find zero or one TripReportReview that matches the filter.
+     * @param {TripReportReviewFindUniqueArgs} args - Arguments to find a TripReportReview
+     * @example
+     * // Get one TripReportReview
+     * const tripReportReview = await prisma.tripReportReview.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TripReportReviewFindUniqueArgs>(args: SelectSubset<T, TripReportReviewFindUniqueArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TripReportReview that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TripReportReviewFindUniqueOrThrowArgs} args - Arguments to find a TripReportReview
+     * @example
+     * // Get one TripReportReview
+     * const tripReportReview = await prisma.tripReportReview.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TripReportReviewFindUniqueOrThrowArgs>(args: SelectSubset<T, TripReportReviewFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TripReportReview that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportReviewFindFirstArgs} args - Arguments to find a TripReportReview
+     * @example
+     * // Get one TripReportReview
+     * const tripReportReview = await prisma.tripReportReview.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TripReportReviewFindFirstArgs>(args?: SelectSubset<T, TripReportReviewFindFirstArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TripReportReview that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportReviewFindFirstOrThrowArgs} args - Arguments to find a TripReportReview
+     * @example
+     * // Get one TripReportReview
+     * const tripReportReview = await prisma.tripReportReview.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TripReportReviewFindFirstOrThrowArgs>(args?: SelectSubset<T, TripReportReviewFindFirstOrThrowArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TripReportReviews that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportReviewFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TripReportReviews
+     * const tripReportReviews = await prisma.tripReportReview.findMany()
+     * 
+     * // Get first 10 TripReportReviews
+     * const tripReportReviews = await prisma.tripReportReview.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tripReportReviewWithIdOnly = await prisma.tripReportReview.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TripReportReviewFindManyArgs>(args?: SelectSubset<T, TripReportReviewFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TripReportReview.
+     * @param {TripReportReviewCreateArgs} args - Arguments to create a TripReportReview.
+     * @example
+     * // Create one TripReportReview
+     * const TripReportReview = await prisma.tripReportReview.create({
+     *   data: {
+     *     // ... data to create a TripReportReview
+     *   }
+     * })
+     * 
+     */
+    create<T extends TripReportReviewCreateArgs>(args: SelectSubset<T, TripReportReviewCreateArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TripReportReviews.
+     * @param {TripReportReviewCreateManyArgs} args - Arguments to create many TripReportReviews.
+     * @example
+     * // Create many TripReportReviews
+     * const tripReportReview = await prisma.tripReportReview.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TripReportReviewCreateManyArgs>(args?: SelectSubset<T, TripReportReviewCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TripReportReviews and returns the data saved in the database.
+     * @param {TripReportReviewCreateManyAndReturnArgs} args - Arguments to create many TripReportReviews.
+     * @example
+     * // Create many TripReportReviews
+     * const tripReportReview = await prisma.tripReportReview.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TripReportReviews and only return the `id`
+     * const tripReportReviewWithIdOnly = await prisma.tripReportReview.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TripReportReviewCreateManyAndReturnArgs>(args?: SelectSubset<T, TripReportReviewCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TripReportReview.
+     * @param {TripReportReviewDeleteArgs} args - Arguments to delete one TripReportReview.
+     * @example
+     * // Delete one TripReportReview
+     * const TripReportReview = await prisma.tripReportReview.delete({
+     *   where: {
+     *     // ... filter to delete one TripReportReview
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TripReportReviewDeleteArgs>(args: SelectSubset<T, TripReportReviewDeleteArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TripReportReview.
+     * @param {TripReportReviewUpdateArgs} args - Arguments to update one TripReportReview.
+     * @example
+     * // Update one TripReportReview
+     * const tripReportReview = await prisma.tripReportReview.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TripReportReviewUpdateArgs>(args: SelectSubset<T, TripReportReviewUpdateArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TripReportReviews.
+     * @param {TripReportReviewDeleteManyArgs} args - Arguments to filter TripReportReviews to delete.
+     * @example
+     * // Delete a few TripReportReviews
+     * const { count } = await prisma.tripReportReview.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TripReportReviewDeleteManyArgs>(args?: SelectSubset<T, TripReportReviewDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TripReportReviews.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportReviewUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TripReportReviews
+     * const tripReportReview = await prisma.tripReportReview.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TripReportReviewUpdateManyArgs>(args: SelectSubset<T, TripReportReviewUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TripReportReviews and returns the data updated in the database.
+     * @param {TripReportReviewUpdateManyAndReturnArgs} args - Arguments to update many TripReportReviews.
+     * @example
+     * // Update many TripReportReviews
+     * const tripReportReview = await prisma.tripReportReview.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TripReportReviews and only return the `id`
+     * const tripReportReviewWithIdOnly = await prisma.tripReportReview.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TripReportReviewUpdateManyAndReturnArgs>(args: SelectSubset<T, TripReportReviewUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TripReportReview.
+     * @param {TripReportReviewUpsertArgs} args - Arguments to update or create a TripReportReview.
+     * @example
+     * // Update or create a TripReportReview
+     * const tripReportReview = await prisma.tripReportReview.upsert({
+     *   create: {
+     *     // ... data to create a TripReportReview
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TripReportReview we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TripReportReviewUpsertArgs>(args: SelectSubset<T, TripReportReviewUpsertArgs<ExtArgs>>): Prisma__TripReportReviewClient<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TripReportReviews.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportReviewCountArgs} args - Arguments to filter TripReportReviews to count.
+     * @example
+     * // Count the number of TripReportReviews
+     * const count = await prisma.tripReportReview.count({
+     *   where: {
+     *     // ... the filter for the TripReportReviews we want to count
+     *   }
+     * })
+    **/
+    count<T extends TripReportReviewCountArgs>(
+      args?: Subset<T, TripReportReviewCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TripReportReviewCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TripReportReview.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportReviewAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TripReportReviewAggregateArgs>(args: Subset<T, TripReportReviewAggregateArgs>): Prisma.PrismaPromise<GetTripReportReviewAggregateType<T>>
+
+    /**
+     * Group by TripReportReview.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TripReportReviewGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TripReportReviewGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TripReportReviewGroupByArgs['orderBy'] }
+        : { orderBy?: TripReportReviewGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TripReportReviewGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTripReportReviewGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TripReportReview model
+   */
+  readonly fields: TripReportReviewFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TripReportReview.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TripReportReviewClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tripReport<T extends TripReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TripReportDefaultArgs<ExtArgs>>): Prisma__TripReportClient<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reviewer<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TripReportReview model
+   */
+  interface TripReportReviewFieldRefs {
+    readonly id: FieldRef<"TripReportReview", 'String'>
+    readonly tripReportId: FieldRef<"TripReportReview", 'String'>
+    readonly reviewerId: FieldRef<"TripReportReview", 'String'>
+    readonly status: FieldRef<"TripReportReview", 'TripReportStatus'>
+    readonly notes: FieldRef<"TripReportReview", 'String'>
+    readonly reviewedAt: FieldRef<"TripReportReview", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TripReportReview findUnique
+   */
+  export type TripReportReviewFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportReview to fetch.
+     */
+    where: TripReportReviewWhereUniqueInput
+  }
+
+  /**
+   * TripReportReview findUniqueOrThrow
+   */
+  export type TripReportReviewFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportReview to fetch.
+     */
+    where: TripReportReviewWhereUniqueInput
+  }
+
+  /**
+   * TripReportReview findFirst
+   */
+  export type TripReportReviewFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportReview to fetch.
+     */
+    where?: TripReportReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportReviews to fetch.
+     */
+    orderBy?: TripReportReviewOrderByWithRelationInput | TripReportReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TripReportReviews.
+     */
+    cursor?: TripReportReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportReviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TripReportReviews.
+     */
+    distinct?: TripReportReviewScalarFieldEnum | TripReportReviewScalarFieldEnum[]
+  }
+
+  /**
+   * TripReportReview findFirstOrThrow
+   */
+  export type TripReportReviewFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportReview to fetch.
+     */
+    where?: TripReportReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportReviews to fetch.
+     */
+    orderBy?: TripReportReviewOrderByWithRelationInput | TripReportReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TripReportReviews.
+     */
+    cursor?: TripReportReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportReviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TripReportReviews.
+     */
+    distinct?: TripReportReviewScalarFieldEnum | TripReportReviewScalarFieldEnum[]
+  }
+
+  /**
+   * TripReportReview findMany
+   */
+  export type TripReportReviewFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which TripReportReviews to fetch.
+     */
+    where?: TripReportReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TripReportReviews to fetch.
+     */
+    orderBy?: TripReportReviewOrderByWithRelationInput | TripReportReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TripReportReviews.
+     */
+    cursor?: TripReportReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TripReportReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TripReportReviews.
+     */
+    skip?: number
+    distinct?: TripReportReviewScalarFieldEnum | TripReportReviewScalarFieldEnum[]
+  }
+
+  /**
+   * TripReportReview create
+   */
+  export type TripReportReviewCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TripReportReview.
+     */
+    data: XOR<TripReportReviewCreateInput, TripReportReviewUncheckedCreateInput>
+  }
+
+  /**
+   * TripReportReview createMany
+   */
+  export type TripReportReviewCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TripReportReviews.
+     */
+    data: TripReportReviewCreateManyInput | TripReportReviewCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TripReportReview createManyAndReturn
+   */
+  export type TripReportReviewCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * The data used to create many TripReportReviews.
+     */
+    data: TripReportReviewCreateManyInput | TripReportReviewCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TripReportReview update
+   */
+  export type TripReportReviewUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TripReportReview.
+     */
+    data: XOR<TripReportReviewUpdateInput, TripReportReviewUncheckedUpdateInput>
+    /**
+     * Choose, which TripReportReview to update.
+     */
+    where: TripReportReviewWhereUniqueInput
+  }
+
+  /**
+   * TripReportReview updateMany
+   */
+  export type TripReportReviewUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TripReportReviews.
+     */
+    data: XOR<TripReportReviewUpdateManyMutationInput, TripReportReviewUncheckedUpdateManyInput>
+    /**
+     * Filter which TripReportReviews to update
+     */
+    where?: TripReportReviewWhereInput
+    /**
+     * Limit how many TripReportReviews to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TripReportReview updateManyAndReturn
+   */
+  export type TripReportReviewUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * The data used to update TripReportReviews.
+     */
+    data: XOR<TripReportReviewUpdateManyMutationInput, TripReportReviewUncheckedUpdateManyInput>
+    /**
+     * Filter which TripReportReviews to update
+     */
+    where?: TripReportReviewWhereInput
+    /**
+     * Limit how many TripReportReviews to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TripReportReview upsert
+   */
+  export type TripReportReviewUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TripReportReview to update in case it exists.
+     */
+    where: TripReportReviewWhereUniqueInput
+    /**
+     * In case the TripReportReview found by the `where` argument doesn't exist, create a new TripReportReview with this data.
+     */
+    create: XOR<TripReportReviewCreateInput, TripReportReviewUncheckedCreateInput>
+    /**
+     * In case the TripReportReview was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TripReportReviewUpdateInput, TripReportReviewUncheckedUpdateInput>
+  }
+
+  /**
+   * TripReportReview delete
+   */
+  export type TripReportReviewDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    /**
+     * Filter which TripReportReview to delete.
+     */
+    where: TripReportReviewWhereUniqueInput
+  }
+
+  /**
+   * TripReportReview deleteMany
+   */
+  export type TripReportReviewDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TripReportReviews to delete
+     */
+    where?: TripReportReviewWhereInput
+    /**
+     * Limit how many TripReportReviews to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TripReportReview without action
+   */
+  export type TripReportReviewDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model TourismSite
    */
 
@@ -7771,6 +11732,8 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    tripReports?: boolean | TourismSite$tripReportsArgs<ExtArgs>
+    _count?: boolean | TourismSiteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tourismSite"]>
 
   export type TourismSiteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7829,6 +11792,8 @@ export namespace Prisma {
   export type TourismSiteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "locationId" | "name" | "description" | "category" | "address" | "imageUrl" | "status" | "operationalStatus" | "capacityLimit" | "openingTime" | "closingTime" | "createdAt" | "updatedAt", ExtArgs["result"]["tourismSite"]>
   export type TourismSiteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    tripReports?: boolean | TourismSite$tripReportsArgs<ExtArgs>
+    _count?: boolean | TourismSiteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TourismSiteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
@@ -7841,6 +11806,7 @@ export namespace Prisma {
     name: "TourismSite"
     objects: {
       location: Prisma.$LocationPayload<ExtArgs>
+      tripReports: Prisma.$TripReportPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8252,6 +12218,7 @@ export namespace Prisma {
   export interface Prisma__TourismSiteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tripReports<T extends TourismSite$tripReportsArgs<ExtArgs> = {}>(args?: Subset<T, TourismSite$tripReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8691,6 +12658,30 @@ export namespace Prisma {
   }
 
   /**
+   * TourismSite.tripReports
+   */
+  export type TourismSite$tripReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    where?: TripReportWhereInput
+    orderBy?: TripReportOrderByWithRelationInput | TripReportOrderByWithRelationInput[]
+    cursor?: TripReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TripReportScalarFieldEnum | TripReportScalarFieldEnum[]
+  }
+
+  /**
    * TourismSite without action
    */
   export type TourismSiteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8949,6 +12940,9 @@ export namespace Prisma {
     createdUsers?: boolean | User$createdUsersArgs<ExtArgs>
     updater?: boolean | User$updaterArgs<ExtArgs>
     updatedUsers?: boolean | User$updatedUsersArgs<ExtArgs>
+    tripReportsAsGuide?: boolean | User$tripReportsAsGuideArgs<ExtArgs>
+    tripReportsReviewed?: boolean | User$tripReportsReviewedArgs<ExtArgs>
+    tripReportReviewHistory?: boolean | User$tripReportReviewHistoryArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -9013,6 +13007,9 @@ export namespace Prisma {
     createdUsers?: boolean | User$createdUsersArgs<ExtArgs>
     updater?: boolean | User$updaterArgs<ExtArgs>
     updatedUsers?: boolean | User$updatedUsersArgs<ExtArgs>
+    tripReportsAsGuide?: boolean | User$tripReportsAsGuideArgs<ExtArgs>
+    tripReportsReviewed?: boolean | User$tripReportsReviewedArgs<ExtArgs>
+    tripReportReviewHistory?: boolean | User$tripReportReviewHistoryArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9031,6 +13028,9 @@ export namespace Prisma {
       createdUsers: Prisma.$UserPayload<ExtArgs>[]
       updater: Prisma.$UserPayload<ExtArgs> | null
       updatedUsers: Prisma.$UserPayload<ExtArgs>[]
+      tripReportsAsGuide: Prisma.$TripReportPayload<ExtArgs>[]
+      tripReportsReviewed: Prisma.$TripReportPayload<ExtArgs>[]
+      tripReportReviewHistory: Prisma.$TripReportReviewPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9445,6 +13445,9 @@ export namespace Prisma {
     createdUsers<T extends User$createdUsersArgs<ExtArgs> = {}>(args?: Subset<T, User$createdUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updater<T extends User$updaterArgs<ExtArgs> = {}>(args?: Subset<T, User$updaterArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     updatedUsers<T extends User$updatedUsersArgs<ExtArgs> = {}>(args?: Subset<T, User$updatedUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tripReportsAsGuide<T extends User$tripReportsAsGuideArgs<ExtArgs> = {}>(args?: Subset<T, User$tripReportsAsGuideArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tripReportsReviewed<T extends User$tripReportsReviewedArgs<ExtArgs> = {}>(args?: Subset<T, User$tripReportsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tripReportReviewHistory<T extends User$tripReportReviewHistoryArgs<ExtArgs> = {}>(args?: Subset<T, User$tripReportReviewHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9970,6 +13973,78 @@ export namespace Prisma {
   }
 
   /**
+   * User.tripReportsAsGuide
+   */
+  export type User$tripReportsAsGuideArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    where?: TripReportWhereInput
+    orderBy?: TripReportOrderByWithRelationInput | TripReportOrderByWithRelationInput[]
+    cursor?: TripReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TripReportScalarFieldEnum | TripReportScalarFieldEnum[]
+  }
+
+  /**
+   * User.tripReportsReviewed
+   */
+  export type User$tripReportsReviewedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReport
+     */
+    select?: TripReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReport
+     */
+    omit?: TripReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportInclude<ExtArgs> | null
+    where?: TripReportWhereInput
+    orderBy?: TripReportOrderByWithRelationInput | TripReportOrderByWithRelationInput[]
+    cursor?: TripReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TripReportScalarFieldEnum | TripReportScalarFieldEnum[]
+  }
+
+  /**
+   * User.tripReportReviewHistory
+   */
+  export type User$tripReportReviewHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TripReportReview
+     */
+    select?: TripReportReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TripReportReview
+     */
+    omit?: TripReportReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TripReportReviewInclude<ExtArgs> | null
+    where?: TripReportReviewWhereInput
+    orderBy?: TripReportReviewOrderByWithRelationInput | TripReportReviewOrderByWithRelationInput[]
+    cursor?: TripReportReviewWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TripReportReviewScalarFieldEnum | TripReportReviewScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10091,6 +14166,55 @@ export namespace Prisma {
   };
 
   export type MarineForecastScalarFieldEnum = (typeof MarineForecastScalarFieldEnum)[keyof typeof MarineForecastScalarFieldEnum]
+
+
+  export const TripReportScalarFieldEnum: {
+    id: 'id',
+    reportCode: 'reportCode',
+    tripId: 'tripId',
+    guideId: 'guideId',
+    destinationId: 'destinationId',
+    visitDate: 'visitDate',
+    visitorCount: 'visitorCount',
+    weatherCondition: 'weatherCondition',
+    coralCondition: 'coralCondition',
+    waterCondition: 'waterCondition',
+    marineWasteLevel: 'marineWasteLevel',
+    actionTaken: 'actionTaken',
+    observationNotes: 'observationNotes',
+    status: 'status',
+    submittedAt: 'submittedAt',
+    reviewedAt: 'reviewedAt',
+    reviewerId: 'reviewerId',
+    reviewNotes: 'reviewNotes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TripReportScalarFieldEnum = (typeof TripReportScalarFieldEnum)[keyof typeof TripReportScalarFieldEnum]
+
+
+  export const TripReportPhotoScalarFieldEnum: {
+    id: 'id',
+    tripReportId: 'tripReportId',
+    photoUrl: 'photoUrl',
+    caption: 'caption',
+    createdAt: 'createdAt'
+  };
+
+  export type TripReportPhotoScalarFieldEnum = (typeof TripReportPhotoScalarFieldEnum)[keyof typeof TripReportPhotoScalarFieldEnum]
+
+
+  export const TripReportReviewScalarFieldEnum: {
+    id: 'id',
+    tripReportId: 'tripReportId',
+    reviewerId: 'reviewerId',
+    status: 'status',
+    notes: 'notes',
+    reviewedAt: 'reviewedAt'
+  };
+
+  export type TripReportReviewScalarFieldEnum = (typeof TripReportReviewScalarFieldEnum)[keyof typeof TripReportReviewScalarFieldEnum]
 
 
   export const TourismSiteScalarFieldEnum: {
@@ -10243,6 +14367,76 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WeatherCondition'
+   */
+  export type EnumWeatherConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WeatherCondition'>
+    
+
+
+  /**
+   * Reference to a field of type 'WeatherCondition[]'
+   */
+  export type ListEnumWeatherConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WeatherCondition[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CoralCondition'
+   */
+  export type EnumCoralConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CoralCondition'>
+    
+
+
+  /**
+   * Reference to a field of type 'CoralCondition[]'
+   */
+  export type ListEnumCoralConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CoralCondition[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterCondition'
+   */
+  export type EnumWaterConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterCondition'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterCondition[]'
+   */
+  export type ListEnumWaterConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterCondition[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MarineWasteLevel'
+   */
+  export type EnumMarineWasteLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MarineWasteLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'MarineWasteLevel[]'
+   */
+  export type ListEnumMarineWasteLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MarineWasteLevel[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TripReportStatus'
+   */
+  export type EnumTripReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TripReportStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'TripReportStatus[]'
+   */
+  export type ListEnumTripReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TripReportStatus[]'>
     
 
 
@@ -10762,6 +14956,268 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"MarineForecast"> | Date | string
   }
 
+  export type TripReportWhereInput = {
+    AND?: TripReportWhereInput | TripReportWhereInput[]
+    OR?: TripReportWhereInput[]
+    NOT?: TripReportWhereInput | TripReportWhereInput[]
+    id?: UuidFilter<"TripReport"> | string
+    reportCode?: StringFilter<"TripReport"> | string
+    tripId?: StringNullableFilter<"TripReport"> | string | null
+    guideId?: StringFilter<"TripReport"> | string
+    destinationId?: UuidFilter<"TripReport"> | string
+    visitDate?: DateTimeFilter<"TripReport"> | Date | string
+    visitorCount?: IntFilter<"TripReport"> | number
+    weatherCondition?: EnumWeatherConditionFilter<"TripReport"> | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFilter<"TripReport"> | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFilter<"TripReport"> | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFilter<"TripReport"> | $Enums.MarineWasteLevel
+    actionTaken?: StringNullableFilter<"TripReport"> | string | null
+    observationNotes?: StringNullableFilter<"TripReport"> | string | null
+    status?: EnumTripReportStatusFilter<"TripReport"> | $Enums.TripReportStatus
+    submittedAt?: DateTimeFilter<"TripReport"> | Date | string
+    reviewedAt?: DateTimeNullableFilter<"TripReport"> | Date | string | null
+    reviewerId?: StringNullableFilter<"TripReport"> | string | null
+    reviewNotes?: StringNullableFilter<"TripReport"> | string | null
+    createdAt?: DateTimeFilter<"TripReport"> | Date | string
+    updatedAt?: DateTimeFilter<"TripReport"> | Date | string
+    guide?: XOR<UserScalarRelationFilter, UserWhereInput>
+    destination?: XOR<TourismSiteScalarRelationFilter, TourismSiteWhereInput>
+    reviewer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    photos?: TripReportPhotoListRelationFilter
+    reviews?: TripReportReviewListRelationFilter
+  }
+
+  export type TripReportOrderByWithRelationInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    tripId?: SortOrderInput | SortOrder
+    guideId?: SortOrder
+    destinationId?: SortOrder
+    visitDate?: SortOrder
+    visitorCount?: SortOrder
+    weatherCondition?: SortOrder
+    coralCondition?: SortOrder
+    waterCondition?: SortOrder
+    marineWasteLevel?: SortOrder
+    actionTaken?: SortOrderInput | SortOrder
+    observationNotes?: SortOrderInput | SortOrder
+    status?: SortOrder
+    submittedAt?: SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewerId?: SortOrderInput | SortOrder
+    reviewNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    guide?: UserOrderByWithRelationInput
+    destination?: TourismSiteOrderByWithRelationInput
+    reviewer?: UserOrderByWithRelationInput
+    photos?: TripReportPhotoOrderByRelationAggregateInput
+    reviews?: TripReportReviewOrderByRelationAggregateInput
+  }
+
+  export type TripReportWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    reportCode?: string
+    AND?: TripReportWhereInput | TripReportWhereInput[]
+    OR?: TripReportWhereInput[]
+    NOT?: TripReportWhereInput | TripReportWhereInput[]
+    tripId?: StringNullableFilter<"TripReport"> | string | null
+    guideId?: StringFilter<"TripReport"> | string
+    destinationId?: UuidFilter<"TripReport"> | string
+    visitDate?: DateTimeFilter<"TripReport"> | Date | string
+    visitorCount?: IntFilter<"TripReport"> | number
+    weatherCondition?: EnumWeatherConditionFilter<"TripReport"> | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFilter<"TripReport"> | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFilter<"TripReport"> | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFilter<"TripReport"> | $Enums.MarineWasteLevel
+    actionTaken?: StringNullableFilter<"TripReport"> | string | null
+    observationNotes?: StringNullableFilter<"TripReport"> | string | null
+    status?: EnumTripReportStatusFilter<"TripReport"> | $Enums.TripReportStatus
+    submittedAt?: DateTimeFilter<"TripReport"> | Date | string
+    reviewedAt?: DateTimeNullableFilter<"TripReport"> | Date | string | null
+    reviewerId?: StringNullableFilter<"TripReport"> | string | null
+    reviewNotes?: StringNullableFilter<"TripReport"> | string | null
+    createdAt?: DateTimeFilter<"TripReport"> | Date | string
+    updatedAt?: DateTimeFilter<"TripReport"> | Date | string
+    guide?: XOR<UserScalarRelationFilter, UserWhereInput>
+    destination?: XOR<TourismSiteScalarRelationFilter, TourismSiteWhereInput>
+    reviewer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    photos?: TripReportPhotoListRelationFilter
+    reviews?: TripReportReviewListRelationFilter
+  }, "id" | "reportCode">
+
+  export type TripReportOrderByWithAggregationInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    tripId?: SortOrderInput | SortOrder
+    guideId?: SortOrder
+    destinationId?: SortOrder
+    visitDate?: SortOrder
+    visitorCount?: SortOrder
+    weatherCondition?: SortOrder
+    coralCondition?: SortOrder
+    waterCondition?: SortOrder
+    marineWasteLevel?: SortOrder
+    actionTaken?: SortOrderInput | SortOrder
+    observationNotes?: SortOrderInput | SortOrder
+    status?: SortOrder
+    submittedAt?: SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewerId?: SortOrderInput | SortOrder
+    reviewNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TripReportCountOrderByAggregateInput
+    _avg?: TripReportAvgOrderByAggregateInput
+    _max?: TripReportMaxOrderByAggregateInput
+    _min?: TripReportMinOrderByAggregateInput
+    _sum?: TripReportSumOrderByAggregateInput
+  }
+
+  export type TripReportScalarWhereWithAggregatesInput = {
+    AND?: TripReportScalarWhereWithAggregatesInput | TripReportScalarWhereWithAggregatesInput[]
+    OR?: TripReportScalarWhereWithAggregatesInput[]
+    NOT?: TripReportScalarWhereWithAggregatesInput | TripReportScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"TripReport"> | string
+    reportCode?: StringWithAggregatesFilter<"TripReport"> | string
+    tripId?: StringNullableWithAggregatesFilter<"TripReport"> | string | null
+    guideId?: StringWithAggregatesFilter<"TripReport"> | string
+    destinationId?: UuidWithAggregatesFilter<"TripReport"> | string
+    visitDate?: DateTimeWithAggregatesFilter<"TripReport"> | Date | string
+    visitorCount?: IntWithAggregatesFilter<"TripReport"> | number
+    weatherCondition?: EnumWeatherConditionWithAggregatesFilter<"TripReport"> | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionWithAggregatesFilter<"TripReport"> | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionWithAggregatesFilter<"TripReport"> | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelWithAggregatesFilter<"TripReport"> | $Enums.MarineWasteLevel
+    actionTaken?: StringNullableWithAggregatesFilter<"TripReport"> | string | null
+    observationNotes?: StringNullableWithAggregatesFilter<"TripReport"> | string | null
+    status?: EnumTripReportStatusWithAggregatesFilter<"TripReport"> | $Enums.TripReportStatus
+    submittedAt?: DateTimeWithAggregatesFilter<"TripReport"> | Date | string
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"TripReport"> | Date | string | null
+    reviewerId?: StringNullableWithAggregatesFilter<"TripReport"> | string | null
+    reviewNotes?: StringNullableWithAggregatesFilter<"TripReport"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TripReport"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TripReport"> | Date | string
+  }
+
+  export type TripReportPhotoWhereInput = {
+    AND?: TripReportPhotoWhereInput | TripReportPhotoWhereInput[]
+    OR?: TripReportPhotoWhereInput[]
+    NOT?: TripReportPhotoWhereInput | TripReportPhotoWhereInput[]
+    id?: UuidFilter<"TripReportPhoto"> | string
+    tripReportId?: UuidFilter<"TripReportPhoto"> | string
+    photoUrl?: StringFilter<"TripReportPhoto"> | string
+    caption?: StringNullableFilter<"TripReportPhoto"> | string | null
+    createdAt?: DateTimeFilter<"TripReportPhoto"> | Date | string
+    tripReport?: XOR<TripReportScalarRelationFilter, TripReportWhereInput>
+  }
+
+  export type TripReportPhotoOrderByWithRelationInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    photoUrl?: SortOrder
+    caption?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    tripReport?: TripReportOrderByWithRelationInput
+  }
+
+  export type TripReportPhotoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TripReportPhotoWhereInput | TripReportPhotoWhereInput[]
+    OR?: TripReportPhotoWhereInput[]
+    NOT?: TripReportPhotoWhereInput | TripReportPhotoWhereInput[]
+    tripReportId?: UuidFilter<"TripReportPhoto"> | string
+    photoUrl?: StringFilter<"TripReportPhoto"> | string
+    caption?: StringNullableFilter<"TripReportPhoto"> | string | null
+    createdAt?: DateTimeFilter<"TripReportPhoto"> | Date | string
+    tripReport?: XOR<TripReportScalarRelationFilter, TripReportWhereInput>
+  }, "id">
+
+  export type TripReportPhotoOrderByWithAggregationInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    photoUrl?: SortOrder
+    caption?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: TripReportPhotoCountOrderByAggregateInput
+    _max?: TripReportPhotoMaxOrderByAggregateInput
+    _min?: TripReportPhotoMinOrderByAggregateInput
+  }
+
+  export type TripReportPhotoScalarWhereWithAggregatesInput = {
+    AND?: TripReportPhotoScalarWhereWithAggregatesInput | TripReportPhotoScalarWhereWithAggregatesInput[]
+    OR?: TripReportPhotoScalarWhereWithAggregatesInput[]
+    NOT?: TripReportPhotoScalarWhereWithAggregatesInput | TripReportPhotoScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"TripReportPhoto"> | string
+    tripReportId?: UuidWithAggregatesFilter<"TripReportPhoto"> | string
+    photoUrl?: StringWithAggregatesFilter<"TripReportPhoto"> | string
+    caption?: StringNullableWithAggregatesFilter<"TripReportPhoto"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TripReportPhoto"> | Date | string
+  }
+
+  export type TripReportReviewWhereInput = {
+    AND?: TripReportReviewWhereInput | TripReportReviewWhereInput[]
+    OR?: TripReportReviewWhereInput[]
+    NOT?: TripReportReviewWhereInput | TripReportReviewWhereInput[]
+    id?: UuidFilter<"TripReportReview"> | string
+    tripReportId?: UuidFilter<"TripReportReview"> | string
+    reviewerId?: StringFilter<"TripReportReview"> | string
+    status?: EnumTripReportStatusFilter<"TripReportReview"> | $Enums.TripReportStatus
+    notes?: StringNullableFilter<"TripReportReview"> | string | null
+    reviewedAt?: DateTimeFilter<"TripReportReview"> | Date | string
+    tripReport?: XOR<TripReportScalarRelationFilter, TripReportWhereInput>
+    reviewer?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type TripReportReviewOrderByWithRelationInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    reviewerId?: SortOrder
+    status?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrder
+    tripReport?: TripReportOrderByWithRelationInput
+    reviewer?: UserOrderByWithRelationInput
+  }
+
+  export type TripReportReviewWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TripReportReviewWhereInput | TripReportReviewWhereInput[]
+    OR?: TripReportReviewWhereInput[]
+    NOT?: TripReportReviewWhereInput | TripReportReviewWhereInput[]
+    tripReportId?: UuidFilter<"TripReportReview"> | string
+    reviewerId?: StringFilter<"TripReportReview"> | string
+    status?: EnumTripReportStatusFilter<"TripReportReview"> | $Enums.TripReportStatus
+    notes?: StringNullableFilter<"TripReportReview"> | string | null
+    reviewedAt?: DateTimeFilter<"TripReportReview"> | Date | string
+    tripReport?: XOR<TripReportScalarRelationFilter, TripReportWhereInput>
+    reviewer?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type TripReportReviewOrderByWithAggregationInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    reviewerId?: SortOrder
+    status?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrder
+    _count?: TripReportReviewCountOrderByAggregateInput
+    _max?: TripReportReviewMaxOrderByAggregateInput
+    _min?: TripReportReviewMinOrderByAggregateInput
+  }
+
+  export type TripReportReviewScalarWhereWithAggregatesInput = {
+    AND?: TripReportReviewScalarWhereWithAggregatesInput | TripReportReviewScalarWhereWithAggregatesInput[]
+    OR?: TripReportReviewScalarWhereWithAggregatesInput[]
+    NOT?: TripReportReviewScalarWhereWithAggregatesInput | TripReportReviewScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"TripReportReview"> | string
+    tripReportId?: UuidWithAggregatesFilter<"TripReportReview"> | string
+    reviewerId?: StringWithAggregatesFilter<"TripReportReview"> | string
+    status?: EnumTripReportStatusWithAggregatesFilter<"TripReportReview"> | $Enums.TripReportStatus
+    notes?: StringNullableWithAggregatesFilter<"TripReportReview"> | string | null
+    reviewedAt?: DateTimeWithAggregatesFilter<"TripReportReview"> | Date | string
+  }
+
   export type TourismSiteWhereInput = {
     AND?: TourismSiteWhereInput | TourismSiteWhereInput[]
     OR?: TourismSiteWhereInput[]
@@ -10781,6 +15237,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TourismSite"> | Date | string
     updatedAt?: DateTimeFilter<"TourismSite"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    tripReports?: TripReportListRelationFilter
   }
 
   export type TourismSiteOrderByWithRelationInput = {
@@ -10799,6 +15256,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     location?: LocationOrderByWithRelationInput
+    tripReports?: TripReportOrderByRelationAggregateInput
   }
 
   export type TourismSiteWhereUniqueInput = Prisma.AtLeast<{
@@ -10820,6 +15278,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TourismSite"> | Date | string
     updatedAt?: DateTimeFilter<"TourismSite"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    tripReports?: TripReportListRelationFilter
   }, "id">
 
   export type TourismSiteOrderByWithAggregationInput = {
@@ -10886,6 +15345,9 @@ export namespace Prisma {
     createdUsers?: UserListRelationFilter
     updater?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     updatedUsers?: UserListRelationFilter
+    tripReportsAsGuide?: TripReportListRelationFilter
+    tripReportsReviewed?: TripReportListRelationFilter
+    tripReportReviewHistory?: TripReportReviewListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -10907,6 +15369,9 @@ export namespace Prisma {
     createdUsers?: UserOrderByRelationAggregateInput
     updater?: UserOrderByWithRelationInput
     updatedUsers?: UserOrderByRelationAggregateInput
+    tripReportsAsGuide?: TripReportOrderByRelationAggregateInput
+    tripReportsReviewed?: TripReportOrderByRelationAggregateInput
+    tripReportReviewHistory?: TripReportReviewOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -10931,6 +15396,9 @@ export namespace Prisma {
     createdUsers?: UserListRelationFilter
     updater?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     updatedUsers?: UserListRelationFilter
+    tripReportsAsGuide?: TripReportListRelationFilter
+    tripReportsReviewed?: TripReportListRelationFilter
+    tripReportReviewHistory?: TripReportReviewListRelationFilter
   }, "id" | "email" | "phone">
 
   export type UserOrderByWithAggregationInput = {
@@ -11509,6 +15977,288 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TripReportCreateInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    guide: UserCreateNestedOneWithoutTripReportsAsGuideInput
+    destination: TourismSiteCreateNestedOneWithoutTripReportsInput
+    reviewer?: UserCreateNestedOneWithoutTripReportsReviewedInput
+    photos?: TripReportPhotoCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportUncheckedCreateInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    photos?: TripReportPhotoUncheckedCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewUncheckedCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    guide?: UserUpdateOneRequiredWithoutTripReportsAsGuideNestedInput
+    destination?: TourismSiteUpdateOneRequiredWithoutTripReportsNestedInput
+    reviewer?: UserUpdateOneWithoutTripReportsReviewedNestedInput
+    photos?: TripReportPhotoUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    photos?: TripReportPhotoUncheckedUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUncheckedUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportCreateManyInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TripReportUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportPhotoCreateInput = {
+    id?: string
+    photoUrl: string
+    caption?: string | null
+    createdAt?: Date | string
+    tripReport: TripReportCreateNestedOneWithoutPhotosInput
+  }
+
+  export type TripReportPhotoUncheckedCreateInput = {
+    id?: string
+    tripReportId: string
+    photoUrl: string
+    caption?: string | null
+    createdAt?: Date | string
+  }
+
+  export type TripReportPhotoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    photoUrl?: StringFieldUpdateOperationsInput | string
+    caption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tripReport?: TripReportUpdateOneRequiredWithoutPhotosNestedInput
+  }
+
+  export type TripReportPhotoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tripReportId?: StringFieldUpdateOperationsInput | string
+    photoUrl?: StringFieldUpdateOperationsInput | string
+    caption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportPhotoCreateManyInput = {
+    id?: string
+    tripReportId: string
+    photoUrl: string
+    caption?: string | null
+    createdAt?: Date | string
+  }
+
+  export type TripReportPhotoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    photoUrl?: StringFieldUpdateOperationsInput | string
+    caption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportPhotoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tripReportId?: StringFieldUpdateOperationsInput | string
+    photoUrl?: StringFieldUpdateOperationsInput | string
+    caption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportReviewCreateInput = {
+    id?: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+    tripReport: TripReportCreateNestedOneWithoutReviewsInput
+    reviewer: UserCreateNestedOneWithoutTripReportReviewHistoryInput
+  }
+
+  export type TripReportReviewUncheckedCreateInput = {
+    id?: string
+    tripReportId: string
+    reviewerId: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+  }
+
+  export type TripReportReviewUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tripReport?: TripReportUpdateOneRequiredWithoutReviewsNestedInput
+    reviewer?: UserUpdateOneRequiredWithoutTripReportReviewHistoryNestedInput
+  }
+
+  export type TripReportReviewUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tripReportId?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportReviewCreateManyInput = {
+    id?: string
+    tripReportId: string
+    reviewerId: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+  }
+
+  export type TripReportReviewUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportReviewUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tripReportId?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TourismSiteCreateInput = {
     id?: string
     name: string
@@ -11524,6 +16274,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutTourismSitesInput
+    tripReports?: TripReportCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUncheckedCreateInput = {
@@ -11541,6 +16292,7 @@ export namespace Prisma {
     closingTime?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUpdateInput = {
@@ -11558,6 +16310,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
+    tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateInput = {
@@ -11575,6 +16328,7 @@ export namespace Prisma {
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteCreateManyInput = {
@@ -11644,6 +16398,9 @@ export namespace Prisma {
     createdUsers?: UserCreateNestedManyWithoutCreatorInput
     updater?: UserCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -11663,6 +16420,9 @@ export namespace Prisma {
     updatedBy?: string | null
     createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
     updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
   }
 
   export type UserUpdateInput = {
@@ -11682,6 +16442,9 @@ export namespace Prisma {
     createdUsers?: UserUpdateManyWithoutCreatorNestedInput
     updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -11701,6 +16464,9 @@ export namespace Prisma {
     updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
     updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -12352,6 +17118,259 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type EnumWeatherConditionFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherCondition | EnumWeatherConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherConditionFilter<$PrismaModel> | $Enums.WeatherCondition
+  }
+
+  export type EnumCoralConditionFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoralCondition | EnumCoralConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoralConditionFilter<$PrismaModel> | $Enums.CoralCondition
+  }
+
+  export type EnumWaterConditionFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterCondition | EnumWaterConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterConditionFilter<$PrismaModel> | $Enums.WaterCondition
+  }
+
+  export type EnumMarineWasteLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarineWasteLevel | EnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarineWasteLevelFilter<$PrismaModel> | $Enums.MarineWasteLevel
+  }
+
+  export type EnumTripReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TripReportStatus | EnumTripReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTripReportStatusFilter<$PrismaModel> | $Enums.TripReportStatus
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type TourismSiteScalarRelationFilter = {
+    is?: TourismSiteWhereInput
+    isNot?: TourismSiteWhereInput
+  }
+
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
+  }
+
+  export type TripReportPhotoListRelationFilter = {
+    every?: TripReportPhotoWhereInput
+    some?: TripReportPhotoWhereInput
+    none?: TripReportPhotoWhereInput
+  }
+
+  export type TripReportReviewListRelationFilter = {
+    every?: TripReportReviewWhereInput
+    some?: TripReportReviewWhereInput
+    none?: TripReportReviewWhereInput
+  }
+
+  export type TripReportPhotoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TripReportReviewOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TripReportCountOrderByAggregateInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    tripId?: SortOrder
+    guideId?: SortOrder
+    destinationId?: SortOrder
+    visitDate?: SortOrder
+    visitorCount?: SortOrder
+    weatherCondition?: SortOrder
+    coralCondition?: SortOrder
+    waterCondition?: SortOrder
+    marineWasteLevel?: SortOrder
+    actionTaken?: SortOrder
+    observationNotes?: SortOrder
+    status?: SortOrder
+    submittedAt?: SortOrder
+    reviewedAt?: SortOrder
+    reviewerId?: SortOrder
+    reviewNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TripReportAvgOrderByAggregateInput = {
+    visitorCount?: SortOrder
+  }
+
+  export type TripReportMaxOrderByAggregateInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    tripId?: SortOrder
+    guideId?: SortOrder
+    destinationId?: SortOrder
+    visitDate?: SortOrder
+    visitorCount?: SortOrder
+    weatherCondition?: SortOrder
+    coralCondition?: SortOrder
+    waterCondition?: SortOrder
+    marineWasteLevel?: SortOrder
+    actionTaken?: SortOrder
+    observationNotes?: SortOrder
+    status?: SortOrder
+    submittedAt?: SortOrder
+    reviewedAt?: SortOrder
+    reviewerId?: SortOrder
+    reviewNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TripReportMinOrderByAggregateInput = {
+    id?: SortOrder
+    reportCode?: SortOrder
+    tripId?: SortOrder
+    guideId?: SortOrder
+    destinationId?: SortOrder
+    visitDate?: SortOrder
+    visitorCount?: SortOrder
+    weatherCondition?: SortOrder
+    coralCondition?: SortOrder
+    waterCondition?: SortOrder
+    marineWasteLevel?: SortOrder
+    actionTaken?: SortOrder
+    observationNotes?: SortOrder
+    status?: SortOrder
+    submittedAt?: SortOrder
+    reviewedAt?: SortOrder
+    reviewerId?: SortOrder
+    reviewNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TripReportSumOrderByAggregateInput = {
+    visitorCount?: SortOrder
+  }
+
+  export type EnumWeatherConditionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherCondition | EnumWeatherConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherConditionWithAggregatesFilter<$PrismaModel> | $Enums.WeatherCondition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWeatherConditionFilter<$PrismaModel>
+    _max?: NestedEnumWeatherConditionFilter<$PrismaModel>
+  }
+
+  export type EnumCoralConditionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoralCondition | EnumCoralConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoralConditionWithAggregatesFilter<$PrismaModel> | $Enums.CoralCondition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCoralConditionFilter<$PrismaModel>
+    _max?: NestedEnumCoralConditionFilter<$PrismaModel>
+  }
+
+  export type EnumWaterConditionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterCondition | EnumWaterConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterConditionWithAggregatesFilter<$PrismaModel> | $Enums.WaterCondition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterConditionFilter<$PrismaModel>
+    _max?: NestedEnumWaterConditionFilter<$PrismaModel>
+  }
+
+  export type EnumMarineWasteLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarineWasteLevel | EnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarineWasteLevelWithAggregatesFilter<$PrismaModel> | $Enums.MarineWasteLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMarineWasteLevelFilter<$PrismaModel>
+    _max?: NestedEnumMarineWasteLevelFilter<$PrismaModel>
+  }
+
+  export type EnumTripReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TripReportStatus | EnumTripReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTripReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.TripReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTripReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumTripReportStatusFilter<$PrismaModel>
+  }
+
+  export type TripReportScalarRelationFilter = {
+    is?: TripReportWhereInput
+    isNot?: TripReportWhereInput
+  }
+
+  export type TripReportPhotoCountOrderByAggregateInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    photoUrl?: SortOrder
+    caption?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TripReportPhotoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    photoUrl?: SortOrder
+    caption?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TripReportPhotoMinOrderByAggregateInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    photoUrl?: SortOrder
+    caption?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TripReportReviewCountOrderByAggregateInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    reviewerId?: SortOrder
+    status?: SortOrder
+    notes?: SortOrder
+    reviewedAt?: SortOrder
+  }
+
+  export type TripReportReviewMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    reviewerId?: SortOrder
+    status?: SortOrder
+    notes?: SortOrder
+    reviewedAt?: SortOrder
+  }
+
+  export type TripReportReviewMinOrderByAggregateInput = {
+    id?: SortOrder
+    tripReportId?: SortOrder
+    reviewerId?: SortOrder
+    status?: SortOrder
+    notes?: SortOrder
+    reviewedAt?: SortOrder
+  }
+
   export type EnumTourismStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
     in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
@@ -12375,6 +17394,16 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type TripReportListRelationFilter = {
+    every?: TripReportWhereInput
+    some?: TripReportWhereInput
+    none?: TripReportWhereInput
+  }
+
+  export type TripReportOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type TourismSiteCountOrderByAggregateInput = {
@@ -12482,11 +17511,6 @@ export namespace Prisma {
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type UserNullableScalarRelationFilter = {
-    is?: UserWhereInput | null
-    isNot?: UserWhereInput | null
   }
 
   export type UserListRelationFilter = {
@@ -12774,10 +17798,214 @@ export namespace Prisma {
     update?: XOR<XOR<MarineAreaUpdateToOneWithWhereWithoutForecastsInput, MarineAreaUpdateWithoutForecastsInput>, MarineAreaUncheckedUpdateWithoutForecastsInput>
   }
 
+  export type UserCreateNestedOneWithoutTripReportsAsGuideInput = {
+    create?: XOR<UserCreateWithoutTripReportsAsGuideInput, UserUncheckedCreateWithoutTripReportsAsGuideInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTripReportsAsGuideInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type TourismSiteCreateNestedOneWithoutTripReportsInput = {
+    create?: XOR<TourismSiteCreateWithoutTripReportsInput, TourismSiteUncheckedCreateWithoutTripReportsInput>
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutTripReportsInput
+    connect?: TourismSiteWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutTripReportsReviewedInput = {
+    create?: XOR<UserCreateWithoutTripReportsReviewedInput, UserUncheckedCreateWithoutTripReportsReviewedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTripReportsReviewedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type TripReportPhotoCreateNestedManyWithoutTripReportInput = {
+    create?: XOR<TripReportPhotoCreateWithoutTripReportInput, TripReportPhotoUncheckedCreateWithoutTripReportInput> | TripReportPhotoCreateWithoutTripReportInput[] | TripReportPhotoUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportPhotoCreateOrConnectWithoutTripReportInput | TripReportPhotoCreateOrConnectWithoutTripReportInput[]
+    createMany?: TripReportPhotoCreateManyTripReportInputEnvelope
+    connect?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+  }
+
+  export type TripReportReviewCreateNestedManyWithoutTripReportInput = {
+    create?: XOR<TripReportReviewCreateWithoutTripReportInput, TripReportReviewUncheckedCreateWithoutTripReportInput> | TripReportReviewCreateWithoutTripReportInput[] | TripReportReviewUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutTripReportInput | TripReportReviewCreateOrConnectWithoutTripReportInput[]
+    createMany?: TripReportReviewCreateManyTripReportInputEnvelope
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+  }
+
+  export type TripReportPhotoUncheckedCreateNestedManyWithoutTripReportInput = {
+    create?: XOR<TripReportPhotoCreateWithoutTripReportInput, TripReportPhotoUncheckedCreateWithoutTripReportInput> | TripReportPhotoCreateWithoutTripReportInput[] | TripReportPhotoUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportPhotoCreateOrConnectWithoutTripReportInput | TripReportPhotoCreateOrConnectWithoutTripReportInput[]
+    createMany?: TripReportPhotoCreateManyTripReportInputEnvelope
+    connect?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+  }
+
+  export type TripReportReviewUncheckedCreateNestedManyWithoutTripReportInput = {
+    create?: XOR<TripReportReviewCreateWithoutTripReportInput, TripReportReviewUncheckedCreateWithoutTripReportInput> | TripReportReviewCreateWithoutTripReportInput[] | TripReportReviewUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutTripReportInput | TripReportReviewCreateOrConnectWithoutTripReportInput[]
+    createMany?: TripReportReviewCreateManyTripReportInputEnvelope
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+  }
+
+  export type EnumWeatherConditionFieldUpdateOperationsInput = {
+    set?: $Enums.WeatherCondition
+  }
+
+  export type EnumCoralConditionFieldUpdateOperationsInput = {
+    set?: $Enums.CoralCondition
+  }
+
+  export type EnumWaterConditionFieldUpdateOperationsInput = {
+    set?: $Enums.WaterCondition
+  }
+
+  export type EnumMarineWasteLevelFieldUpdateOperationsInput = {
+    set?: $Enums.MarineWasteLevel
+  }
+
+  export type EnumTripReportStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TripReportStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutTripReportsAsGuideNestedInput = {
+    create?: XOR<UserCreateWithoutTripReportsAsGuideInput, UserUncheckedCreateWithoutTripReportsAsGuideInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTripReportsAsGuideInput
+    upsert?: UserUpsertWithoutTripReportsAsGuideInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTripReportsAsGuideInput, UserUpdateWithoutTripReportsAsGuideInput>, UserUncheckedUpdateWithoutTripReportsAsGuideInput>
+  }
+
+  export type TourismSiteUpdateOneRequiredWithoutTripReportsNestedInput = {
+    create?: XOR<TourismSiteCreateWithoutTripReportsInput, TourismSiteUncheckedCreateWithoutTripReportsInput>
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutTripReportsInput
+    upsert?: TourismSiteUpsertWithoutTripReportsInput
+    connect?: TourismSiteWhereUniqueInput
+    update?: XOR<XOR<TourismSiteUpdateToOneWithWhereWithoutTripReportsInput, TourismSiteUpdateWithoutTripReportsInput>, TourismSiteUncheckedUpdateWithoutTripReportsInput>
+  }
+
+  export type UserUpdateOneWithoutTripReportsReviewedNestedInput = {
+    create?: XOR<UserCreateWithoutTripReportsReviewedInput, UserUncheckedCreateWithoutTripReportsReviewedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTripReportsReviewedInput
+    upsert?: UserUpsertWithoutTripReportsReviewedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTripReportsReviewedInput, UserUpdateWithoutTripReportsReviewedInput>, UserUncheckedUpdateWithoutTripReportsReviewedInput>
+  }
+
+  export type TripReportPhotoUpdateManyWithoutTripReportNestedInput = {
+    create?: XOR<TripReportPhotoCreateWithoutTripReportInput, TripReportPhotoUncheckedCreateWithoutTripReportInput> | TripReportPhotoCreateWithoutTripReportInput[] | TripReportPhotoUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportPhotoCreateOrConnectWithoutTripReportInput | TripReportPhotoCreateOrConnectWithoutTripReportInput[]
+    upsert?: TripReportPhotoUpsertWithWhereUniqueWithoutTripReportInput | TripReportPhotoUpsertWithWhereUniqueWithoutTripReportInput[]
+    createMany?: TripReportPhotoCreateManyTripReportInputEnvelope
+    set?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    disconnect?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    delete?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    connect?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    update?: TripReportPhotoUpdateWithWhereUniqueWithoutTripReportInput | TripReportPhotoUpdateWithWhereUniqueWithoutTripReportInput[]
+    updateMany?: TripReportPhotoUpdateManyWithWhereWithoutTripReportInput | TripReportPhotoUpdateManyWithWhereWithoutTripReportInput[]
+    deleteMany?: TripReportPhotoScalarWhereInput | TripReportPhotoScalarWhereInput[]
+  }
+
+  export type TripReportReviewUpdateManyWithoutTripReportNestedInput = {
+    create?: XOR<TripReportReviewCreateWithoutTripReportInput, TripReportReviewUncheckedCreateWithoutTripReportInput> | TripReportReviewCreateWithoutTripReportInput[] | TripReportReviewUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutTripReportInput | TripReportReviewCreateOrConnectWithoutTripReportInput[]
+    upsert?: TripReportReviewUpsertWithWhereUniqueWithoutTripReportInput | TripReportReviewUpsertWithWhereUniqueWithoutTripReportInput[]
+    createMany?: TripReportReviewCreateManyTripReportInputEnvelope
+    set?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    disconnect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    delete?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    update?: TripReportReviewUpdateWithWhereUniqueWithoutTripReportInput | TripReportReviewUpdateWithWhereUniqueWithoutTripReportInput[]
+    updateMany?: TripReportReviewUpdateManyWithWhereWithoutTripReportInput | TripReportReviewUpdateManyWithWhereWithoutTripReportInput[]
+    deleteMany?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
+  }
+
+  export type TripReportPhotoUncheckedUpdateManyWithoutTripReportNestedInput = {
+    create?: XOR<TripReportPhotoCreateWithoutTripReportInput, TripReportPhotoUncheckedCreateWithoutTripReportInput> | TripReportPhotoCreateWithoutTripReportInput[] | TripReportPhotoUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportPhotoCreateOrConnectWithoutTripReportInput | TripReportPhotoCreateOrConnectWithoutTripReportInput[]
+    upsert?: TripReportPhotoUpsertWithWhereUniqueWithoutTripReportInput | TripReportPhotoUpsertWithWhereUniqueWithoutTripReportInput[]
+    createMany?: TripReportPhotoCreateManyTripReportInputEnvelope
+    set?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    disconnect?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    delete?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    connect?: TripReportPhotoWhereUniqueInput | TripReportPhotoWhereUniqueInput[]
+    update?: TripReportPhotoUpdateWithWhereUniqueWithoutTripReportInput | TripReportPhotoUpdateWithWhereUniqueWithoutTripReportInput[]
+    updateMany?: TripReportPhotoUpdateManyWithWhereWithoutTripReportInput | TripReportPhotoUpdateManyWithWhereWithoutTripReportInput[]
+    deleteMany?: TripReportPhotoScalarWhereInput | TripReportPhotoScalarWhereInput[]
+  }
+
+  export type TripReportReviewUncheckedUpdateManyWithoutTripReportNestedInput = {
+    create?: XOR<TripReportReviewCreateWithoutTripReportInput, TripReportReviewUncheckedCreateWithoutTripReportInput> | TripReportReviewCreateWithoutTripReportInput[] | TripReportReviewUncheckedCreateWithoutTripReportInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutTripReportInput | TripReportReviewCreateOrConnectWithoutTripReportInput[]
+    upsert?: TripReportReviewUpsertWithWhereUniqueWithoutTripReportInput | TripReportReviewUpsertWithWhereUniqueWithoutTripReportInput[]
+    createMany?: TripReportReviewCreateManyTripReportInputEnvelope
+    set?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    disconnect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    delete?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    update?: TripReportReviewUpdateWithWhereUniqueWithoutTripReportInput | TripReportReviewUpdateWithWhereUniqueWithoutTripReportInput[]
+    updateMany?: TripReportReviewUpdateManyWithWhereWithoutTripReportInput | TripReportReviewUpdateManyWithWhereWithoutTripReportInput[]
+    deleteMany?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
+  }
+
+  export type TripReportCreateNestedOneWithoutPhotosInput = {
+    create?: XOR<TripReportCreateWithoutPhotosInput, TripReportUncheckedCreateWithoutPhotosInput>
+    connectOrCreate?: TripReportCreateOrConnectWithoutPhotosInput
+    connect?: TripReportWhereUniqueInput
+  }
+
+  export type TripReportUpdateOneRequiredWithoutPhotosNestedInput = {
+    create?: XOR<TripReportCreateWithoutPhotosInput, TripReportUncheckedCreateWithoutPhotosInput>
+    connectOrCreate?: TripReportCreateOrConnectWithoutPhotosInput
+    upsert?: TripReportUpsertWithoutPhotosInput
+    connect?: TripReportWhereUniqueInput
+    update?: XOR<XOR<TripReportUpdateToOneWithWhereWithoutPhotosInput, TripReportUpdateWithoutPhotosInput>, TripReportUncheckedUpdateWithoutPhotosInput>
+  }
+
+  export type TripReportCreateNestedOneWithoutReviewsInput = {
+    create?: XOR<TripReportCreateWithoutReviewsInput, TripReportUncheckedCreateWithoutReviewsInput>
+    connectOrCreate?: TripReportCreateOrConnectWithoutReviewsInput
+    connect?: TripReportWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutTripReportReviewHistoryInput = {
+    create?: XOR<UserCreateWithoutTripReportReviewHistoryInput, UserUncheckedCreateWithoutTripReportReviewHistoryInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTripReportReviewHistoryInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type TripReportUpdateOneRequiredWithoutReviewsNestedInput = {
+    create?: XOR<TripReportCreateWithoutReviewsInput, TripReportUncheckedCreateWithoutReviewsInput>
+    connectOrCreate?: TripReportCreateOrConnectWithoutReviewsInput
+    upsert?: TripReportUpsertWithoutReviewsInput
+    connect?: TripReportWhereUniqueInput
+    update?: XOR<XOR<TripReportUpdateToOneWithWhereWithoutReviewsInput, TripReportUpdateWithoutReviewsInput>, TripReportUncheckedUpdateWithoutReviewsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutTripReportReviewHistoryNestedInput = {
+    create?: XOR<UserCreateWithoutTripReportReviewHistoryInput, UserUncheckedCreateWithoutTripReportReviewHistoryInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTripReportReviewHistoryInput
+    upsert?: UserUpsertWithoutTripReportReviewHistoryInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTripReportReviewHistoryInput, UserUpdateWithoutTripReportReviewHistoryInput>, UserUncheckedUpdateWithoutTripReportReviewHistoryInput>
+  }
+
   export type LocationCreateNestedOneWithoutTourismSitesInput = {
     create?: XOR<LocationCreateWithoutTourismSitesInput, LocationUncheckedCreateWithoutTourismSitesInput>
     connectOrCreate?: LocationCreateOrConnectWithoutTourismSitesInput
     connect?: LocationWhereUniqueInput
+  }
+
+  export type TripReportCreateNestedManyWithoutDestinationInput = {
+    create?: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput> | TripReportCreateWithoutDestinationInput[] | TripReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutDestinationInput | TripReportCreateOrConnectWithoutDestinationInput[]
+    createMany?: TripReportCreateManyDestinationInputEnvelope
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+  }
+
+  export type TripReportUncheckedCreateNestedManyWithoutDestinationInput = {
+    create?: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput> | TripReportCreateWithoutDestinationInput[] | TripReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutDestinationInput | TripReportCreateOrConnectWithoutDestinationInput[]
+    createMany?: TripReportCreateManyDestinationInputEnvelope
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
   }
 
   export type EnumTourismStatusFieldUpdateOperationsInput = {
@@ -12802,6 +18030,34 @@ export namespace Prisma {
     upsert?: LocationUpsertWithoutTourismSitesInput
     connect?: LocationWhereUniqueInput
     update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutTourismSitesInput, LocationUpdateWithoutTourismSitesInput>, LocationUncheckedUpdateWithoutTourismSitesInput>
+  }
+
+  export type TripReportUpdateManyWithoutDestinationNestedInput = {
+    create?: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput> | TripReportCreateWithoutDestinationInput[] | TripReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutDestinationInput | TripReportCreateOrConnectWithoutDestinationInput[]
+    upsert?: TripReportUpsertWithWhereUniqueWithoutDestinationInput | TripReportUpsertWithWhereUniqueWithoutDestinationInput[]
+    createMany?: TripReportCreateManyDestinationInputEnvelope
+    set?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    disconnect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    delete?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    update?: TripReportUpdateWithWhereUniqueWithoutDestinationInput | TripReportUpdateWithWhereUniqueWithoutDestinationInput[]
+    updateMany?: TripReportUpdateManyWithWhereWithoutDestinationInput | TripReportUpdateManyWithWhereWithoutDestinationInput[]
+    deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+  }
+
+  export type TripReportUncheckedUpdateManyWithoutDestinationNestedInput = {
+    create?: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput> | TripReportCreateWithoutDestinationInput[] | TripReportUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutDestinationInput | TripReportCreateOrConnectWithoutDestinationInput[]
+    upsert?: TripReportUpsertWithWhereUniqueWithoutDestinationInput | TripReportUpsertWithWhereUniqueWithoutDestinationInput[]
+    createMany?: TripReportCreateManyDestinationInputEnvelope
+    set?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    disconnect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    delete?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    update?: TripReportUpdateWithWhereUniqueWithoutDestinationInput | TripReportUpdateWithWhereUniqueWithoutDestinationInput[]
+    updateMany?: TripReportUpdateManyWithWhereWithoutDestinationInput | TripReportUpdateManyWithWhereWithoutDestinationInput[]
+    deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutCreatedUsersInput = {
@@ -12830,6 +18086,27 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
   }
 
+  export type TripReportCreateNestedManyWithoutGuideInput = {
+    create?: XOR<TripReportCreateWithoutGuideInput, TripReportUncheckedCreateWithoutGuideInput> | TripReportCreateWithoutGuideInput[] | TripReportUncheckedCreateWithoutGuideInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutGuideInput | TripReportCreateOrConnectWithoutGuideInput[]
+    createMany?: TripReportCreateManyGuideInputEnvelope
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+  }
+
+  export type TripReportCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<TripReportCreateWithoutReviewerInput, TripReportUncheckedCreateWithoutReviewerInput> | TripReportCreateWithoutReviewerInput[] | TripReportUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutReviewerInput | TripReportCreateOrConnectWithoutReviewerInput[]
+    createMany?: TripReportCreateManyReviewerInputEnvelope
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+  }
+
+  export type TripReportReviewCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<TripReportReviewCreateWithoutReviewerInput, TripReportReviewUncheckedCreateWithoutReviewerInput> | TripReportReviewCreateWithoutReviewerInput[] | TripReportReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutReviewerInput | TripReportReviewCreateOrConnectWithoutReviewerInput[]
+    createMany?: TripReportReviewCreateManyReviewerInputEnvelope
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutCreatorInput = {
     create?: XOR<UserCreateWithoutCreatorInput, UserUncheckedCreateWithoutCreatorInput> | UserCreateWithoutCreatorInput[] | UserUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCreatorInput | UserCreateOrConnectWithoutCreatorInput[]
@@ -12842,6 +18119,27 @@ export namespace Prisma {
     connectOrCreate?: UserCreateOrConnectWithoutUpdaterInput | UserCreateOrConnectWithoutUpdaterInput[]
     createMany?: UserCreateManyUpdaterInputEnvelope
     connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type TripReportUncheckedCreateNestedManyWithoutGuideInput = {
+    create?: XOR<TripReportCreateWithoutGuideInput, TripReportUncheckedCreateWithoutGuideInput> | TripReportCreateWithoutGuideInput[] | TripReportUncheckedCreateWithoutGuideInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutGuideInput | TripReportCreateOrConnectWithoutGuideInput[]
+    createMany?: TripReportCreateManyGuideInputEnvelope
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+  }
+
+  export type TripReportUncheckedCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<TripReportCreateWithoutReviewerInput, TripReportUncheckedCreateWithoutReviewerInput> | TripReportCreateWithoutReviewerInput[] | TripReportUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutReviewerInput | TripReportCreateOrConnectWithoutReviewerInput[]
+    createMany?: TripReportCreateManyReviewerInputEnvelope
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+  }
+
+  export type TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<TripReportReviewCreateWithoutReviewerInput, TripReportReviewUncheckedCreateWithoutReviewerInput> | TripReportReviewCreateWithoutReviewerInput[] | TripReportReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutReviewerInput | TripReportReviewCreateOrConnectWithoutReviewerInput[]
+    createMany?: TripReportReviewCreateManyReviewerInputEnvelope
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
   }
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -12900,6 +18198,48 @@ export namespace Prisma {
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
   }
 
+  export type TripReportUpdateManyWithoutGuideNestedInput = {
+    create?: XOR<TripReportCreateWithoutGuideInput, TripReportUncheckedCreateWithoutGuideInput> | TripReportCreateWithoutGuideInput[] | TripReportUncheckedCreateWithoutGuideInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutGuideInput | TripReportCreateOrConnectWithoutGuideInput[]
+    upsert?: TripReportUpsertWithWhereUniqueWithoutGuideInput | TripReportUpsertWithWhereUniqueWithoutGuideInput[]
+    createMany?: TripReportCreateManyGuideInputEnvelope
+    set?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    disconnect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    delete?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    update?: TripReportUpdateWithWhereUniqueWithoutGuideInput | TripReportUpdateWithWhereUniqueWithoutGuideInput[]
+    updateMany?: TripReportUpdateManyWithWhereWithoutGuideInput | TripReportUpdateManyWithWhereWithoutGuideInput[]
+    deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+  }
+
+  export type TripReportUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<TripReportCreateWithoutReviewerInput, TripReportUncheckedCreateWithoutReviewerInput> | TripReportCreateWithoutReviewerInput[] | TripReportUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutReviewerInput | TripReportCreateOrConnectWithoutReviewerInput[]
+    upsert?: TripReportUpsertWithWhereUniqueWithoutReviewerInput | TripReportUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: TripReportCreateManyReviewerInputEnvelope
+    set?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    disconnect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    delete?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    update?: TripReportUpdateWithWhereUniqueWithoutReviewerInput | TripReportUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: TripReportUpdateManyWithWhereWithoutReviewerInput | TripReportUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+  }
+
+  export type TripReportReviewUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<TripReportReviewCreateWithoutReviewerInput, TripReportReviewUncheckedCreateWithoutReviewerInput> | TripReportReviewCreateWithoutReviewerInput[] | TripReportReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutReviewerInput | TripReportReviewCreateOrConnectWithoutReviewerInput[]
+    upsert?: TripReportReviewUpsertWithWhereUniqueWithoutReviewerInput | TripReportReviewUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: TripReportReviewCreateManyReviewerInputEnvelope
+    set?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    disconnect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    delete?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    update?: TripReportReviewUpdateWithWhereUniqueWithoutReviewerInput | TripReportReviewUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: TripReportReviewUpdateManyWithWhereWithoutReviewerInput | TripReportReviewUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutCreatorNestedInput = {
     create?: XOR<UserCreateWithoutCreatorInput, UserUncheckedCreateWithoutCreatorInput> | UserCreateWithoutCreatorInput[] | UserUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCreatorInput | UserCreateOrConnectWithoutCreatorInput[]
@@ -12926,6 +18266,48 @@ export namespace Prisma {
     update?: UserUpdateWithWhereUniqueWithoutUpdaterInput | UserUpdateWithWhereUniqueWithoutUpdaterInput[]
     updateMany?: UserUpdateManyWithWhereWithoutUpdaterInput | UserUpdateManyWithWhereWithoutUpdaterInput[]
     deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type TripReportUncheckedUpdateManyWithoutGuideNestedInput = {
+    create?: XOR<TripReportCreateWithoutGuideInput, TripReportUncheckedCreateWithoutGuideInput> | TripReportCreateWithoutGuideInput[] | TripReportUncheckedCreateWithoutGuideInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutGuideInput | TripReportCreateOrConnectWithoutGuideInput[]
+    upsert?: TripReportUpsertWithWhereUniqueWithoutGuideInput | TripReportUpsertWithWhereUniqueWithoutGuideInput[]
+    createMany?: TripReportCreateManyGuideInputEnvelope
+    set?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    disconnect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    delete?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    update?: TripReportUpdateWithWhereUniqueWithoutGuideInput | TripReportUpdateWithWhereUniqueWithoutGuideInput[]
+    updateMany?: TripReportUpdateManyWithWhereWithoutGuideInput | TripReportUpdateManyWithWhereWithoutGuideInput[]
+    deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+  }
+
+  export type TripReportUncheckedUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<TripReportCreateWithoutReviewerInput, TripReportUncheckedCreateWithoutReviewerInput> | TripReportCreateWithoutReviewerInput[] | TripReportUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportCreateOrConnectWithoutReviewerInput | TripReportCreateOrConnectWithoutReviewerInput[]
+    upsert?: TripReportUpsertWithWhereUniqueWithoutReviewerInput | TripReportUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: TripReportCreateManyReviewerInputEnvelope
+    set?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    disconnect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    delete?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+    update?: TripReportUpdateWithWhereUniqueWithoutReviewerInput | TripReportUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: TripReportUpdateManyWithWhereWithoutReviewerInput | TripReportUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+  }
+
+  export type TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<TripReportReviewCreateWithoutReviewerInput, TripReportReviewUncheckedCreateWithoutReviewerInput> | TripReportReviewCreateWithoutReviewerInput[] | TripReportReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: TripReportReviewCreateOrConnectWithoutReviewerInput | TripReportReviewCreateOrConnectWithoutReviewerInput[]
+    upsert?: TripReportReviewUpsertWithWhereUniqueWithoutReviewerInput | TripReportReviewUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: TripReportReviewCreateManyReviewerInputEnvelope
+    set?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    disconnect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    delete?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    connect?: TripReportReviewWhereUniqueInput | TripReportReviewWhereUniqueInput[]
+    update?: TripReportReviewUpdateWithWhereUniqueWithoutReviewerInput | TripReportReviewUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: TripReportReviewUpdateManyWithWhereWithoutReviewerInput | TripReportReviewUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -13212,6 +18594,91 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumWeatherConditionFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherCondition | EnumWeatherConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherConditionFilter<$PrismaModel> | $Enums.WeatherCondition
+  }
+
+  export type NestedEnumCoralConditionFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoralCondition | EnumCoralConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoralConditionFilter<$PrismaModel> | $Enums.CoralCondition
+  }
+
+  export type NestedEnumWaterConditionFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterCondition | EnumWaterConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterConditionFilter<$PrismaModel> | $Enums.WaterCondition
+  }
+
+  export type NestedEnumMarineWasteLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarineWasteLevel | EnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarineWasteLevelFilter<$PrismaModel> | $Enums.MarineWasteLevel
+  }
+
+  export type NestedEnumTripReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TripReportStatus | EnumTripReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTripReportStatusFilter<$PrismaModel> | $Enums.TripReportStatus
+  }
+
+  export type NestedEnumWeatherConditionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WeatherCondition | EnumWeatherConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WeatherCondition[] | ListEnumWeatherConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWeatherConditionWithAggregatesFilter<$PrismaModel> | $Enums.WeatherCondition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWeatherConditionFilter<$PrismaModel>
+    _max?: NestedEnumWeatherConditionFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCoralConditionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CoralCondition | EnumCoralConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CoralCondition[] | ListEnumCoralConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCoralConditionWithAggregatesFilter<$PrismaModel> | $Enums.CoralCondition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCoralConditionFilter<$PrismaModel>
+    _max?: NestedEnumCoralConditionFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWaterConditionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterCondition | EnumWaterConditionFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterCondition[] | ListEnumWaterConditionFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterConditionWithAggregatesFilter<$PrismaModel> | $Enums.WaterCondition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterConditionFilter<$PrismaModel>
+    _max?: NestedEnumWaterConditionFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMarineWasteLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MarineWasteLevel | EnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MarineWasteLevel[] | ListEnumMarineWasteLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumMarineWasteLevelWithAggregatesFilter<$PrismaModel> | $Enums.MarineWasteLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMarineWasteLevelFilter<$PrismaModel>
+    _max?: NestedEnumMarineWasteLevelFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTripReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TripReportStatus | EnumTripReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TripReportStatus[] | ListEnumTripReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTripReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.TripReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTripReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumTripReportStatusFilter<$PrismaModel>
+  }
+
   export type NestedEnumTourismStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.TourismStatus | EnumTourismStatusFieldRefInput<$PrismaModel>
     in?: $Enums.TourismStatus[] | ListEnumTourismStatusFieldRefInput<$PrismaModel>
@@ -13350,6 +18817,7 @@ export namespace Prisma {
     closingTime?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tripReports?: TripReportCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUncheckedCreateWithoutLocationInput = {
@@ -13366,6 +18834,7 @@ export namespace Prisma {
     closingTime?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteCreateOrConnectWithoutLocationInput = {
@@ -13677,6 +19146,719 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UserCreateWithoutTripReportsAsGuideInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UserCreateNestedManyWithoutCreatorInput
+    updater?: UserCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserUncheckedCreateWithoutTripReportsAsGuideInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: string | null
+    updatedBy?: string | null
+    createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
+    updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserCreateOrConnectWithoutTripReportsAsGuideInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTripReportsAsGuideInput, UserUncheckedCreateWithoutTripReportsAsGuideInput>
+  }
+
+  export type TourismSiteCreateWithoutTripReportsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutTourismSitesInput
+  }
+
+  export type TourismSiteUncheckedCreateWithoutTripReportsInput = {
+    id?: string
+    locationId: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TourismSiteCreateOrConnectWithoutTripReportsInput = {
+    where: TourismSiteWhereUniqueInput
+    create: XOR<TourismSiteCreateWithoutTripReportsInput, TourismSiteUncheckedCreateWithoutTripReportsInput>
+  }
+
+  export type UserCreateWithoutTripReportsReviewedInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UserCreateNestedManyWithoutCreatorInput
+    updater?: UserCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserUncheckedCreateWithoutTripReportsReviewedInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: string | null
+    updatedBy?: string | null
+    createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
+    updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserCreateOrConnectWithoutTripReportsReviewedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTripReportsReviewedInput, UserUncheckedCreateWithoutTripReportsReviewedInput>
+  }
+
+  export type TripReportPhotoCreateWithoutTripReportInput = {
+    id?: string
+    photoUrl: string
+    caption?: string | null
+    createdAt?: Date | string
+  }
+
+  export type TripReportPhotoUncheckedCreateWithoutTripReportInput = {
+    id?: string
+    photoUrl: string
+    caption?: string | null
+    createdAt?: Date | string
+  }
+
+  export type TripReportPhotoCreateOrConnectWithoutTripReportInput = {
+    where: TripReportPhotoWhereUniqueInput
+    create: XOR<TripReportPhotoCreateWithoutTripReportInput, TripReportPhotoUncheckedCreateWithoutTripReportInput>
+  }
+
+  export type TripReportPhotoCreateManyTripReportInputEnvelope = {
+    data: TripReportPhotoCreateManyTripReportInput | TripReportPhotoCreateManyTripReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TripReportReviewCreateWithoutTripReportInput = {
+    id?: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+    reviewer: UserCreateNestedOneWithoutTripReportReviewHistoryInput
+  }
+
+  export type TripReportReviewUncheckedCreateWithoutTripReportInput = {
+    id?: string
+    reviewerId: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+  }
+
+  export type TripReportReviewCreateOrConnectWithoutTripReportInput = {
+    where: TripReportReviewWhereUniqueInput
+    create: XOR<TripReportReviewCreateWithoutTripReportInput, TripReportReviewUncheckedCreateWithoutTripReportInput>
+  }
+
+  export type TripReportReviewCreateManyTripReportInputEnvelope = {
+    data: TripReportReviewCreateManyTripReportInput | TripReportReviewCreateManyTripReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutTripReportsAsGuideInput = {
+    update: XOR<UserUpdateWithoutTripReportsAsGuideInput, UserUncheckedUpdateWithoutTripReportsAsGuideInput>
+    create: XOR<UserCreateWithoutTripReportsAsGuideInput, UserUncheckedCreateWithoutTripReportsAsGuideInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutTripReportsAsGuideInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutTripReportsAsGuideInput, UserUncheckedUpdateWithoutTripReportsAsGuideInput>
+  }
+
+  export type UserUpdateWithoutTripReportsAsGuideInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UserUpdateManyWithoutCreatorNestedInput
+    updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTripReportsAsGuideInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
+    updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  }
+
+  export type TourismSiteUpsertWithoutTripReportsInput = {
+    update: XOR<TourismSiteUpdateWithoutTripReportsInput, TourismSiteUncheckedUpdateWithoutTripReportsInput>
+    create: XOR<TourismSiteCreateWithoutTripReportsInput, TourismSiteUncheckedCreateWithoutTripReportsInput>
+    where?: TourismSiteWhereInput
+  }
+
+  export type TourismSiteUpdateToOneWithWhereWithoutTripReportsInput = {
+    where?: TourismSiteWhereInput
+    data: XOR<TourismSiteUpdateWithoutTripReportsInput, TourismSiteUncheckedUpdateWithoutTripReportsInput>
+  }
+
+  export type TourismSiteUpdateWithoutTripReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
+  }
+
+  export type TourismSiteUncheckedUpdateWithoutTripReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    locationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutTripReportsReviewedInput = {
+    update: XOR<UserUpdateWithoutTripReportsReviewedInput, UserUncheckedUpdateWithoutTripReportsReviewedInput>
+    create: XOR<UserCreateWithoutTripReportsReviewedInput, UserUncheckedCreateWithoutTripReportsReviewedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutTripReportsReviewedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutTripReportsReviewedInput, UserUncheckedUpdateWithoutTripReportsReviewedInput>
+  }
+
+  export type UserUpdateWithoutTripReportsReviewedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UserUpdateManyWithoutCreatorNestedInput
+    updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTripReportsReviewedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
+    updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  }
+
+  export type TripReportPhotoUpsertWithWhereUniqueWithoutTripReportInput = {
+    where: TripReportPhotoWhereUniqueInput
+    update: XOR<TripReportPhotoUpdateWithoutTripReportInput, TripReportPhotoUncheckedUpdateWithoutTripReportInput>
+    create: XOR<TripReportPhotoCreateWithoutTripReportInput, TripReportPhotoUncheckedCreateWithoutTripReportInput>
+  }
+
+  export type TripReportPhotoUpdateWithWhereUniqueWithoutTripReportInput = {
+    where: TripReportPhotoWhereUniqueInput
+    data: XOR<TripReportPhotoUpdateWithoutTripReportInput, TripReportPhotoUncheckedUpdateWithoutTripReportInput>
+  }
+
+  export type TripReportPhotoUpdateManyWithWhereWithoutTripReportInput = {
+    where: TripReportPhotoScalarWhereInput
+    data: XOR<TripReportPhotoUpdateManyMutationInput, TripReportPhotoUncheckedUpdateManyWithoutTripReportInput>
+  }
+
+  export type TripReportPhotoScalarWhereInput = {
+    AND?: TripReportPhotoScalarWhereInput | TripReportPhotoScalarWhereInput[]
+    OR?: TripReportPhotoScalarWhereInput[]
+    NOT?: TripReportPhotoScalarWhereInput | TripReportPhotoScalarWhereInput[]
+    id?: UuidFilter<"TripReportPhoto"> | string
+    tripReportId?: UuidFilter<"TripReportPhoto"> | string
+    photoUrl?: StringFilter<"TripReportPhoto"> | string
+    caption?: StringNullableFilter<"TripReportPhoto"> | string | null
+    createdAt?: DateTimeFilter<"TripReportPhoto"> | Date | string
+  }
+
+  export type TripReportReviewUpsertWithWhereUniqueWithoutTripReportInput = {
+    where: TripReportReviewWhereUniqueInput
+    update: XOR<TripReportReviewUpdateWithoutTripReportInput, TripReportReviewUncheckedUpdateWithoutTripReportInput>
+    create: XOR<TripReportReviewCreateWithoutTripReportInput, TripReportReviewUncheckedCreateWithoutTripReportInput>
+  }
+
+  export type TripReportReviewUpdateWithWhereUniqueWithoutTripReportInput = {
+    where: TripReportReviewWhereUniqueInput
+    data: XOR<TripReportReviewUpdateWithoutTripReportInput, TripReportReviewUncheckedUpdateWithoutTripReportInput>
+  }
+
+  export type TripReportReviewUpdateManyWithWhereWithoutTripReportInput = {
+    where: TripReportReviewScalarWhereInput
+    data: XOR<TripReportReviewUpdateManyMutationInput, TripReportReviewUncheckedUpdateManyWithoutTripReportInput>
+  }
+
+  export type TripReportReviewScalarWhereInput = {
+    AND?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
+    OR?: TripReportReviewScalarWhereInput[]
+    NOT?: TripReportReviewScalarWhereInput | TripReportReviewScalarWhereInput[]
+    id?: UuidFilter<"TripReportReview"> | string
+    tripReportId?: UuidFilter<"TripReportReview"> | string
+    reviewerId?: StringFilter<"TripReportReview"> | string
+    status?: EnumTripReportStatusFilter<"TripReportReview"> | $Enums.TripReportStatus
+    notes?: StringNullableFilter<"TripReportReview"> | string | null
+    reviewedAt?: DateTimeFilter<"TripReportReview"> | Date | string
+  }
+
+  export type TripReportCreateWithoutPhotosInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    guide: UserCreateNestedOneWithoutTripReportsAsGuideInput
+    destination: TourismSiteCreateNestedOneWithoutTripReportsInput
+    reviewer?: UserCreateNestedOneWithoutTripReportsReviewedInput
+    reviews?: TripReportReviewCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportUncheckedCreateWithoutPhotosInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reviews?: TripReportReviewUncheckedCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportCreateOrConnectWithoutPhotosInput = {
+    where: TripReportWhereUniqueInput
+    create: XOR<TripReportCreateWithoutPhotosInput, TripReportUncheckedCreateWithoutPhotosInput>
+  }
+
+  export type TripReportUpsertWithoutPhotosInput = {
+    update: XOR<TripReportUpdateWithoutPhotosInput, TripReportUncheckedUpdateWithoutPhotosInput>
+    create: XOR<TripReportCreateWithoutPhotosInput, TripReportUncheckedCreateWithoutPhotosInput>
+    where?: TripReportWhereInput
+  }
+
+  export type TripReportUpdateToOneWithWhereWithoutPhotosInput = {
+    where?: TripReportWhereInput
+    data: XOR<TripReportUpdateWithoutPhotosInput, TripReportUncheckedUpdateWithoutPhotosInput>
+  }
+
+  export type TripReportUpdateWithoutPhotosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    guide?: UserUpdateOneRequiredWithoutTripReportsAsGuideNestedInput
+    destination?: TourismSiteUpdateOneRequiredWithoutTripReportsNestedInput
+    reviewer?: UserUpdateOneWithoutTripReportsReviewedNestedInput
+    reviews?: TripReportReviewUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateWithoutPhotosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviews?: TripReportReviewUncheckedUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportCreateWithoutReviewsInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    guide: UserCreateNestedOneWithoutTripReportsAsGuideInput
+    destination: TourismSiteCreateNestedOneWithoutTripReportsInput
+    reviewer?: UserCreateNestedOneWithoutTripReportsReviewedInput
+    photos?: TripReportPhotoCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportUncheckedCreateWithoutReviewsInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    photos?: TripReportPhotoUncheckedCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportCreateOrConnectWithoutReviewsInput = {
+    where: TripReportWhereUniqueInput
+    create: XOR<TripReportCreateWithoutReviewsInput, TripReportUncheckedCreateWithoutReviewsInput>
+  }
+
+  export type UserCreateWithoutTripReportReviewHistoryInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UserCreateNestedManyWithoutCreatorInput
+    updater?: UserCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserUncheckedCreateWithoutTripReportReviewHistoryInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: string | null
+    updatedBy?: string | null
+    createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
+    updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+  }
+
+  export type UserCreateOrConnectWithoutTripReportReviewHistoryInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTripReportReviewHistoryInput, UserUncheckedCreateWithoutTripReportReviewHistoryInput>
+  }
+
+  export type TripReportUpsertWithoutReviewsInput = {
+    update: XOR<TripReportUpdateWithoutReviewsInput, TripReportUncheckedUpdateWithoutReviewsInput>
+    create: XOR<TripReportCreateWithoutReviewsInput, TripReportUncheckedCreateWithoutReviewsInput>
+    where?: TripReportWhereInput
+  }
+
+  export type TripReportUpdateToOneWithWhereWithoutReviewsInput = {
+    where?: TripReportWhereInput
+    data: XOR<TripReportUpdateWithoutReviewsInput, TripReportUncheckedUpdateWithoutReviewsInput>
+  }
+
+  export type TripReportUpdateWithoutReviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    guide?: UserUpdateOneRequiredWithoutTripReportsAsGuideNestedInput
+    destination?: TourismSiteUpdateOneRequiredWithoutTripReportsNestedInput
+    reviewer?: UserUpdateOneWithoutTripReportsReviewedNestedInput
+    photos?: TripReportPhotoUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateWithoutReviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    photos?: TripReportPhotoUncheckedUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type UserUpsertWithoutTripReportReviewHistoryInput = {
+    update: XOR<UserUpdateWithoutTripReportReviewHistoryInput, UserUncheckedUpdateWithoutTripReportReviewHistoryInput>
+    create: XOR<UserCreateWithoutTripReportReviewHistoryInput, UserUncheckedCreateWithoutTripReportReviewHistoryInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutTripReportReviewHistoryInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutTripReportReviewHistoryInput, UserUncheckedUpdateWithoutTripReportReviewHistoryInput>
+  }
+
+  export type UserUpdateWithoutTripReportReviewHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UserUpdateManyWithoutCreatorNestedInput
+    updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTripReportReviewHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
+    updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+  }
+
   export type LocationCreateWithoutTourismSitesInput = {
     id?: string
     address?: string | null
@@ -13704,6 +19886,64 @@ export namespace Prisma {
   export type LocationCreateOrConnectWithoutTourismSitesInput = {
     where: LocationWhereUniqueInput
     create: XOR<LocationCreateWithoutTourismSitesInput, LocationUncheckedCreateWithoutTourismSitesInput>
+  }
+
+  export type TripReportCreateWithoutDestinationInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    guide: UserCreateNestedOneWithoutTripReportsAsGuideInput
+    reviewer?: UserCreateNestedOneWithoutTripReportsReviewedInput
+    photos?: TripReportPhotoCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportUncheckedCreateWithoutDestinationInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    photos?: TripReportPhotoUncheckedCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewUncheckedCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportCreateOrConnectWithoutDestinationInput = {
+    where: TripReportWhereUniqueInput
+    create: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput>
+  }
+
+  export type TripReportCreateManyDestinationInputEnvelope = {
+    data: TripReportCreateManyDestinationInput | TripReportCreateManyDestinationInput[]
+    skipDuplicates?: boolean
   }
 
   export type LocationUpsertWithoutTourismSitesInput = {
@@ -13741,6 +19981,48 @@ export namespace Prisma {
     weatherLogs?: WeatherLogUncheckedUpdateManyWithoutLocationNestedInput
   }
 
+  export type TripReportUpsertWithWhereUniqueWithoutDestinationInput = {
+    where: TripReportWhereUniqueInput
+    update: XOR<TripReportUpdateWithoutDestinationInput, TripReportUncheckedUpdateWithoutDestinationInput>
+    create: XOR<TripReportCreateWithoutDestinationInput, TripReportUncheckedCreateWithoutDestinationInput>
+  }
+
+  export type TripReportUpdateWithWhereUniqueWithoutDestinationInput = {
+    where: TripReportWhereUniqueInput
+    data: XOR<TripReportUpdateWithoutDestinationInput, TripReportUncheckedUpdateWithoutDestinationInput>
+  }
+
+  export type TripReportUpdateManyWithWhereWithoutDestinationInput = {
+    where: TripReportScalarWhereInput
+    data: XOR<TripReportUpdateManyMutationInput, TripReportUncheckedUpdateManyWithoutDestinationInput>
+  }
+
+  export type TripReportScalarWhereInput = {
+    AND?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+    OR?: TripReportScalarWhereInput[]
+    NOT?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+    id?: UuidFilter<"TripReport"> | string
+    reportCode?: StringFilter<"TripReport"> | string
+    tripId?: StringNullableFilter<"TripReport"> | string | null
+    guideId?: StringFilter<"TripReport"> | string
+    destinationId?: UuidFilter<"TripReport"> | string
+    visitDate?: DateTimeFilter<"TripReport"> | Date | string
+    visitorCount?: IntFilter<"TripReport"> | number
+    weatherCondition?: EnumWeatherConditionFilter<"TripReport"> | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFilter<"TripReport"> | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFilter<"TripReport"> | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFilter<"TripReport"> | $Enums.MarineWasteLevel
+    actionTaken?: StringNullableFilter<"TripReport"> | string | null
+    observationNotes?: StringNullableFilter<"TripReport"> | string | null
+    status?: EnumTripReportStatusFilter<"TripReport"> | $Enums.TripReportStatus
+    submittedAt?: DateTimeFilter<"TripReport"> | Date | string
+    reviewedAt?: DateTimeNullableFilter<"TripReport"> | Date | string | null
+    reviewerId?: StringNullableFilter<"TripReport"> | string | null
+    reviewNotes?: StringNullableFilter<"TripReport"> | string | null
+    createdAt?: DateTimeFilter<"TripReport"> | Date | string
+    updatedAt?: DateTimeFilter<"TripReport"> | Date | string
+  }
+
   export type UserCreateWithoutCreatedUsersInput = {
     id?: string
     role?: $Enums.UserRole
@@ -13757,6 +20039,9 @@ export namespace Prisma {
     creator?: UserCreateNestedOneWithoutCreatedUsersInput
     updater?: UserCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
   }
 
   export type UserUncheckedCreateWithoutCreatedUsersInput = {
@@ -13775,6 +20060,9 @@ export namespace Prisma {
     createdBy?: string | null
     updatedBy?: string | null
     updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
   }
 
   export type UserCreateOrConnectWithoutCreatedUsersInput = {
@@ -13798,6 +20086,9 @@ export namespace Prisma {
     createdUsers?: UserCreateNestedManyWithoutCreatorInput
     updater?: UserCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
   }
 
   export type UserUncheckedCreateWithoutCreatorInput = {
@@ -13816,6 +20107,9 @@ export namespace Prisma {
     updatedBy?: string | null
     createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
     updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
   }
 
   export type UserCreateOrConnectWithoutCreatorInput = {
@@ -13844,6 +20138,9 @@ export namespace Prisma {
     creator?: UserCreateNestedOneWithoutCreatedUsersInput
     createdUsers?: UserCreateNestedManyWithoutCreatorInput
     updater?: UserCreateNestedOneWithoutUpdatedUsersInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
   }
 
   export type UserUncheckedCreateWithoutUpdatedUsersInput = {
@@ -13862,6 +20159,9 @@ export namespace Prisma {
     createdBy?: string | null
     updatedBy?: string | null
     createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
   }
 
   export type UserCreateOrConnectWithoutUpdatedUsersInput = {
@@ -13885,6 +20185,9 @@ export namespace Prisma {
     creator?: UserCreateNestedOneWithoutCreatedUsersInput
     createdUsers?: UserCreateNestedManyWithoutCreatorInput
     updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
   }
 
   export type UserUncheckedCreateWithoutUpdaterInput = {
@@ -13903,6 +20206,9 @@ export namespace Prisma {
     createdBy?: string | null
     createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
     updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
   }
 
   export type UserCreateOrConnectWithoutUpdaterInput = {
@@ -13912,6 +20218,148 @@ export namespace Prisma {
 
   export type UserCreateManyUpdaterInputEnvelope = {
     data: UserCreateManyUpdaterInput | UserCreateManyUpdaterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TripReportCreateWithoutGuideInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination: TourismSiteCreateNestedOneWithoutTripReportsInput
+    reviewer?: UserCreateNestedOneWithoutTripReportsReviewedInput
+    photos?: TripReportPhotoCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportUncheckedCreateWithoutGuideInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    photos?: TripReportPhotoUncheckedCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewUncheckedCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportCreateOrConnectWithoutGuideInput = {
+    where: TripReportWhereUniqueInput
+    create: XOR<TripReportCreateWithoutGuideInput, TripReportUncheckedCreateWithoutGuideInput>
+  }
+
+  export type TripReportCreateManyGuideInputEnvelope = {
+    data: TripReportCreateManyGuideInput | TripReportCreateManyGuideInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TripReportCreateWithoutReviewerInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    guide: UserCreateNestedOneWithoutTripReportsAsGuideInput
+    destination: TourismSiteCreateNestedOneWithoutTripReportsInput
+    photos?: TripReportPhotoCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportUncheckedCreateWithoutReviewerInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    photos?: TripReportPhotoUncheckedCreateNestedManyWithoutTripReportInput
+    reviews?: TripReportReviewUncheckedCreateNestedManyWithoutTripReportInput
+  }
+
+  export type TripReportCreateOrConnectWithoutReviewerInput = {
+    where: TripReportWhereUniqueInput
+    create: XOR<TripReportCreateWithoutReviewerInput, TripReportUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type TripReportCreateManyReviewerInputEnvelope = {
+    data: TripReportCreateManyReviewerInput | TripReportCreateManyReviewerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TripReportReviewCreateWithoutReviewerInput = {
+    id?: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+    tripReport: TripReportCreateNestedOneWithoutReviewsInput
+  }
+
+  export type TripReportReviewUncheckedCreateWithoutReviewerInput = {
+    id?: string
+    tripReportId: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+  }
+
+  export type TripReportReviewCreateOrConnectWithoutReviewerInput = {
+    where: TripReportReviewWhereUniqueInput
+    create: XOR<TripReportReviewCreateWithoutReviewerInput, TripReportReviewUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type TripReportReviewCreateManyReviewerInputEnvelope = {
+    data: TripReportReviewCreateManyReviewerInput | TripReportReviewCreateManyReviewerInput[]
     skipDuplicates?: boolean
   }
 
@@ -13942,6 +20390,9 @@ export namespace Prisma {
     creator?: UserUpdateOneWithoutCreatedUsersNestedInput
     updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedUsersInput = {
@@ -13960,6 +20411,9 @@ export namespace Prisma {
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
     updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutCreatorInput = {
@@ -14025,6 +20479,9 @@ export namespace Prisma {
     creator?: UserUpdateOneWithoutCreatedUsersNestedInput
     createdUsers?: UserUpdateManyWithoutCreatorNestedInput
     updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUpdatedUsersInput = {
@@ -14043,6 +20500,9 @@ export namespace Prisma {
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
     updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutUpdaterInput = {
@@ -14059,6 +20519,54 @@ export namespace Prisma {
   export type UserUpdateManyWithWhereWithoutUpdaterInput = {
     where: UserScalarWhereInput
     data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutUpdaterInput>
+  }
+
+  export type TripReportUpsertWithWhereUniqueWithoutGuideInput = {
+    where: TripReportWhereUniqueInput
+    update: XOR<TripReportUpdateWithoutGuideInput, TripReportUncheckedUpdateWithoutGuideInput>
+    create: XOR<TripReportCreateWithoutGuideInput, TripReportUncheckedCreateWithoutGuideInput>
+  }
+
+  export type TripReportUpdateWithWhereUniqueWithoutGuideInput = {
+    where: TripReportWhereUniqueInput
+    data: XOR<TripReportUpdateWithoutGuideInput, TripReportUncheckedUpdateWithoutGuideInput>
+  }
+
+  export type TripReportUpdateManyWithWhereWithoutGuideInput = {
+    where: TripReportScalarWhereInput
+    data: XOR<TripReportUpdateManyMutationInput, TripReportUncheckedUpdateManyWithoutGuideInput>
+  }
+
+  export type TripReportUpsertWithWhereUniqueWithoutReviewerInput = {
+    where: TripReportWhereUniqueInput
+    update: XOR<TripReportUpdateWithoutReviewerInput, TripReportUncheckedUpdateWithoutReviewerInput>
+    create: XOR<TripReportCreateWithoutReviewerInput, TripReportUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type TripReportUpdateWithWhereUniqueWithoutReviewerInput = {
+    where: TripReportWhereUniqueInput
+    data: XOR<TripReportUpdateWithoutReviewerInput, TripReportUncheckedUpdateWithoutReviewerInput>
+  }
+
+  export type TripReportUpdateManyWithWhereWithoutReviewerInput = {
+    where: TripReportScalarWhereInput
+    data: XOR<TripReportUpdateManyMutationInput, TripReportUncheckedUpdateManyWithoutReviewerInput>
+  }
+
+  export type TripReportReviewUpsertWithWhereUniqueWithoutReviewerInput = {
+    where: TripReportReviewWhereUniqueInput
+    update: XOR<TripReportReviewUpdateWithoutReviewerInput, TripReportReviewUncheckedUpdateWithoutReviewerInput>
+    create: XOR<TripReportReviewCreateWithoutReviewerInput, TripReportReviewUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type TripReportReviewUpdateWithWhereUniqueWithoutReviewerInput = {
+    where: TripReportReviewWhereUniqueInput
+    data: XOR<TripReportReviewUpdateWithoutReviewerInput, TripReportReviewUncheckedUpdateWithoutReviewerInput>
+  }
+
+  export type TripReportReviewUpdateManyWithWhereWithoutReviewerInput = {
+    where: TripReportReviewScalarWhereInput
+    data: XOR<TripReportReviewUpdateManyMutationInput, TripReportReviewUncheckedUpdateManyWithoutReviewerInput>
   }
 
   export type WeatherLogCreateManyLocationInput = {
@@ -14159,6 +20667,7 @@ export namespace Prisma {
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateWithoutLocationInput = {
@@ -14175,6 +20684,7 @@ export namespace Prisma {
     closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateManyWithoutLocationInput = {
@@ -14260,6 +20770,158 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TripReportPhotoCreateManyTripReportInput = {
+    id?: string
+    photoUrl: string
+    caption?: string | null
+    createdAt?: Date | string
+  }
+
+  export type TripReportReviewCreateManyTripReportInput = {
+    id?: string
+    reviewerId: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+  }
+
+  export type TripReportPhotoUpdateWithoutTripReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    photoUrl?: StringFieldUpdateOperationsInput | string
+    caption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportPhotoUncheckedUpdateWithoutTripReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    photoUrl?: StringFieldUpdateOperationsInput | string
+    caption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportPhotoUncheckedUpdateManyWithoutTripReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    photoUrl?: StringFieldUpdateOperationsInput | string
+    caption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportReviewUpdateWithoutTripReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewer?: UserUpdateOneRequiredWithoutTripReportReviewHistoryNestedInput
+  }
+
+  export type TripReportReviewUncheckedUpdateWithoutTripReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportReviewUncheckedUpdateManyWithoutTripReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportCreateManyDestinationInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TripReportUpdateWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    guide?: UserUpdateOneRequiredWithoutTripReportsAsGuideNestedInput
+    reviewer?: UserUpdateOneWithoutTripReportsReviewedNestedInput
+    photos?: TripReportPhotoUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    photos?: TripReportPhotoUncheckedUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUncheckedUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateManyWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateManyCreatorInput = {
     id?: string
     role?: $Enums.UserRole
@@ -14292,6 +20954,58 @@ export namespace Prisma {
     createdBy?: string | null
   }
 
+  export type TripReportCreateManyGuideInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewerId?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TripReportCreateManyReviewerInput = {
+    id?: string
+    reportCode: string
+    tripId?: string | null
+    guideId: string
+    destinationId: string
+    visitDate: Date | string
+    visitorCount: number
+    weatherCondition: $Enums.WeatherCondition
+    coralCondition: $Enums.CoralCondition
+    waterCondition: $Enums.WaterCondition
+    marineWasteLevel: $Enums.MarineWasteLevel
+    actionTaken?: string | null
+    observationNotes?: string | null
+    status?: $Enums.TripReportStatus
+    submittedAt?: Date | string
+    reviewedAt?: Date | string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TripReportReviewCreateManyReviewerInput = {
+    id?: string
+    tripReportId: string
+    status: $Enums.TripReportStatus
+    notes?: string | null
+    reviewedAt?: Date | string
+  }
+
   export type UserUpdateWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -14308,6 +21022,9 @@ export namespace Prisma {
     createdUsers?: UserUpdateManyWithoutCreatorNestedInput
     updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatorInput = {
@@ -14326,6 +21043,9 @@ export namespace Prisma {
     updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
     updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCreatorInput = {
@@ -14360,6 +21080,9 @@ export namespace Prisma {
     creator?: UserUpdateOneWithoutCreatedUsersNestedInput
     createdUsers?: UserUpdateManyWithoutCreatorNestedInput
     updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUpdaterInput = {
@@ -14378,6 +21101,9 @@ export namespace Prisma {
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
     updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutUpdaterInput = {
@@ -14394,6 +21120,170 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type TripReportUpdateWithoutGuideInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneRequiredWithoutTripReportsNestedInput
+    reviewer?: UserUpdateOneWithoutTripReportsReviewedNestedInput
+    photos?: TripReportPhotoUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateWithoutGuideInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    photos?: TripReportPhotoUncheckedUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUncheckedUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateManyWithoutGuideInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    guide?: UserUpdateOneRequiredWithoutTripReportsAsGuideNestedInput
+    destination?: TourismSiteUpdateOneRequiredWithoutTripReportsNestedInput
+    photos?: TripReportPhotoUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    photos?: TripReportPhotoUncheckedUpdateManyWithoutTripReportNestedInput
+    reviews?: TripReportReviewUncheckedUpdateManyWithoutTripReportNestedInput
+  }
+
+  export type TripReportUncheckedUpdateManyWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    tripId?: NullableStringFieldUpdateOperationsInput | string | null
+    guideId?: StringFieldUpdateOperationsInput | string
+    destinationId?: StringFieldUpdateOperationsInput | string
+    visitDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    visitorCount?: IntFieldUpdateOperationsInput | number
+    weatherCondition?: EnumWeatherConditionFieldUpdateOperationsInput | $Enums.WeatherCondition
+    coralCondition?: EnumCoralConditionFieldUpdateOperationsInput | $Enums.CoralCondition
+    waterCondition?: EnumWaterConditionFieldUpdateOperationsInput | $Enums.WaterCondition
+    marineWasteLevel?: EnumMarineWasteLevelFieldUpdateOperationsInput | $Enums.MarineWasteLevel
+    actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
+    observationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportReviewUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tripReport?: TripReportUpdateOneRequiredWithoutReviewsNestedInput
+  }
+
+  export type TripReportReviewUncheckedUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tripReportId?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TripReportReviewUncheckedUpdateManyWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tripReportId?: StringFieldUpdateOperationsInput | string
+    status?: EnumTripReportStatusFieldUpdateOperationsInput | $Enums.TripReportStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

@@ -197,6 +197,46 @@ exports.Prisma.MarineForecastScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.TripReportScalarFieldEnum = {
+  id: 'id',
+  reportCode: 'reportCode',
+  tripId: 'tripId',
+  guideId: 'guideId',
+  destinationId: 'destinationId',
+  visitDate: 'visitDate',
+  visitorCount: 'visitorCount',
+  weatherCondition: 'weatherCondition',
+  coralCondition: 'coralCondition',
+  waterCondition: 'waterCondition',
+  marineWasteLevel: 'marineWasteLevel',
+  actionTaken: 'actionTaken',
+  observationNotes: 'observationNotes',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewerId: 'reviewerId',
+  reviewNotes: 'reviewNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TripReportPhotoScalarFieldEnum = {
+  id: 'id',
+  tripReportId: 'tripReportId',
+  photoUrl: 'photoUrl',
+  caption: 'caption',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.TripReportReviewScalarFieldEnum = {
+  id: 'id',
+  tripReportId: 'tripReportId',
+  reviewerId: 'reviewerId',
+  status: 'status',
+  notes: 'notes',
+  reviewedAt: 'reviewedAt'
+};
+
 exports.Prisma.TourismSiteScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
@@ -250,6 +290,44 @@ exports.WeatherDataType = exports.$Enums.WeatherDataType = {
   HISTORICAL: 'HISTORICAL'
 };
 
+exports.WeatherCondition = exports.$Enums.WeatherCondition = {
+  CERAH: 'CERAH',
+  CERAH_BERAWAN: 'CERAH_BERAWAN',
+  BERAWAN: 'BERAWAN',
+  HUJAN: 'HUJAN',
+  BADAI: 'BADAI',
+  LAINNYA: 'LAINNYA'
+};
+
+exports.CoralCondition = exports.$Enums.CoralCondition = {
+  BAIK: 'BAIK',
+  SEDANG: 'SEDANG',
+  BURUK: 'BURUK',
+  TIDAK_DIAMATI: 'TIDAK_DIAMATI'
+};
+
+exports.WaterCondition = exports.$Enums.WaterCondition = {
+  JERNIH: 'JERNIH',
+  AGAK_KERUH: 'AGAK_KERUH',
+  KERUH: 'KERUH',
+  TIDAK_DIAMATI: 'TIDAK_DIAMATI'
+};
+
+exports.MarineWasteLevel = exports.$Enums.MarineWasteLevel = {
+  TIDAK_ADA: 'TIDAK_ADA',
+  RENDAH: 'RENDAH',
+  SEDANG: 'SEDANG',
+  TINGGI: 'TINGGI',
+  TIDAK_DIAMATI: 'TIDAK_DIAMATI'
+};
+
+exports.TripReportStatus = exports.$Enums.TripReportStatus = {
+  MENUNGGU: 'MENUNGGU',
+  TERVERIFIKASI: 'TERVERIFIKASI',
+  PERLU_PERBAIKAN: 'PERLU_PERBAIKAN',
+  DITOLAK: 'DITOLAK'
+};
+
 exports.TourismStatus = exports.$Enums.TourismStatus = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED',
@@ -274,6 +352,9 @@ exports.Prisma.ModelName = {
   BMKGArea: 'BMKGArea',
   MarineArea: 'MarineArea',
   MarineForecast: 'MarineForecast',
+  TripReport: 'TripReport',
+  TripReportPhoto: 'TripReportPhoto',
+  TripReportReview: 'TripReportReview',
   TourismSite: 'TourismSite',
   User: 'User'
 };

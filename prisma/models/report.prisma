@@ -1,0 +1,118 @@
+enum TripReportStatus {
+  MENUNGGU
+  TERVERIFIKASI
+  PERLU_PERBAIKAN
+  DITOLAK
+}
+
+enum CoralCondition {
+  BAIK
+  SEDANG
+  BURUK
+  TIDAK_DIAMATI
+}
+
+enum WaterCondition {
+  JERNIH
+  AGAK_KERUH
+  KERUH
+  TIDAK_DIAMATI
+}
+
+enum MarineWasteLevel {
+  TIDAK_ADA
+  RENDAH
+  SEDANG
+  TINGGI
+  TIDAK_DIAMATI
+}
+
+enum WeatherCondition {
+  CERAH
+  CERAH_BERAWAN
+  BERAWAN
+  HUJAN
+  BADAI
+  LAINNYA
+}
+
+model TripReport {
+  id         String @id @default(uuid()) @db.Uuid
+  reportCode String @unique @map("report_code")
+
+  tripId String? @map("trip_id")
+
+  guideId       String @map("guide_id")
+  destinationId String @map("destination_id") @db.Uuid
+
+  visitDate    DateTime @map("visit_date") @db.Date
+  visitorCount Int      @map("visitor_count")
+
+  weatherCondition WeatherCondition @map("weather_condition")
+
+  coralCondition   CoralCondition   @map("coral_condition")
+  waterCondition   WaterCondition   @map("water_condition")
+  marineWasteLevel MarineWasteLevel @map("marine_waste_level")
+
+  actionTaken      String? @map("action_taken") @db.Text
+  observationNotes String? @map("observation_notes") @db.Text
+
+  status TripReportStatus @default(MENUNGGU)
+
+  submittedAt DateTime  @default(now()) @map("submitted_at")
+  reviewedAt  DateTime? @map("reviewed_at")
+
+  reviewerId  String? @map("reviewer_id")
+  reviewNotes String? @map("review_notes") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  guide       User        @relation("TripReportGuide", fields: [guideId], references: [id])
+  destination TourismSite @relation(fields: [destinationId], references: [id])
+  reviewer    User?       @relation("TripReportReviewer", fields: [reviewerId], references: [id])
+
+  photos  TripReportPhoto[]
+  reviews TripReportReview[]
+
+  @@index([guideId])
+  @@index([destinationId])
+  @@index([status])
+  @@index([visitDate])
+  @@index([submittedAt])
+  @@map("trip_reports")
+}
+
+model TripReportPhoto {
+  id           String @id @default(uuid()) @db.Uuid
+  tripReportId String @map("trip_report_id") @db.Uuid
+
+  photoUrl String  @map("photo_url") @db.Text
+  caption  String? @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  tripReport TripReport @relation(fields: [tripReportId], references: [id], onDelete: Cascade)
+
+  @@index([tripReportId])
+  @@map("trip_report_photos")
+}
+
+model TripReportReview {
+  id           String @id @default(uuid()) @db.Uuid
+  tripReportId String @map("trip_report_id") @db.Uuid
+  reviewerId   String @map("reviewer_id")
+
+  status TripReportStatus
+  notes  String?          @db.Text
+
+  reviewedAt DateTime @default(now()) @map("reviewed_at")
+
+  tripReport TripReport @relation(fields: [tripReportId], references: [id], onDelete: Cascade)
+  reviewer   User       @relation("TripReportReviewReviewer", fields: [reviewerId], references: [id])
+
+  @@index([tripReportId])
+  @@index([reviewerId])
+  @@index([reviewedAt])
+  @@map("trip_report_reviews")
+}

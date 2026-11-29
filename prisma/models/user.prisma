@@ -28,6 +28,10 @@ model User {
   updater      User?  @relation("UserUpdatedBy", fields: [updatedBy], references: [id])
   updatedUsers User[] @relation("UserUpdatedBy")
 
+  tripReportsAsGuide      TripReport[]       @relation("TripReportGuide")
+  tripReportsReviewed     TripReport[]       @relation("TripReportReviewer")
+  tripReportReviewHistory TripReportReview[] @relation("TripReportReviewReviewer")
+
   @@index([role])
   @@index([createdBy])
   @@index([updatedBy])

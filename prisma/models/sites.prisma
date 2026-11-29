@@ -31,6 +31,8 @@ model TourismSite {
   // Relations
   location Location @relation(fields: [locationId], references: [id])
 
+  tripReports TripReport[]
+
   @@index([locationId])
   @@index([status])
   @@index([operationalStatus])

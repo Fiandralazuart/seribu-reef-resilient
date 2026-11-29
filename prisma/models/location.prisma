@@ -1,65 +1,65 @@
 enum OperationalStatus {
-    ACTIVE
-    INACTIVE
-    MAINTENANCE
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
 }
 
 enum WeatherDataType {
-    FORECAST
-    HISTORICAL
+  FORECAST
+  HISTORICAL
 }
 
 model Location {
-    id        String   @id @default(uuid()) @db.Uuid
-    address   String?  @db.Text
-    latitude  Decimal  @db.Decimal(10, 7)
-    longitude Decimal  @db.Decimal(10, 7)
-    createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-    updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  id        String   @id @default(uuid()) @db.Uuid
+  address   String?  @db.Text
+  latitude  Decimal  @db.Decimal(10, 7)
+  longitude Decimal  @db.Decimal(10, 7)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
-    bmkgAreaCode   String? @map("bmkg_area_code")
-    bmkgMarineCode String? @map("bmkg_marine_code")
+  bmkgAreaCode   String? @map("bmkg_area_code")
+  bmkgMarineCode String? @map("bmkg_marine_code")
 
-    weatherLogs  WeatherLog[]
-    tourismSites TourismSite[]
+  weatherLogs  WeatherLog[]
+  tourismSites TourismSite[]
 
-    @@map("locations")
+  @@map("locations")
 }
 
 model WeatherLog {
-    id               String          @id @default(uuid()) @db.Uuid
-    locationId       String          @map("location_id") @db.Uuid
-    temperature      Decimal?        @db.Decimal(5, 2)
-    humidity         Decimal?        @db.Decimal(5, 2)
-    windSpeed        Decimal?        @map("wind_speed") @db.Decimal(6, 2)
-    weatherCondition String?         @map("weather_condition") @db.VarChar(100)
-    waveHeight       Decimal?        @map("wave_height") @db.Decimal(5, 2)
-    recordedAt       DateTime        @map("recorded_at") @db.Timestamptz
-    source           String?         @db.VarChar(100)
-    createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz
-    dataType         WeatherDataType @default(HISTORICAL) @map("data_type")
-    provider         String          @db.VarChar(100)
-    issuedAt         DateTime?       @map("issued_at") @db.Timestamptz
-    validAt          DateTime?       @map("valid_at") @db.Timestamptz
-    fetchedAt        DateTime        @default(now()) @map("fetched_at") @db.Timestamptz
+  id               String          @id @default(uuid()) @db.Uuid
+  locationId       String          @map("location_id") @db.Uuid
+  temperature      Decimal?        @db.Decimal(5, 2)
+  humidity         Decimal?        @db.Decimal(5, 2)
+  windSpeed        Decimal?        @map("wind_speed") @db.Decimal(6, 2)
+  weatherCondition String?         @map("weather_condition") @db.VarChar(100)
+  waveHeight       Decimal?        @map("wave_height") @db.Decimal(5, 2)
+  recordedAt       DateTime        @map("recorded_at") @db.Timestamptz
+  source           String?         @db.VarChar(100)
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  dataType         WeatherDataType @default(HISTORICAL) @map("data_type")
+  provider         String          @db.VarChar(100)
+  issuedAt         DateTime?       @map("issued_at") @db.Timestamptz
+  validAt          DateTime?       @map("valid_at") @db.Timestamptz
+  fetchedAt        DateTime        @default(now()) @map("fetched_at") @db.Timestamptz
 
-    location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
 
-    @@index([locationId, recordedAt])
-    @@map("weather_logs")
+  @@index([locationId, recordedAt])
+  @@map("weather_logs")
 }
 
 model BMKGArea {
-    id       String @id @default(uuid()) @db.Uuid
-    adm1     String
-    adm2     String
-    adm3     String
-    adm4     String @unique
-    province String
-    regency  String
-    district String
-    village  String
+  id       String @id @default(uuid()) @db.Uuid
+  adm1     String
+  adm2     String
+  adm3     String
+  adm4     String @unique
+  province String
+  regency  String
+  district String
+  village  String
 
-    @@index([province, regency, district, village])
-    @@map("bmkg_areas")
+  @@index([province, regency, district, village])
+  @@map("bmkg_areas")
 }
