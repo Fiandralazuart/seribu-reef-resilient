@@ -45,6 +45,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "^2.3.0",
     "@types/node": "^26.6.5",
+    "@vercel/node": "^42.0.2",
     "pino-pretty": "^13.2.0",
     "prisma": "^6.19.3",
     "ts-node-dev": "^2.0.0",
