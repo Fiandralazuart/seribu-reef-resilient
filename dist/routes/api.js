@@ -1,0 +1,31 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const auth_api_1 = __importDefault(require("./auth.api"));
+const sites_api_1 = __importDefault(require("./sites.api"));
+const location_api_1 = __importDefault(require("./location.api"));
+const user_api_1 = __importDefault(require("./user.api"));
+const media_api_1 = __importDefault(require("./media.api"));
+const weather_api_1 = __importDefault(require("./weather.api"));
+const marine_api_1 = __importDefault(require("./marine.api"));
+const report_api_1 = __importDefault(require("./report.api"));
+const analytic_api_1 = __importDefault(require("./analytic.api"));
+const emergency_api_1 = __importDefault(require("./emergency.api"));
+const alert_api_1 = __importDefault(require("./alert.api"));
+const router = express_1.default.Router();
+router.use("/auth", auth_api_1.default);
+router.use("/", sites_api_1.default);
+router.use("/", location_api_1.default);
+router.use("/", user_api_1.default);
+router.use("/", media_api_1.default);
+router.use("/", weather_api_1.default);
+router.use("/marine", marine_api_1.default);
+router.use("/", report_api_1.default);
+router.use("/", analytic_api_1.default);
+router.use("/", emergency_api_1.default);
+router.use("/", alert_api_1.default);
+exports.default = router;
+//# sourceMappingURL=api.js.map

@@ -1,0 +1,1 @@
+{"version":3,"file":"analytic.api.js","sourceRoot":"","sources":["../../src/routes/analytic.api.ts"],"names":[],"mappings":";;;;;AAAA,sDAA8B;AAE9B,oFAA2D;AAC3D,4FAAmE;AAEnE,MAAM,MAAM,GAAG,iBAAO,CAAC,MAAM,EAAE,CAAC;AAEhC,MAAM;KACJ,KAAK,CAAC,sBAAsB,CAAC;KAC7B,GAAG,CAAC,yBAAc,EAAE,6BAAkB,CAAC,qBAAqB,CAAC,CAAC;AAEhE,kBAAe,MAAM,CAAC"}
