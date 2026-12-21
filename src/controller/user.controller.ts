@@ -1,6 +1,4 @@
 import { Response } from "express";
-import { PrismaClient, Prisma } from "../../generated/prisma";
-
 import { IReqUser } from "../utils/interface";
 
 import response from "../utils/response";
@@ -14,8 +12,9 @@ import {
 	userQuerySchema,
 } from "../validation/user.validation";
 import { USER_OMIT } from "./auth.controller";
+import { Prisma } from "../../generated/prisma";
+import { prisma } from "../utils/prisma";
 
-const prisma = new PrismaClient();
 
 export default {
 	// 1. CREATE USER

@@ -19,6 +19,7 @@ import {
 } from "../services/marine.service";
 import { findBMKGAreaByCoordinates } from "../services/bigAdministrative.service";
 import mediaController from "./media.controller";
+import { emitSocketEvent } from "../utils/socket";
 
 export default {
 	async createSites(req: IReqUser, res: Response) {
@@ -146,7 +147,7 @@ export default {
 			console.log(responseData);
 
 			// 4. Kirim event realtime.
-			io.emit("tourismSiteCreated", responseData);
+			emitSocketEvent(req, "tourismSiteCreated", responseData);
 
 			// 5. Kirim response.
 			return response.created(res, responseData);
@@ -273,7 +274,7 @@ export default {
 			});
 
 			// 6. Kirim data melalui Socket.IO.
-			io.emit("getAllSites", data);
+			emitSocketEvent(req, "getAllSites", data);
 
 			// 7. Kirim response HTTP.
 			return response.success(
@@ -374,7 +375,7 @@ export default {
 			};
 
 			// 6. Kirim event Socket.IO.
-			io.emit("getOneSites", data);
+			emitSocketEvent(req, "getOneSites", data);
 
 			// 7. Kirim response HTTP.
 			return response.success(res, data, "Successfully retrieved tourism site");
@@ -573,7 +574,7 @@ export default {
 			}
 
 			// 12. Emit event Socket.IO
-			io.emit("updateSites", {
+			emitSocketEvent(req, "updateSites", {
 				...result,
 				weatherSync,
 			});
@@ -709,7 +710,7 @@ export default {
 			});
 
 			// 7. Beri tahu client melalui Socket.IO
-			io.emit("deleteSites", result);
+			emitSocketEvent(req, "deleteSites", result);
 
 			// 8. Response sesuai helper yang sudah tersedia
 			return response.success(
