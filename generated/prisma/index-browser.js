@@ -121,6 +121,24 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.AlertScalarFieldEnum = {
+  id: 'id',
+  alertCode: 'alertCode',
+  type: 'type',
+  severity: 'severity',
+  title: 'title',
+  message: 'message',
+  source: 'source',
+  status: 'status',
+  destinationId: 'destinationId',
+  emergencyReportId: 'emergencyReportId',
+  acknowledgedById: 'acknowledgedById',
+  acknowledgedAt: 'acknowledgedAt',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.EmergencyReportScalarFieldEnum = {
   id: 'id',
   reportCode: 'reportCode',
@@ -306,6 +324,30 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.AlertType = exports.$Enums.AlertType = {
+  EMERGENCY: 'EMERGENCY',
+  WEATHER: 'WEATHER',
+  SECURITY: 'SECURITY',
+  ENVIRONMENT: 'ENVIRONMENT',
+  DEVICE: 'DEVICE',
+  SYSTEM: 'SYSTEM',
+  OTHER: 'OTHER'
+};
+
+exports.AlertSeverity = exports.$Enums.AlertSeverity = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+};
+
+exports.AlertStatus = exports.$Enums.AlertStatus = {
+  NEW: 'NEW',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED'
+};
+
 exports.EmergencyCategory = exports.$Enums.EmergencyCategory = {
   MEDICAL_ACCIDENT: 'MEDICAL_ACCIDENT',
   NATURAL_CONDITION: 'NATURAL_CONDITION',
@@ -390,6 +432,7 @@ exports.UserRole = exports.$Enums.UserRole = {
 };
 
 exports.Prisma.ModelName = {
+  Alert: 'Alert',
   EmergencyReport: 'EmergencyReport',
   Location: 'Location',
   WeatherLog: 'WeatherLog',

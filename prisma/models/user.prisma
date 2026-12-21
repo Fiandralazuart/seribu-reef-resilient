@@ -35,6 +35,8 @@ model User {
     emergencyReports        EmergencyReport[] @relation("EmergencyReporter")
     handledEmergencyReports EmergencyReport[] @relation("EmergencyHandler")
 
+    acknowledgedAlerts Alert[] @relation("AlertAcknowledgedBy")
+
     @@index([role])
     @@index([createdBy])
     @@index([updatedBy])

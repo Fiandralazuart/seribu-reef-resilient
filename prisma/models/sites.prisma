@@ -35,6 +35,8 @@ model TourismSite {
 
     tripReports TripReport[]
 
+    alerts Alert[]
+
     @@index([locationId])
     @@index([status])
     @@index([operationalStatus])

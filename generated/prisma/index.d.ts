@@ -14,6 +14,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model Alert
+ * 
+ */
+export type Alert = $Result.DefaultSelection<Prisma.$AlertPayload>
+/**
  * Model EmergencyReport
  * 
  */
@@ -73,7 +78,40 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * Enums
  */
 export namespace $Enums {
-  export const EmergencyCategory: {
+  export const AlertType: {
+  EMERGENCY: 'EMERGENCY',
+  WEATHER: 'WEATHER',
+  SECURITY: 'SECURITY',
+  ENVIRONMENT: 'ENVIRONMENT',
+  DEVICE: 'DEVICE',
+  SYSTEM: 'SYSTEM',
+  OTHER: 'OTHER'
+};
+
+export type AlertType = (typeof AlertType)[keyof typeof AlertType]
+
+
+export const AlertSeverity: {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+};
+
+export type AlertSeverity = (typeof AlertSeverity)[keyof typeof AlertSeverity]
+
+
+export const AlertStatus: {
+  NEW: 'NEW',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED'
+};
+
+export type AlertStatus = (typeof AlertStatus)[keyof typeof AlertStatus]
+
+
+export const EmergencyCategory: {
   MEDICAL_ACCIDENT: 'MEDICAL_ACCIDENT',
   NATURAL_CONDITION: 'NATURAL_CONDITION',
   SAFETY_SECURITY: 'SAFETY_SECURITY',
@@ -193,6 +231,18 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 }
 
+export type AlertType = $Enums.AlertType
+
+export const AlertType: typeof $Enums.AlertType
+
+export type AlertSeverity = $Enums.AlertSeverity
+
+export const AlertSeverity: typeof $Enums.AlertSeverity
+
+export type AlertStatus = $Enums.AlertStatus
+
+export const AlertStatus: typeof $Enums.AlertStatus
+
 export type EmergencyCategory = $Enums.EmergencyCategory
 
 export const EmergencyCategory: typeof $Enums.EmergencyCategory
@@ -248,8 +298,8 @@ export const UserRole: typeof $Enums.UserRole
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more EmergencyReports
- * const emergencyReports = await prisma.emergencyReport.findMany()
+ * // Fetch zero or more Alerts
+ * const alerts = await prisma.alert.findMany()
  * ```
  *
  *
@@ -269,8 +319,8 @@ export class PrismaClient<
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more EmergencyReports
-   * const emergencyReports = await prisma.emergencyReport.findMany()
+   * // Fetch zero or more Alerts
+   * const alerts = await prisma.alert.findMany()
    * ```
    *
    *
@@ -360,6 +410,16 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.alert`: Exposes CRUD operations for the **Alert** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Alerts
+    * const alerts = await prisma.alert.findMany()
+    * ```
+    */
+  get alert(): Prisma.AlertDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.emergencyReport`: Exposes CRUD operations for the **EmergencyReport** model.
     * Example usage:
     * ```ts
@@ -909,6 +969,7 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    Alert: 'Alert',
     EmergencyReport: 'EmergencyReport',
     Location: 'Location',
     WeatherLog: 'WeatherLog',
@@ -938,10 +999,84 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "emergencyReport" | "location" | "weatherLog" | "bMKGArea" | "marineArea" | "marineForecast" | "tripReport" | "tripReportPhoto" | "tripReportReview" | "tourismSite" | "user"
+      modelProps: "alert" | "emergencyReport" | "location" | "weatherLog" | "bMKGArea" | "marineArea" | "marineForecast" | "tripReport" | "tripReportPhoto" | "tripReportReview" | "tourismSite" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      Alert: {
+        payload: Prisma.$AlertPayload<ExtArgs>
+        fields: Prisma.AlertFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AlertFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AlertFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          findFirst: {
+            args: Prisma.AlertFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AlertFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          findMany: {
+            args: Prisma.AlertFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>[]
+          }
+          create: {
+            args: Prisma.AlertCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          createMany: {
+            args: Prisma.AlertCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AlertCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>[]
+          }
+          delete: {
+            args: Prisma.AlertDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          update: {
+            args: Prisma.AlertUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          deleteMany: {
+            args: Prisma.AlertDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AlertUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AlertUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>[]
+          }
+          upsert: {
+            args: Prisma.AlertUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          aggregate: {
+            args: Prisma.AlertAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAlert>
+          }
+          groupBy: {
+            args: Prisma.AlertGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AlertGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AlertCountArgs<ExtArgs>
+            result: $Utils.Optional<AlertCountAggregateOutputType> | number
+          }
+        }
+      }
       EmergencyReport: {
         payload: Prisma.$EmergencyReportPayload<ExtArgs>
         fields: Prisma.EmergencyReportFieldRefs
@@ -1852,6 +1987,7 @@ export namespace Prisma {
     omit?: Prisma.GlobalOmitConfig
   }
   export type GlobalOmitConfig = {
+    alert?: AlertOmit
     emergencyReport?: EmergencyReportOmit
     location?: LocationOmit
     weatherLog?: WeatherLogOmit
@@ -2056,11 +2192,13 @@ export namespace Prisma {
   export type TourismSiteCountOutputType = {
     emergencyReports: number
     tripReports: number
+    alerts: number
   }
 
   export type TourismSiteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     emergencyReports?: boolean | TourismSiteCountOutputTypeCountEmergencyReportsArgs
     tripReports?: boolean | TourismSiteCountOutputTypeCountTripReportsArgs
+    alerts?: boolean | TourismSiteCountOutputTypeCountAlertsArgs
   }
 
   // Custom InputTypes
@@ -2088,6 +2226,13 @@ export namespace Prisma {
     where?: TripReportWhereInput
   }
 
+  /**
+   * TourismSiteCountOutputType without action
+   */
+  export type TourismSiteCountOutputTypeCountAlertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AlertWhereInput
+  }
+
 
   /**
    * Count Type UserCountOutputType
@@ -2101,6 +2246,7 @@ export namespace Prisma {
     tripReportReviewHistory: number
     emergencyReports: number
     handledEmergencyReports: number
+    acknowledgedAlerts: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2111,6 +2257,7 @@ export namespace Prisma {
     tripReportReviewHistory?: boolean | UserCountOutputTypeCountTripReportReviewHistoryArgs
     emergencyReports?: boolean | UserCountOutputTypeCountEmergencyReportsArgs
     handledEmergencyReports?: boolean | UserCountOutputTypeCountHandledEmergencyReportsArgs
+    acknowledgedAlerts?: boolean | UserCountOutputTypeCountAcknowledgedAlertsArgs
   }
 
   // Custom InputTypes
@@ -2173,10 +2320,1278 @@ export namespace Prisma {
     where?: EmergencyReportWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAcknowledgedAlertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AlertWhereInput
+  }
+
 
   /**
    * Models
    */
+
+  /**
+   * Model Alert
+   */
+
+  export type AggregateAlert = {
+    _count: AlertCountAggregateOutputType | null
+    _min: AlertMinAggregateOutputType | null
+    _max: AlertMaxAggregateOutputType | null
+  }
+
+  export type AlertMinAggregateOutputType = {
+    id: string | null
+    alertCode: string | null
+    type: $Enums.AlertType | null
+    severity: $Enums.AlertSeverity | null
+    title: string | null
+    message: string | null
+    source: string | null
+    status: $Enums.AlertStatus | null
+    destinationId: string | null
+    emergencyReportId: string | null
+    acknowledgedById: string | null
+    acknowledgedAt: Date | null
+    resolvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AlertMaxAggregateOutputType = {
+    id: string | null
+    alertCode: string | null
+    type: $Enums.AlertType | null
+    severity: $Enums.AlertSeverity | null
+    title: string | null
+    message: string | null
+    source: string | null
+    status: $Enums.AlertStatus | null
+    destinationId: string | null
+    emergencyReportId: string | null
+    acknowledgedById: string | null
+    acknowledgedAt: Date | null
+    resolvedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AlertCountAggregateOutputType = {
+    id: number
+    alertCode: number
+    type: number
+    severity: number
+    title: number
+    message: number
+    source: number
+    status: number
+    destinationId: number
+    emergencyReportId: number
+    acknowledgedById: number
+    acknowledgedAt: number
+    resolvedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AlertMinAggregateInputType = {
+    id?: true
+    alertCode?: true
+    type?: true
+    severity?: true
+    title?: true
+    message?: true
+    source?: true
+    status?: true
+    destinationId?: true
+    emergencyReportId?: true
+    acknowledgedById?: true
+    acknowledgedAt?: true
+    resolvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AlertMaxAggregateInputType = {
+    id?: true
+    alertCode?: true
+    type?: true
+    severity?: true
+    title?: true
+    message?: true
+    source?: true
+    status?: true
+    destinationId?: true
+    emergencyReportId?: true
+    acknowledgedById?: true
+    acknowledgedAt?: true
+    resolvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AlertCountAggregateInputType = {
+    id?: true
+    alertCode?: true
+    type?: true
+    severity?: true
+    title?: true
+    message?: true
+    source?: true
+    status?: true
+    destinationId?: true
+    emergencyReportId?: true
+    acknowledgedById?: true
+    acknowledgedAt?: true
+    resolvedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AlertAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Alert to aggregate.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Alerts
+    **/
+    _count?: true | AlertCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AlertMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AlertMaxAggregateInputType
+  }
+
+  export type GetAlertAggregateType<T extends AlertAggregateArgs> = {
+        [P in keyof T & keyof AggregateAlert]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAlert[P]>
+      : GetScalarType<T[P], AggregateAlert[P]>
+  }
+
+
+
+
+  export type AlertGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AlertWhereInput
+    orderBy?: AlertOrderByWithAggregationInput | AlertOrderByWithAggregationInput[]
+    by: AlertScalarFieldEnum[] | AlertScalarFieldEnum
+    having?: AlertScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AlertCountAggregateInputType | true
+    _min?: AlertMinAggregateInputType
+    _max?: AlertMaxAggregateInputType
+  }
+
+  export type AlertGroupByOutputType = {
+    id: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status: $Enums.AlertStatus
+    destinationId: string | null
+    emergencyReportId: string | null
+    acknowledgedById: string | null
+    acknowledgedAt: Date | null
+    resolvedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: AlertCountAggregateOutputType | null
+    _min: AlertMinAggregateOutputType | null
+    _max: AlertMaxAggregateOutputType | null
+  }
+
+  type GetAlertGroupByPayload<T extends AlertGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AlertGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AlertGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AlertGroupByOutputType[P]>
+            : GetScalarType<T[P], AlertGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AlertSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    alertCode?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    source?: boolean
+    status?: boolean
+    destinationId?: boolean
+    emergencyReportId?: boolean
+    acknowledgedById?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    destination?: boolean | Alert$destinationArgs<ExtArgs>
+    emergencyReport?: boolean | Alert$emergencyReportArgs<ExtArgs>
+    acknowledgedBy?: boolean | Alert$acknowledgedByArgs<ExtArgs>
+  }, ExtArgs["result"]["alert"]>
+
+  export type AlertSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    alertCode?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    source?: boolean
+    status?: boolean
+    destinationId?: boolean
+    emergencyReportId?: boolean
+    acknowledgedById?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    destination?: boolean | Alert$destinationArgs<ExtArgs>
+    emergencyReport?: boolean | Alert$emergencyReportArgs<ExtArgs>
+    acknowledgedBy?: boolean | Alert$acknowledgedByArgs<ExtArgs>
+  }, ExtArgs["result"]["alert"]>
+
+  export type AlertSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    alertCode?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    source?: boolean
+    status?: boolean
+    destinationId?: boolean
+    emergencyReportId?: boolean
+    acknowledgedById?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    destination?: boolean | Alert$destinationArgs<ExtArgs>
+    emergencyReport?: boolean | Alert$emergencyReportArgs<ExtArgs>
+    acknowledgedBy?: boolean | Alert$acknowledgedByArgs<ExtArgs>
+  }, ExtArgs["result"]["alert"]>
+
+  export type AlertSelectScalar = {
+    id?: boolean
+    alertCode?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    source?: boolean
+    status?: boolean
+    destinationId?: boolean
+    emergencyReportId?: boolean
+    acknowledgedById?: boolean
+    acknowledgedAt?: boolean
+    resolvedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "alertCode" | "type" | "severity" | "title" | "message" | "source" | "status" | "destinationId" | "emergencyReportId" | "acknowledgedById" | "acknowledgedAt" | "resolvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["alert"]>
+  export type AlertInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    destination?: boolean | Alert$destinationArgs<ExtArgs>
+    emergencyReport?: boolean | Alert$emergencyReportArgs<ExtArgs>
+    acknowledgedBy?: boolean | Alert$acknowledgedByArgs<ExtArgs>
+  }
+  export type AlertIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    destination?: boolean | Alert$destinationArgs<ExtArgs>
+    emergencyReport?: boolean | Alert$emergencyReportArgs<ExtArgs>
+    acknowledgedBy?: boolean | Alert$acknowledgedByArgs<ExtArgs>
+  }
+  export type AlertIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    destination?: boolean | Alert$destinationArgs<ExtArgs>
+    emergencyReport?: boolean | Alert$emergencyReportArgs<ExtArgs>
+    acknowledgedBy?: boolean | Alert$acknowledgedByArgs<ExtArgs>
+  }
+
+  export type $AlertPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Alert"
+    objects: {
+      destination: Prisma.$TourismSitePayload<ExtArgs> | null
+      emergencyReport: Prisma.$EmergencyReportPayload<ExtArgs> | null
+      acknowledgedBy: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      alertCode: string
+      type: $Enums.AlertType
+      severity: $Enums.AlertSeverity
+      title: string
+      message: string
+      source: string
+      status: $Enums.AlertStatus
+      destinationId: string | null
+      emergencyReportId: string | null
+      acknowledgedById: string | null
+      acknowledgedAt: Date | null
+      resolvedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["alert"]>
+    composites: {}
+  }
+
+  type AlertGetPayload<S extends boolean | null | undefined | AlertDefaultArgs> = $Result.GetResult<Prisma.$AlertPayload, S>
+
+  type AlertCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AlertFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AlertCountAggregateInputType | true
+    }
+
+  export interface AlertDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Alert'], meta: { name: 'Alert' } }
+    /**
+     * Find zero or one Alert that matches the filter.
+     * @param {AlertFindUniqueArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AlertFindUniqueArgs>(args: SelectSubset<T, AlertFindUniqueArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Alert that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AlertFindUniqueOrThrowArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AlertFindUniqueOrThrowArgs>(args: SelectSubset<T, AlertFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Alert that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertFindFirstArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AlertFindFirstArgs>(args?: SelectSubset<T, AlertFindFirstArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Alert that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertFindFirstOrThrowArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AlertFindFirstOrThrowArgs>(args?: SelectSubset<T, AlertFindFirstOrThrowArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Alerts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Alerts
+     * const alerts = await prisma.alert.findMany()
+     * 
+     * // Get first 10 Alerts
+     * const alerts = await prisma.alert.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const alertWithIdOnly = await prisma.alert.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AlertFindManyArgs>(args?: SelectSubset<T, AlertFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Alert.
+     * @param {AlertCreateArgs} args - Arguments to create a Alert.
+     * @example
+     * // Create one Alert
+     * const Alert = await prisma.alert.create({
+     *   data: {
+     *     // ... data to create a Alert
+     *   }
+     * })
+     * 
+     */
+    create<T extends AlertCreateArgs>(args: SelectSubset<T, AlertCreateArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Alerts.
+     * @param {AlertCreateManyArgs} args - Arguments to create many Alerts.
+     * @example
+     * // Create many Alerts
+     * const alert = await prisma.alert.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AlertCreateManyArgs>(args?: SelectSubset<T, AlertCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Alerts and returns the data saved in the database.
+     * @param {AlertCreateManyAndReturnArgs} args - Arguments to create many Alerts.
+     * @example
+     * // Create many Alerts
+     * const alert = await prisma.alert.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Alerts and only return the `id`
+     * const alertWithIdOnly = await prisma.alert.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AlertCreateManyAndReturnArgs>(args?: SelectSubset<T, AlertCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Alert.
+     * @param {AlertDeleteArgs} args - Arguments to delete one Alert.
+     * @example
+     * // Delete one Alert
+     * const Alert = await prisma.alert.delete({
+     *   where: {
+     *     // ... filter to delete one Alert
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AlertDeleteArgs>(args: SelectSubset<T, AlertDeleteArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Alert.
+     * @param {AlertUpdateArgs} args - Arguments to update one Alert.
+     * @example
+     * // Update one Alert
+     * const alert = await prisma.alert.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AlertUpdateArgs>(args: SelectSubset<T, AlertUpdateArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Alerts.
+     * @param {AlertDeleteManyArgs} args - Arguments to filter Alerts to delete.
+     * @example
+     * // Delete a few Alerts
+     * const { count } = await prisma.alert.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AlertDeleteManyArgs>(args?: SelectSubset<T, AlertDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Alerts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Alerts
+     * const alert = await prisma.alert.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AlertUpdateManyArgs>(args: SelectSubset<T, AlertUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Alerts and returns the data updated in the database.
+     * @param {AlertUpdateManyAndReturnArgs} args - Arguments to update many Alerts.
+     * @example
+     * // Update many Alerts
+     * const alert = await prisma.alert.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Alerts and only return the `id`
+     * const alertWithIdOnly = await prisma.alert.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AlertUpdateManyAndReturnArgs>(args: SelectSubset<T, AlertUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Alert.
+     * @param {AlertUpsertArgs} args - Arguments to update or create a Alert.
+     * @example
+     * // Update or create a Alert
+     * const alert = await prisma.alert.upsert({
+     *   create: {
+     *     // ... data to create a Alert
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Alert we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AlertUpsertArgs>(args: SelectSubset<T, AlertUpsertArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Alerts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertCountArgs} args - Arguments to filter Alerts to count.
+     * @example
+     * // Count the number of Alerts
+     * const count = await prisma.alert.count({
+     *   where: {
+     *     // ... the filter for the Alerts we want to count
+     *   }
+     * })
+    **/
+    count<T extends AlertCountArgs>(
+      args?: Subset<T, AlertCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AlertCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Alert.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AlertAggregateArgs>(args: Subset<T, AlertAggregateArgs>): Prisma.PrismaPromise<GetAlertAggregateType<T>>
+
+    /**
+     * Group by Alert.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AlertGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AlertGroupByArgs['orderBy'] }
+        : { orderBy?: AlertGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AlertGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAlertGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Alert model
+   */
+  readonly fields: AlertFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Alert.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AlertClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    destination<T extends Alert$destinationArgs<ExtArgs> = {}>(args?: Subset<T, Alert$destinationArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    emergencyReport<T extends Alert$emergencyReportArgs<ExtArgs> = {}>(args?: Subset<T, Alert$emergencyReportArgs<ExtArgs>>): Prisma__EmergencyReportClient<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    acknowledgedBy<T extends Alert$acknowledgedByArgs<ExtArgs> = {}>(args?: Subset<T, Alert$acknowledgedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Alert model
+   */
+  interface AlertFieldRefs {
+    readonly id: FieldRef<"Alert", 'String'>
+    readonly alertCode: FieldRef<"Alert", 'String'>
+    readonly type: FieldRef<"Alert", 'AlertType'>
+    readonly severity: FieldRef<"Alert", 'AlertSeverity'>
+    readonly title: FieldRef<"Alert", 'String'>
+    readonly message: FieldRef<"Alert", 'String'>
+    readonly source: FieldRef<"Alert", 'String'>
+    readonly status: FieldRef<"Alert", 'AlertStatus'>
+    readonly destinationId: FieldRef<"Alert", 'String'>
+    readonly emergencyReportId: FieldRef<"Alert", 'String'>
+    readonly acknowledgedById: FieldRef<"Alert", 'String'>
+    readonly acknowledgedAt: FieldRef<"Alert", 'DateTime'>
+    readonly resolvedAt: FieldRef<"Alert", 'DateTime'>
+    readonly createdAt: FieldRef<"Alert", 'DateTime'>
+    readonly updatedAt: FieldRef<"Alert", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Alert findUnique
+   */
+  export type AlertFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert findUniqueOrThrow
+   */
+  export type AlertFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert findFirst
+   */
+  export type AlertFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Alerts.
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Alerts.
+     */
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * Alert findFirstOrThrow
+   */
+  export type AlertFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Alerts.
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Alerts.
+     */
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * Alert findMany
+   */
+  export type AlertFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alerts to fetch.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Alerts.
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * Alert create
+   */
+  export type AlertCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Alert.
+     */
+    data: XOR<AlertCreateInput, AlertUncheckedCreateInput>
+  }
+
+  /**
+   * Alert createMany
+   */
+  export type AlertCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Alerts.
+     */
+    data: AlertCreateManyInput | AlertCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Alert createManyAndReturn
+   */
+  export type AlertCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * The data used to create many Alerts.
+     */
+    data: AlertCreateManyInput | AlertCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Alert update
+   */
+  export type AlertUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Alert.
+     */
+    data: XOR<AlertUpdateInput, AlertUncheckedUpdateInput>
+    /**
+     * Choose, which Alert to update.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert updateMany
+   */
+  export type AlertUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Alerts.
+     */
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyInput>
+    /**
+     * Filter which Alerts to update
+     */
+    where?: AlertWhereInput
+    /**
+     * Limit how many Alerts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Alert updateManyAndReturn
+   */
+  export type AlertUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * The data used to update Alerts.
+     */
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyInput>
+    /**
+     * Filter which Alerts to update
+     */
+    where?: AlertWhereInput
+    /**
+     * Limit how many Alerts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Alert upsert
+   */
+  export type AlertUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Alert to update in case it exists.
+     */
+    where: AlertWhereUniqueInput
+    /**
+     * In case the Alert found by the `where` argument doesn't exist, create a new Alert with this data.
+     */
+    create: XOR<AlertCreateInput, AlertUncheckedCreateInput>
+    /**
+     * In case the Alert was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AlertUpdateInput, AlertUncheckedUpdateInput>
+  }
+
+  /**
+   * Alert delete
+   */
+  export type AlertDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter which Alert to delete.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert deleteMany
+   */
+  export type AlertDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Alerts to delete
+     */
+    where?: AlertWhereInput
+    /**
+     * Limit how many Alerts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Alert.destination
+   */
+  export type Alert$destinationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TourismSite
+     */
+    select?: TourismSiteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TourismSite
+     */
+    omit?: TourismSiteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TourismSiteInclude<ExtArgs> | null
+    where?: TourismSiteWhereInput
+  }
+
+  /**
+   * Alert.emergencyReport
+   */
+  export type Alert$emergencyReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmergencyReport
+     */
+    select?: EmergencyReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmergencyReport
+     */
+    omit?: EmergencyReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmergencyReportInclude<ExtArgs> | null
+    where?: EmergencyReportWhereInput
+  }
+
+  /**
+   * Alert.acknowledgedBy
+   */
+  export type Alert$acknowledgedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Alert without action
+   */
+  export type AlertDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+  }
+
 
   /**
    * Model EmergencyReport
@@ -2449,6 +3864,7 @@ export namespace Prisma {
     destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
     reporter?: boolean | UserDefaultArgs<ExtArgs>
     handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+    alert?: boolean | EmergencyReport$alertArgs<ExtArgs>
   }, ExtArgs["result"]["emergencyReport"]>
 
   export type EmergencyReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -2525,6 +3941,7 @@ export namespace Prisma {
     destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
     reporter?: boolean | UserDefaultArgs<ExtArgs>
     handler?: boolean | EmergencyReport$handlerArgs<ExtArgs>
+    alert?: boolean | EmergencyReport$alertArgs<ExtArgs>
   }
   export type EmergencyReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     destination?: boolean | TourismSiteDefaultArgs<ExtArgs>
@@ -2543,6 +3960,7 @@ export namespace Prisma {
       destination: Prisma.$TourismSitePayload<ExtArgs>
       reporter: Prisma.$UserPayload<ExtArgs>
       handler: Prisma.$UserPayload<ExtArgs> | null
+      alert: Prisma.$AlertPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2960,6 +4378,7 @@ export namespace Prisma {
     destination<T extends TourismSiteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TourismSiteDefaultArgs<ExtArgs>>): Prisma__TourismSiteClient<$Result.GetResult<Prisma.$TourismSitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     reporter<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     handler<T extends EmergencyReport$handlerArgs<ExtArgs> = {}>(args?: Subset<T, EmergencyReport$handlerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    alert<T extends EmergencyReport$alertArgs<ExtArgs> = {}>(args?: Subset<T, EmergencyReport$alertArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3419,6 +4838,25 @@ export namespace Prisma {
      */
     include?: UserInclude<ExtArgs> | null
     where?: UserWhereInput
+  }
+
+  /**
+   * EmergencyReport.alert
+   */
+  export type EmergencyReport$alertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    where?: AlertWhereInput
   }
 
   /**
@@ -13157,6 +14595,7 @@ export namespace Prisma {
     location?: boolean | LocationDefaultArgs<ExtArgs>
     emergencyReports?: boolean | TourismSite$emergencyReportsArgs<ExtArgs>
     tripReports?: boolean | TourismSite$tripReportsArgs<ExtArgs>
+    alerts?: boolean | TourismSite$alertsArgs<ExtArgs>
     _count?: boolean | TourismSiteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tourismSite"]>
 
@@ -13218,6 +14657,7 @@ export namespace Prisma {
     location?: boolean | LocationDefaultArgs<ExtArgs>
     emergencyReports?: boolean | TourismSite$emergencyReportsArgs<ExtArgs>
     tripReports?: boolean | TourismSite$tripReportsArgs<ExtArgs>
+    alerts?: boolean | TourismSite$alertsArgs<ExtArgs>
     _count?: boolean | TourismSiteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TourismSiteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13233,6 +14673,7 @@ export namespace Prisma {
       location: Prisma.$LocationPayload<ExtArgs>
       emergencyReports: Prisma.$EmergencyReportPayload<ExtArgs>[]
       tripReports: Prisma.$TripReportPayload<ExtArgs>[]
+      alerts: Prisma.$AlertPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13646,6 +15087,7 @@ export namespace Prisma {
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     emergencyReports<T extends TourismSite$emergencyReportsArgs<ExtArgs> = {}>(args?: Subset<T, TourismSite$emergencyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tripReports<T extends TourismSite$tripReportsArgs<ExtArgs> = {}>(args?: Subset<T, TourismSite$tripReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    alerts<T extends TourismSite$alertsArgs<ExtArgs> = {}>(args?: Subset<T, TourismSite$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14133,6 +15575,30 @@ export namespace Prisma {
   }
 
   /**
+   * TourismSite.alerts
+   */
+  export type TourismSite$alertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    where?: AlertWhereInput
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    cursor?: AlertWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
    * TourismSite without action
    */
   export type TourismSiteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14396,6 +15862,7 @@ export namespace Prisma {
     tripReportReviewHistory?: boolean | User$tripReportReviewHistoryArgs<ExtArgs>
     emergencyReports?: boolean | User$emergencyReportsArgs<ExtArgs>
     handledEmergencyReports?: boolean | User$handledEmergencyReportsArgs<ExtArgs>
+    acknowledgedAlerts?: boolean | User$acknowledgedAlertsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -14465,6 +15932,7 @@ export namespace Prisma {
     tripReportReviewHistory?: boolean | User$tripReportReviewHistoryArgs<ExtArgs>
     emergencyReports?: boolean | User$emergencyReportsArgs<ExtArgs>
     handledEmergencyReports?: boolean | User$handledEmergencyReportsArgs<ExtArgs>
+    acknowledgedAlerts?: boolean | User$acknowledgedAlertsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14488,6 +15956,7 @@ export namespace Prisma {
       tripReportReviewHistory: Prisma.$TripReportReviewPayload<ExtArgs>[]
       emergencyReports: Prisma.$EmergencyReportPayload<ExtArgs>[]
       handledEmergencyReports: Prisma.$EmergencyReportPayload<ExtArgs>[]
+      acknowledgedAlerts: Prisma.$AlertPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14907,6 +16376,7 @@ export namespace Prisma {
     tripReportReviewHistory<T extends User$tripReportReviewHistoryArgs<ExtArgs> = {}>(args?: Subset<T, User$tripReportReviewHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TripReportReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     emergencyReports<T extends User$emergencyReportsArgs<ExtArgs> = {}>(args?: Subset<T, User$emergencyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     handledEmergencyReports<T extends User$handledEmergencyReportsArgs<ExtArgs> = {}>(args?: Subset<T, User$handledEmergencyReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    acknowledgedAlerts<T extends User$acknowledgedAlertsArgs<ExtArgs> = {}>(args?: Subset<T, User$acknowledgedAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15552,6 +17022,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.acknowledgedAlerts
+   */
+  export type User$acknowledgedAlertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    where?: AlertWhereInput
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    cursor?: AlertWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -15582,6 +17076,27 @@ export namespace Prisma {
   };
 
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+  export const AlertScalarFieldEnum: {
+    id: 'id',
+    alertCode: 'alertCode',
+    type: 'type',
+    severity: 'severity',
+    title: 'title',
+    message: 'message',
+    source: 'source',
+    status: 'status',
+    destinationId: 'destinationId',
+    emergencyReportId: 'emergencyReportId',
+    acknowledgedById: 'acknowledgedById',
+    acknowledgedAt: 'acknowledgedAt',
+    resolvedAt: 'resolvedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AlertScalarFieldEnum = (typeof AlertScalarFieldEnum)[keyof typeof AlertScalarFieldEnum]
 
 
   export const EmergencyReportScalarFieldEnum: {
@@ -15832,6 +17347,62 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'AlertType'
+   */
+  export type EnumAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertType'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertType[]'
+   */
+  export type ListEnumAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertSeverity'
+   */
+  export type EnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertSeverity'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertSeverity[]'
+   */
+  export type ListEnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertSeverity[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertStatus'
+   */
+  export type EnumAlertStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertStatus[]'
+   */
+  export type ListEnumAlertStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime'
+   */
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
    * Reference to a field of type 'EmergencyCategory'
    */
   export type EnumEmergencyCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyCategory'>
@@ -15870,20 +17441,6 @@ export namespace Prisma {
    * Reference to a field of type 'EmergencyStatus[]'
    */
   export type ListEnumEmergencyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmergencyStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'DateTime'
-   */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-  /**
-   * Reference to a field of type 'DateTime[]'
-   */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -16065,6 +17622,117 @@ export namespace Prisma {
    */
 
 
+  export type AlertWhereInput = {
+    AND?: AlertWhereInput | AlertWhereInput[]
+    OR?: AlertWhereInput[]
+    NOT?: AlertWhereInput | AlertWhereInput[]
+    id?: UuidFilter<"Alert"> | string
+    alertCode?: StringFilter<"Alert"> | string
+    type?: EnumAlertTypeFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringFilter<"Alert"> | string
+    message?: StringFilter<"Alert"> | string
+    source?: StringFilter<"Alert"> | string
+    status?: EnumAlertStatusFilter<"Alert"> | $Enums.AlertStatus
+    destinationId?: UuidNullableFilter<"Alert"> | string | null
+    emergencyReportId?: UuidNullableFilter<"Alert"> | string | null
+    acknowledgedById?: StringNullableFilter<"Alert"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"Alert"> | Date | string | null
+    resolvedAt?: DateTimeNullableFilter<"Alert"> | Date | string | null
+    createdAt?: DateTimeFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeFilter<"Alert"> | Date | string
+    destination?: XOR<TourismSiteNullableScalarRelationFilter, TourismSiteWhereInput> | null
+    emergencyReport?: XOR<EmergencyReportNullableScalarRelationFilter, EmergencyReportWhereInput> | null
+    acknowledgedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type AlertOrderByWithRelationInput = {
+    id?: SortOrder
+    alertCode?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    destinationId?: SortOrderInput | SortOrder
+    emergencyReportId?: SortOrderInput | SortOrder
+    acknowledgedById?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    destination?: TourismSiteOrderByWithRelationInput
+    emergencyReport?: EmergencyReportOrderByWithRelationInput
+    acknowledgedBy?: UserOrderByWithRelationInput
+  }
+
+  export type AlertWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    alertCode?: string
+    emergencyReportId?: string
+    AND?: AlertWhereInput | AlertWhereInput[]
+    OR?: AlertWhereInput[]
+    NOT?: AlertWhereInput | AlertWhereInput[]
+    type?: EnumAlertTypeFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringFilter<"Alert"> | string
+    message?: StringFilter<"Alert"> | string
+    source?: StringFilter<"Alert"> | string
+    status?: EnumAlertStatusFilter<"Alert"> | $Enums.AlertStatus
+    destinationId?: UuidNullableFilter<"Alert"> | string | null
+    acknowledgedById?: StringNullableFilter<"Alert"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"Alert"> | Date | string | null
+    resolvedAt?: DateTimeNullableFilter<"Alert"> | Date | string | null
+    createdAt?: DateTimeFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeFilter<"Alert"> | Date | string
+    destination?: XOR<TourismSiteNullableScalarRelationFilter, TourismSiteWhereInput> | null
+    emergencyReport?: XOR<EmergencyReportNullableScalarRelationFilter, EmergencyReportWhereInput> | null
+    acknowledgedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "alertCode" | "emergencyReportId">
+
+  export type AlertOrderByWithAggregationInput = {
+    id?: SortOrder
+    alertCode?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    destinationId?: SortOrderInput | SortOrder
+    emergencyReportId?: SortOrderInput | SortOrder
+    acknowledgedById?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AlertCountOrderByAggregateInput
+    _max?: AlertMaxOrderByAggregateInput
+    _min?: AlertMinOrderByAggregateInput
+  }
+
+  export type AlertScalarWhereWithAggregatesInput = {
+    AND?: AlertScalarWhereWithAggregatesInput | AlertScalarWhereWithAggregatesInput[]
+    OR?: AlertScalarWhereWithAggregatesInput[]
+    NOT?: AlertScalarWhereWithAggregatesInput | AlertScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Alert"> | string
+    alertCode?: StringWithAggregatesFilter<"Alert"> | string
+    type?: EnumAlertTypeWithAggregatesFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityWithAggregatesFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringWithAggregatesFilter<"Alert"> | string
+    message?: StringWithAggregatesFilter<"Alert"> | string
+    source?: StringWithAggregatesFilter<"Alert"> | string
+    status?: EnumAlertStatusWithAggregatesFilter<"Alert"> | $Enums.AlertStatus
+    destinationId?: UuidNullableWithAggregatesFilter<"Alert"> | string | null
+    emergencyReportId?: UuidNullableWithAggregatesFilter<"Alert"> | string | null
+    acknowledgedById?: StringNullableWithAggregatesFilter<"Alert"> | string | null
+    acknowledgedAt?: DateTimeNullableWithAggregatesFilter<"Alert"> | Date | string | null
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"Alert"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Alert"> | Date | string
+  }
+
   export type EmergencyReportWhereInput = {
     AND?: EmergencyReportWhereInput | EmergencyReportWhereInput[]
     OR?: EmergencyReportWhereInput[]
@@ -16090,6 +17758,7 @@ export namespace Prisma {
     destination?: XOR<TourismSiteScalarRelationFilter, TourismSiteWhereInput>
     reporter?: XOR<UserScalarRelationFilter, UserWhereInput>
     handler?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    alert?: XOR<AlertNullableScalarRelationFilter, AlertWhereInput> | null
   }
 
   export type EmergencyReportOrderByWithRelationInput = {
@@ -16114,6 +17783,7 @@ export namespace Prisma {
     destination?: TourismSiteOrderByWithRelationInput
     reporter?: UserOrderByWithRelationInput
     handler?: UserOrderByWithRelationInput
+    alert?: AlertOrderByWithRelationInput
   }
 
   export type EmergencyReportWhereUniqueInput = Prisma.AtLeast<{
@@ -16141,6 +17811,7 @@ export namespace Prisma {
     destination?: XOR<TourismSiteScalarRelationFilter, TourismSiteWhereInput>
     reporter?: XOR<UserScalarRelationFilter, UserWhereInput>
     handler?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    alert?: XOR<AlertNullableScalarRelationFilter, AlertWhereInput> | null
   }, "id" | "reportCode">
 
   export type EmergencyReportOrderByWithAggregationInput = {
@@ -16938,6 +18609,7 @@ export namespace Prisma {
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
     emergencyReports?: EmergencyReportListRelationFilter
     tripReports?: TripReportListRelationFilter
+    alerts?: AlertListRelationFilter
   }
 
   export type TourismSiteOrderByWithRelationInput = {
@@ -16958,6 +18630,7 @@ export namespace Prisma {
     location?: LocationOrderByWithRelationInput
     emergencyReports?: EmergencyReportOrderByRelationAggregateInput
     tripReports?: TripReportOrderByRelationAggregateInput
+    alerts?: AlertOrderByRelationAggregateInput
   }
 
   export type TourismSiteWhereUniqueInput = Prisma.AtLeast<{
@@ -16981,6 +18654,7 @@ export namespace Prisma {
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
     emergencyReports?: EmergencyReportListRelationFilter
     tripReports?: TripReportListRelationFilter
+    alerts?: AlertListRelationFilter
   }, "id">
 
   export type TourismSiteOrderByWithAggregationInput = {
@@ -17052,6 +18726,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewListRelationFilter
     emergencyReports?: EmergencyReportListRelationFilter
     handledEmergencyReports?: EmergencyReportListRelationFilter
+    acknowledgedAlerts?: AlertListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -17078,6 +18753,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewOrderByRelationAggregateInput
     emergencyReports?: EmergencyReportOrderByRelationAggregateInput
     handledEmergencyReports?: EmergencyReportOrderByRelationAggregateInput
+    acknowledgedAlerts?: AlertOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -17107,6 +18783,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewListRelationFilter
     emergencyReports?: EmergencyReportListRelationFilter
     handledEmergencyReports?: EmergencyReportListRelationFilter
+    acknowledgedAlerts?: AlertListRelationFilter
   }, "id" | "email" | "phone">
 
   export type UserOrderByWithAggregationInput = {
@@ -17149,6 +18826,129 @@ export namespace Prisma {
     updatedBy?: StringNullableWithAggregatesFilter<"User"> | string | null
   }
 
+  export type AlertCreateInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination?: TourismSiteCreateNestedOneWithoutAlertsInput
+    emergencyReport?: EmergencyReportCreateNestedOneWithoutAlertInput
+    acknowledgedBy?: UserCreateNestedOneWithoutAcknowledgedAlertsInput
+  }
+
+  export type AlertUncheckedCreateInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    destinationId?: string | null
+    emergencyReportId?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AlertUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneWithoutAlertsNestedInput
+    emergencyReport?: EmergencyReportUpdateOneWithoutAlertNestedInput
+    acknowledgedBy?: UserUpdateOneWithoutAcknowledgedAlertsNestedInput
+  }
+
+  export type AlertUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    destinationId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyReportId?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertCreateManyInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    destinationId?: string | null
+    emergencyReportId?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AlertUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    destinationId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyReportId?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type EmergencyReportCreateInput = {
     id?: string
     reportCode: string
@@ -17168,6 +18968,7 @@ export namespace Prisma {
     destination: TourismSiteCreateNestedOneWithoutEmergencyReportsInput
     reporter: UserCreateNestedOneWithoutEmergencyReportsInput
     handler?: UserCreateNestedOneWithoutHandledEmergencyReportsInput
+    alert?: AlertCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportUncheckedCreateInput = {
@@ -17189,6 +18990,7 @@ export namespace Prisma {
     closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    alert?: AlertUncheckedCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportUpdateInput = {
@@ -17210,6 +19012,7 @@ export namespace Prisma {
     destination?: TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput
     reporter?: UserUpdateOneRequiredWithoutEmergencyReportsNestedInput
     handler?: UserUpdateOneWithoutHandledEmergencyReportsNestedInput
+    alert?: AlertUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportUncheckedUpdateInput = {
@@ -17231,6 +19034,7 @@ export namespace Prisma {
     closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    alert?: AlertUncheckedUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportCreateManyInput = {
@@ -18128,6 +19932,7 @@ export namespace Prisma {
     location: LocationCreateNestedOneWithoutTourismSitesInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportCreateNestedManyWithoutDestinationInput
+    alerts?: AlertCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUncheckedCreateInput = {
@@ -18147,6 +19952,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUpdateInput = {
@@ -18166,6 +19972,7 @@ export namespace Prisma {
     location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateInput = {
@@ -18185,6 +19992,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteCreateManyInput = {
@@ -18259,6 +20067,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -18283,6 +20092,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUpdateInput = {
@@ -18307,6 +20117,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -18331,6 +20142,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -18409,18 +20221,37 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type EnumEmergencyCategoryFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyCategoryFilter<$PrismaModel> | $Enums.EmergencyCategory
+  export type EnumAlertTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeFilter<$PrismaModel> | $Enums.AlertType
   }
 
-  export type EnumEmergencyUrgencyFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyUrgencyFilter<$PrismaModel> | $Enums.EmergencyUrgency
+  export type EnumAlertSeverityFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityFilter<$PrismaModel> | $Enums.AlertSeverity
+  }
+
+  export type EnumAlertStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertStatus | EnumAlertStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertStatusFilter<$PrismaModel> | $Enums.AlertStatus
+  }
+
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -18436,13 +20267,6 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type EnumEmergencyStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyStatusFilter<$PrismaModel> | $Enums.EmergencyStatus
   }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
@@ -18467,14 +20291,14 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type TourismSiteScalarRelationFilter = {
-    is?: TourismSiteWhereInput
-    isNot?: TourismSiteWhereInput
+  export type TourismSiteNullableScalarRelationFilter = {
+    is?: TourismSiteWhereInput | null
+    isNot?: TourismSiteWhereInput | null
   }
 
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
+  export type EmergencyReportNullableScalarRelationFilter = {
+    is?: EmergencyReportWhereInput | null
+    isNot?: EmergencyReportWhereInput | null
   }
 
   export type UserNullableScalarRelationFilter = {
@@ -18485,6 +20309,220 @@ export namespace Prisma {
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type AlertCountOrderByAggregateInput = {
+    id?: SortOrder
+    alertCode?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    destinationId?: SortOrder
+    emergencyReportId?: SortOrder
+    acknowledgedById?: SortOrder
+    acknowledgedAt?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AlertMaxOrderByAggregateInput = {
+    id?: SortOrder
+    alertCode?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    destinationId?: SortOrder
+    emergencyReportId?: SortOrder
+    acknowledgedById?: SortOrder
+    acknowledgedAt?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AlertMinOrderByAggregateInput = {
+    id?: SortOrder
+    alertCode?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    destinationId?: SortOrder
+    emergencyReportId?: SortOrder
+    acknowledgedById?: SortOrder
+    acknowledgedAt?: SortOrder
+    resolvedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type EnumAlertTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeWithAggregatesFilter<$PrismaModel> | $Enums.AlertType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertTypeFilter<$PrismaModel>
+    _max?: NestedEnumAlertTypeFilter<$PrismaModel>
+  }
+
+  export type EnumAlertSeverityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityWithAggregatesFilter<$PrismaModel> | $Enums.AlertSeverity
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertSeverityFilter<$PrismaModel>
+    _max?: NestedEnumAlertSeverityFilter<$PrismaModel>
+  }
+
+  export type EnumAlertStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertStatus | EnumAlertStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertStatusWithAggregatesFilter<$PrismaModel> | $Enums.AlertStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertStatusFilter<$PrismaModel>
+    _max?: NestedEnumAlertStatusFilter<$PrismaModel>
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type EnumEmergencyCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyCategoryFilter<$PrismaModel> | $Enums.EmergencyCategory
+  }
+
+  export type EnumEmergencyUrgencyFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyUrgencyFilter<$PrismaModel> | $Enums.EmergencyUrgency
+  }
+
+  export type EnumEmergencyStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyStatusFilter<$PrismaModel> | $Enums.EmergencyStatus
+  }
+
+  export type TourismSiteScalarRelationFilter = {
+    is?: TourismSiteWhereInput
+    isNot?: TourismSiteWhereInput
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type AlertNullableScalarRelationFilter = {
+    is?: AlertWhereInput | null
+    isNot?: AlertWhereInput | null
   }
 
   export type EmergencyReportCountOrderByAggregateInput = {
@@ -18550,39 +20588,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
   export type EnumEmergencyCategoryWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
     in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
@@ -18603,24 +20608,6 @@ export namespace Prisma {
     _max?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
   }
 
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type EnumEmergencyStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
     in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
@@ -18629,34 +20616,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEmergencyStatusFilter<$PrismaModel>
     _max?: NestedEnumEmergencyStatusFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -19386,11 +21345,21 @@ export namespace Prisma {
     none?: TripReportWhereInput
   }
 
+  export type AlertListRelationFilter = {
+    every?: AlertWhereInput
+    some?: AlertWhereInput
+    none?: AlertWhereInput
+  }
+
   export type EmergencyReportOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type TripReportOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AlertOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -19580,6 +21549,82 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type TourismSiteCreateNestedOneWithoutAlertsInput = {
+    create?: XOR<TourismSiteCreateWithoutAlertsInput, TourismSiteUncheckedCreateWithoutAlertsInput>
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutAlertsInput
+    connect?: TourismSiteWhereUniqueInput
+  }
+
+  export type EmergencyReportCreateNestedOneWithoutAlertInput = {
+    create?: XOR<EmergencyReportCreateWithoutAlertInput, EmergencyReportUncheckedCreateWithoutAlertInput>
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutAlertInput
+    connect?: EmergencyReportWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutAcknowledgedAlertsInput = {
+    create?: XOR<UserCreateWithoutAcknowledgedAlertsInput, UserUncheckedCreateWithoutAcknowledgedAlertsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAcknowledgedAlertsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type StringFieldUpdateOperationsInput = {
+    set?: string
+  }
+
+  export type EnumAlertTypeFieldUpdateOperationsInput = {
+    set?: $Enums.AlertType
+  }
+
+  export type EnumAlertSeverityFieldUpdateOperationsInput = {
+    set?: $Enums.AlertSeverity
+  }
+
+  export type EnumAlertStatusFieldUpdateOperationsInput = {
+    set?: $Enums.AlertStatus
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type TourismSiteUpdateOneWithoutAlertsNestedInput = {
+    create?: XOR<TourismSiteCreateWithoutAlertsInput, TourismSiteUncheckedCreateWithoutAlertsInput>
+    connectOrCreate?: TourismSiteCreateOrConnectWithoutAlertsInput
+    upsert?: TourismSiteUpsertWithoutAlertsInput
+    disconnect?: TourismSiteWhereInput | boolean
+    delete?: TourismSiteWhereInput | boolean
+    connect?: TourismSiteWhereUniqueInput
+    update?: XOR<XOR<TourismSiteUpdateToOneWithWhereWithoutAlertsInput, TourismSiteUpdateWithoutAlertsInput>, TourismSiteUncheckedUpdateWithoutAlertsInput>
+  }
+
+  export type EmergencyReportUpdateOneWithoutAlertNestedInput = {
+    create?: XOR<EmergencyReportCreateWithoutAlertInput, EmergencyReportUncheckedCreateWithoutAlertInput>
+    connectOrCreate?: EmergencyReportCreateOrConnectWithoutAlertInput
+    upsert?: EmergencyReportUpsertWithoutAlertInput
+    disconnect?: EmergencyReportWhereInput | boolean
+    delete?: EmergencyReportWhereInput | boolean
+    connect?: EmergencyReportWhereUniqueInput
+    update?: XOR<XOR<EmergencyReportUpdateToOneWithWhereWithoutAlertInput, EmergencyReportUpdateWithoutAlertInput>, EmergencyReportUncheckedUpdateWithoutAlertInput>
+  }
+
+  export type UserUpdateOneWithoutAcknowledgedAlertsNestedInput = {
+    create?: XOR<UserCreateWithoutAcknowledgedAlertsInput, UserUncheckedCreateWithoutAcknowledgedAlertsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAcknowledgedAlertsInput
+    upsert?: UserUpsertWithoutAcknowledgedAlertsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAcknowledgedAlertsInput, UserUpdateWithoutAcknowledgedAlertsInput>, UserUncheckedUpdateWithoutAcknowledgedAlertsInput>
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
   export type TourismSiteCreateNestedOneWithoutEmergencyReportsInput = {
     create?: XOR<TourismSiteCreateWithoutEmergencyReportsInput, TourismSiteUncheckedCreateWithoutEmergencyReportsInput>
     connectOrCreate?: TourismSiteCreateOrConnectWithoutEmergencyReportsInput
@@ -19598,8 +21643,16 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type StringFieldUpdateOperationsInput = {
-    set?: string
+  export type AlertCreateNestedOneWithoutEmergencyReportInput = {
+    create?: XOR<AlertCreateWithoutEmergencyReportInput, AlertUncheckedCreateWithoutEmergencyReportInput>
+    connectOrCreate?: AlertCreateOrConnectWithoutEmergencyReportInput
+    connect?: AlertWhereUniqueInput
+  }
+
+  export type AlertUncheckedCreateNestedOneWithoutEmergencyReportInput = {
+    create?: XOR<AlertCreateWithoutEmergencyReportInput, AlertUncheckedCreateWithoutEmergencyReportInput>
+    connectOrCreate?: AlertCreateOrConnectWithoutEmergencyReportInput
+    connect?: AlertWhereUniqueInput
   }
 
   export type EnumEmergencyCategoryFieldUpdateOperationsInput = {
@@ -19610,20 +21663,8 @@ export namespace Prisma {
     set?: $Enums.EmergencyUrgency
   }
 
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
-  }
-
   export type EnumEmergencyStatusFieldUpdateOperationsInput = {
     set?: $Enums.EmergencyStatus
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput = {
@@ -19650,6 +21691,26 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutHandledEmergencyReportsInput, UserUpdateWithoutHandledEmergencyReportsInput>, UserUncheckedUpdateWithoutHandledEmergencyReportsInput>
+  }
+
+  export type AlertUpdateOneWithoutEmergencyReportNestedInput = {
+    create?: XOR<AlertCreateWithoutEmergencyReportInput, AlertUncheckedCreateWithoutEmergencyReportInput>
+    connectOrCreate?: AlertCreateOrConnectWithoutEmergencyReportInput
+    upsert?: AlertUpsertWithoutEmergencyReportInput
+    disconnect?: AlertWhereInput | boolean
+    delete?: AlertWhereInput | boolean
+    connect?: AlertWhereUniqueInput
+    update?: XOR<XOR<AlertUpdateToOneWithWhereWithoutEmergencyReportInput, AlertUpdateWithoutEmergencyReportInput>, AlertUncheckedUpdateWithoutEmergencyReportInput>
+  }
+
+  export type AlertUncheckedUpdateOneWithoutEmergencyReportNestedInput = {
+    create?: XOR<AlertCreateWithoutEmergencyReportInput, AlertUncheckedCreateWithoutEmergencyReportInput>
+    connectOrCreate?: AlertCreateOrConnectWithoutEmergencyReportInput
+    upsert?: AlertUpsertWithoutEmergencyReportInput
+    disconnect?: AlertWhereInput | boolean
+    delete?: AlertWhereInput | boolean
+    connect?: AlertWhereUniqueInput
+    update?: XOR<XOR<AlertUpdateToOneWithWhereWithoutEmergencyReportInput, AlertUpdateWithoutEmergencyReportInput>, AlertUncheckedUpdateWithoutEmergencyReportInput>
   }
 
   export type WeatherLogCreateNestedManyWithoutLocationInput = {
@@ -20052,6 +22113,13 @@ export namespace Prisma {
     connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
   }
 
+  export type AlertCreateNestedManyWithoutDestinationInput = {
+    create?: XOR<AlertCreateWithoutDestinationInput, AlertUncheckedCreateWithoutDestinationInput> | AlertCreateWithoutDestinationInput[] | AlertUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutDestinationInput | AlertCreateOrConnectWithoutDestinationInput[]
+    createMany?: AlertCreateManyDestinationInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+  }
+
   export type EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput = {
     create?: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput> | EmergencyReportCreateWithoutDestinationInput[] | EmergencyReportUncheckedCreateWithoutDestinationInput[]
     connectOrCreate?: EmergencyReportCreateOrConnectWithoutDestinationInput | EmergencyReportCreateOrConnectWithoutDestinationInput[]
@@ -20064,6 +22132,13 @@ export namespace Prisma {
     connectOrCreate?: TripReportCreateOrConnectWithoutDestinationInput | TripReportCreateOrConnectWithoutDestinationInput[]
     createMany?: TripReportCreateManyDestinationInputEnvelope
     connect?: TripReportWhereUniqueInput | TripReportWhereUniqueInput[]
+  }
+
+  export type AlertUncheckedCreateNestedManyWithoutDestinationInput = {
+    create?: XOR<AlertCreateWithoutDestinationInput, AlertUncheckedCreateWithoutDestinationInput> | AlertCreateWithoutDestinationInput[] | AlertUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutDestinationInput | AlertCreateOrConnectWithoutDestinationInput[]
+    createMany?: AlertCreateManyDestinationInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
   }
 
   export type EnumTourismStatusFieldUpdateOperationsInput = {
@@ -20118,6 +22193,20 @@ export namespace Prisma {
     deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
   }
 
+  export type AlertUpdateManyWithoutDestinationNestedInput = {
+    create?: XOR<AlertCreateWithoutDestinationInput, AlertUncheckedCreateWithoutDestinationInput> | AlertCreateWithoutDestinationInput[] | AlertUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutDestinationInput | AlertCreateOrConnectWithoutDestinationInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutDestinationInput | AlertUpsertWithWhereUniqueWithoutDestinationInput[]
+    createMany?: AlertCreateManyDestinationInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutDestinationInput | AlertUpdateWithWhereUniqueWithoutDestinationInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutDestinationInput | AlertUpdateManyWithWhereWithoutDestinationInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  }
+
   export type EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput = {
     create?: XOR<EmergencyReportCreateWithoutDestinationInput, EmergencyReportUncheckedCreateWithoutDestinationInput> | EmergencyReportCreateWithoutDestinationInput[] | EmergencyReportUncheckedCreateWithoutDestinationInput[]
     connectOrCreate?: EmergencyReportCreateOrConnectWithoutDestinationInput | EmergencyReportCreateOrConnectWithoutDestinationInput[]
@@ -20144,6 +22233,20 @@ export namespace Prisma {
     update?: TripReportUpdateWithWhereUniqueWithoutDestinationInput | TripReportUpdateWithWhereUniqueWithoutDestinationInput[]
     updateMany?: TripReportUpdateManyWithWhereWithoutDestinationInput | TripReportUpdateManyWithWhereWithoutDestinationInput[]
     deleteMany?: TripReportScalarWhereInput | TripReportScalarWhereInput[]
+  }
+
+  export type AlertUncheckedUpdateManyWithoutDestinationNestedInput = {
+    create?: XOR<AlertCreateWithoutDestinationInput, AlertUncheckedCreateWithoutDestinationInput> | AlertCreateWithoutDestinationInput[] | AlertUncheckedCreateWithoutDestinationInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutDestinationInput | AlertCreateOrConnectWithoutDestinationInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutDestinationInput | AlertUpsertWithWhereUniqueWithoutDestinationInput[]
+    createMany?: AlertCreateManyDestinationInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutDestinationInput | AlertUpdateWithWhereUniqueWithoutDestinationInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutDestinationInput | AlertUpdateManyWithWhereWithoutDestinationInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutCreatedUsersInput = {
@@ -20207,6 +22310,13 @@ export namespace Prisma {
     connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
   }
 
+  export type AlertCreateNestedManyWithoutAcknowledgedByInput = {
+    create?: XOR<AlertCreateWithoutAcknowledgedByInput, AlertUncheckedCreateWithoutAcknowledgedByInput> | AlertCreateWithoutAcknowledgedByInput[] | AlertUncheckedCreateWithoutAcknowledgedByInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAcknowledgedByInput | AlertCreateOrConnectWithoutAcknowledgedByInput[]
+    createMany?: AlertCreateManyAcknowledgedByInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutCreatorInput = {
     create?: XOR<UserCreateWithoutCreatorInput, UserUncheckedCreateWithoutCreatorInput> | UserCreateWithoutCreatorInput[] | UserUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCreatorInput | UserCreateOrConnectWithoutCreatorInput[]
@@ -20254,6 +22364,13 @@ export namespace Prisma {
     connectOrCreate?: EmergencyReportCreateOrConnectWithoutHandlerInput | EmergencyReportCreateOrConnectWithoutHandlerInput[]
     createMany?: EmergencyReportCreateManyHandlerInputEnvelope
     connect?: EmergencyReportWhereUniqueInput | EmergencyReportWhereUniqueInput[]
+  }
+
+  export type AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput = {
+    create?: XOR<AlertCreateWithoutAcknowledgedByInput, AlertUncheckedCreateWithoutAcknowledgedByInput> | AlertCreateWithoutAcknowledgedByInput[] | AlertUncheckedCreateWithoutAcknowledgedByInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAcknowledgedByInput | AlertCreateOrConnectWithoutAcknowledgedByInput[]
+    createMany?: AlertCreateManyAcknowledgedByInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
   }
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -20382,6 +22499,20 @@ export namespace Prisma {
     deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
   }
 
+  export type AlertUpdateManyWithoutAcknowledgedByNestedInput = {
+    create?: XOR<AlertCreateWithoutAcknowledgedByInput, AlertUncheckedCreateWithoutAcknowledgedByInput> | AlertCreateWithoutAcknowledgedByInput[] | AlertUncheckedCreateWithoutAcknowledgedByInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAcknowledgedByInput | AlertCreateOrConnectWithoutAcknowledgedByInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutAcknowledgedByInput | AlertUpsertWithWhereUniqueWithoutAcknowledgedByInput[]
+    createMany?: AlertCreateManyAcknowledgedByInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutAcknowledgedByInput | AlertUpdateWithWhereUniqueWithoutAcknowledgedByInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutAcknowledgedByInput | AlertUpdateManyWithWhereWithoutAcknowledgedByInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutCreatorNestedInput = {
     create?: XOR<UserCreateWithoutCreatorInput, UserUncheckedCreateWithoutCreatorInput> | UserCreateWithoutCreatorInput[] | UserUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: UserCreateOrConnectWithoutCreatorInput | UserCreateOrConnectWithoutCreatorInput[]
@@ -20480,6 +22611,20 @@ export namespace Prisma {
     deleteMany?: EmergencyReportScalarWhereInput | EmergencyReportScalarWhereInput[]
   }
 
+  export type AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput = {
+    create?: XOR<AlertCreateWithoutAcknowledgedByInput, AlertUncheckedCreateWithoutAcknowledgedByInput> | AlertCreateWithoutAcknowledgedByInput[] | AlertUncheckedCreateWithoutAcknowledgedByInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAcknowledgedByInput | AlertCreateOrConnectWithoutAcknowledgedByInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutAcknowledgedByInput | AlertUpsertWithWhereUniqueWithoutAcknowledgedByInput[]
+    createMany?: AlertCreateManyAcknowledgedByInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutAcknowledgedByInput | AlertUpdateWithWhereUniqueWithoutAcknowledgedByInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutAcknowledgedByInput | AlertUpdateManyWithWhereWithoutAcknowledgedByInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -20505,18 +22650,36 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type NestedEnumEmergencyCategoryFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyCategoryFilter<$PrismaModel> | $Enums.EmergencyCategory
+  export type NestedEnumAlertTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeFilter<$PrismaModel> | $Enums.AlertType
   }
 
-  export type NestedEnumEmergencyUrgencyFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyUrgencyFilter<$PrismaModel> | $Enums.EmergencyUrgency
+  export type NestedEnumAlertSeverityFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityFilter<$PrismaModel> | $Enums.AlertSeverity
+  }
+
+  export type NestedEnumAlertStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertStatus | EnumAlertStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertStatusFilter<$PrismaModel> | $Enums.AlertStatus
+  }
+
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -20531,13 +22694,6 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type NestedEnumEmergencyStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyStatusFilter<$PrismaModel> | $Enums.EmergencyStatus
   }
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
@@ -20604,24 +22760,59 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedEnumEmergencyCategoryWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyCategoryWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyCategory
+  export type NestedEnumAlertTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeWithAggregatesFilter<$PrismaModel> | $Enums.AlertType
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
-    _max?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
+    _min?: NestedEnumAlertTypeFilter<$PrismaModel>
+    _max?: NestedEnumAlertTypeFilter<$PrismaModel>
   }
 
-  export type NestedEnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyUrgency
+  export type NestedEnumAlertSeverityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityWithAggregatesFilter<$PrismaModel> | $Enums.AlertSeverity
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
-    _max?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
+    _min?: NestedEnumAlertSeverityFilter<$PrismaModel>
+    _max?: NestedEnumAlertSeverityFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAlertStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertStatus | EnumAlertStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertStatus[] | ListEnumAlertStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertStatusWithAggregatesFilter<$PrismaModel> | $Enums.AlertStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertStatusFilter<$PrismaModel>
+    _max?: NestedEnumAlertStatusFilter<$PrismaModel>
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -20639,27 +22830,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedEnumEmergencyStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumEmergencyStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumEmergencyStatusFilter<$PrismaModel>
-    _max?: NestedEnumEmergencyStatusFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -20688,6 +22858,57 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmergencyCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyCategoryFilter<$PrismaModel> | $Enums.EmergencyCategory
+  }
+
+  export type NestedEnumEmergencyUrgencyFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyUrgencyFilter<$PrismaModel> | $Enums.EmergencyUrgency
+  }
+
+  export type NestedEnumEmergencyStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyStatusFilter<$PrismaModel> | $Enums.EmergencyStatus
+  }
+
+  export type NestedEnumEmergencyCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyCategory | EnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyCategory[] | ListEnumEmergencyCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyCategoryWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyUrgency | EnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyUrgency[] | ListEnumEmergencyUrgencyFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyUrgencyWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyUrgency
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyUrgencyFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmergencyStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmergencyStatus | EnumEmergencyStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmergencyStatus[] | ListEnumEmergencyStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmergencyStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmergencyStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmergencyStatusFilter<$PrismaModel>
+    _max?: NestedEnumEmergencyStatusFilter<$PrismaModel>
   }
 
   export type NestedDecimalFilter<$PrismaModel = never> = {
@@ -20980,6 +23201,310 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type TourismSiteCreateWithoutAlertsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutTourismSitesInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutDestinationInput
+    tripReports?: TripReportCreateNestedManyWithoutDestinationInput
+  }
+
+  export type TourismSiteUncheckedCreateWithoutAlertsInput = {
+    id?: string
+    locationId: string
+    name: string
+    description?: string | null
+    category: string
+    address?: string | null
+    imageUrl?: string | null
+    status?: $Enums.TourismStatus
+    operationalStatus?: $Enums.OperationalStatus
+    capacityLimit?: number | null
+    openingTime?: Date | string | null
+    closingTime?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput
+    tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
+  }
+
+  export type TourismSiteCreateOrConnectWithoutAlertsInput = {
+    where: TourismSiteWhereUniqueInput
+    create: XOR<TourismSiteCreateWithoutAlertsInput, TourismSiteUncheckedCreateWithoutAlertsInput>
+  }
+
+  export type EmergencyReportCreateWithoutAlertInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination: TourismSiteCreateNestedOneWithoutEmergencyReportsInput
+    reporter: UserCreateNestedOneWithoutEmergencyReportsInput
+    handler?: UserCreateNestedOneWithoutHandledEmergencyReportsInput
+  }
+
+  export type EmergencyReportUncheckedCreateWithoutAlertInput = {
+    id?: string
+    reportCode: string
+    category: $Enums.EmergencyCategory
+    urgency?: $Enums.EmergencyUrgency
+    description: string
+    specificLocation?: string | null
+    initialAction?: string | null
+    photoUrl?: string | null
+    destinationId: string
+    reporterId: string
+    handledById?: string | null
+    status?: $Enums.EmergencyStatus
+    handlingNotes?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    closedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmergencyReportCreateOrConnectWithoutAlertInput = {
+    where: EmergencyReportWhereUniqueInput
+    create: XOR<EmergencyReportCreateWithoutAlertInput, EmergencyReportUncheckedCreateWithoutAlertInput>
+  }
+
+  export type UserCreateWithoutAcknowledgedAlertsInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UserCreateNestedManyWithoutCreatorInput
+    updater?: UserCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UserCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+  }
+
+  export type UserUncheckedCreateWithoutAcknowledgedAlertsInput = {
+    id?: string
+    role?: $Enums.UserRole
+    name: string
+    email: string
+    password: string
+    phone?: string | null
+    photo?: string | null
+    isActive?: boolean
+    emailVerified?: boolean
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: string | null
+    updatedBy?: string | null
+    createdUsers?: UserUncheckedCreateNestedManyWithoutCreatorInput
+    updatedUsers?: UserUncheckedCreateNestedManyWithoutUpdaterInput
+    tripReportsAsGuide?: TripReportUncheckedCreateNestedManyWithoutGuideInput
+    tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
+    tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
+    emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+  }
+
+  export type UserCreateOrConnectWithoutAcknowledgedAlertsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAcknowledgedAlertsInput, UserUncheckedCreateWithoutAcknowledgedAlertsInput>
+  }
+
+  export type TourismSiteUpsertWithoutAlertsInput = {
+    update: XOR<TourismSiteUpdateWithoutAlertsInput, TourismSiteUncheckedUpdateWithoutAlertsInput>
+    create: XOR<TourismSiteCreateWithoutAlertsInput, TourismSiteUncheckedCreateWithoutAlertsInput>
+    where?: TourismSiteWhereInput
+  }
+
+  export type TourismSiteUpdateToOneWithWhereWithoutAlertsInput = {
+    where?: TourismSiteWhereInput
+    data: XOR<TourismSiteUpdateWithoutAlertsInput, TourismSiteUncheckedUpdateWithoutAlertsInput>
+  }
+
+  export type TourismSiteUpdateWithoutAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutDestinationNestedInput
+    tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
+  }
+
+  export type TourismSiteUncheckedUpdateWithoutAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    locationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTourismStatusFieldUpdateOperationsInput | $Enums.TourismStatus
+    operationalStatus?: EnumOperationalStatusFieldUpdateOperationsInput | $Enums.OperationalStatus
+    capacityLimit?: NullableIntFieldUpdateOperationsInput | number | null
+    openingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closingTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput
+    tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
+  }
+
+  export type EmergencyReportUpsertWithoutAlertInput = {
+    update: XOR<EmergencyReportUpdateWithoutAlertInput, EmergencyReportUncheckedUpdateWithoutAlertInput>
+    create: XOR<EmergencyReportCreateWithoutAlertInput, EmergencyReportUncheckedCreateWithoutAlertInput>
+    where?: EmergencyReportWhereInput
+  }
+
+  export type EmergencyReportUpdateToOneWithWhereWithoutAlertInput = {
+    where?: EmergencyReportWhereInput
+    data: XOR<EmergencyReportUpdateWithoutAlertInput, EmergencyReportUncheckedUpdateWithoutAlertInput>
+  }
+
+  export type EmergencyReportUpdateWithoutAlertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    reporter?: UserUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    handler?: UserUpdateOneWithoutHandledEmergencyReportsNestedInput
+  }
+
+  export type EmergencyReportUncheckedUpdateWithoutAlertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reportCode?: StringFieldUpdateOperationsInput | string
+    category?: EnumEmergencyCategoryFieldUpdateOperationsInput | $Enums.EmergencyCategory
+    urgency?: EnumEmergencyUrgencyFieldUpdateOperationsInput | $Enums.EmergencyUrgency
+    description?: StringFieldUpdateOperationsInput | string
+    specificLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    initialAction?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    destinationId?: StringFieldUpdateOperationsInput | string
+    reporterId?: StringFieldUpdateOperationsInput | string
+    handledById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumEmergencyStatusFieldUpdateOperationsInput | $Enums.EmergencyStatus
+    handlingNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutAcknowledgedAlertsInput = {
+    update: XOR<UserUpdateWithoutAcknowledgedAlertsInput, UserUncheckedUpdateWithoutAcknowledgedAlertsInput>
+    create: XOR<UserCreateWithoutAcknowledgedAlertsInput, UserUncheckedCreateWithoutAcknowledgedAlertsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAcknowledgedAlertsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAcknowledgedAlertsInput, UserUncheckedUpdateWithoutAcknowledgedAlertsInput>
+  }
+
+  export type UserUpdateWithoutAcknowledgedAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UserUpdateManyWithoutCreatorNestedInput
+    updater?: UserUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UserUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAcknowledgedAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdUsers?: UserUncheckedUpdateManyWithoutCreatorNestedInput
+    updatedUsers?: UserUncheckedUpdateManyWithoutUpdaterNestedInput
+    tripReportsAsGuide?: TripReportUncheckedUpdateManyWithoutGuideNestedInput
+    tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
+    tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+  }
+
   export type TourismSiteCreateWithoutEmergencyReportsInput = {
     id?: string
     name: string
@@ -20996,6 +23521,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutTourismSitesInput
     tripReports?: TripReportCreateNestedManyWithoutDestinationInput
+    alerts?: AlertCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUncheckedCreateWithoutEmergencyReportsInput = {
@@ -21014,6 +23540,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteCreateOrConnectWithoutEmergencyReportsInput = {
@@ -21042,6 +23569,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutEmergencyReportsInput = {
@@ -21065,6 +23593,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutEmergencyReportsInput = {
@@ -21093,6 +23622,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutHandledEmergencyReportsInput = {
@@ -21116,11 +23646,51 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutHandledEmergencyReportsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutHandledEmergencyReportsInput, UserUncheckedCreateWithoutHandledEmergencyReportsInput>
+  }
+
+  export type AlertCreateWithoutEmergencyReportInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination?: TourismSiteCreateNestedOneWithoutAlertsInput
+    acknowledgedBy?: UserCreateNestedOneWithoutAcknowledgedAlertsInput
+  }
+
+  export type AlertUncheckedCreateWithoutEmergencyReportInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    destinationId?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AlertCreateOrConnectWithoutEmergencyReportInput = {
+    where: AlertWhereUniqueInput
+    create: XOR<AlertCreateWithoutEmergencyReportInput, AlertUncheckedCreateWithoutEmergencyReportInput>
   }
 
   export type TourismSiteUpsertWithoutEmergencyReportsInput = {
@@ -21150,6 +23720,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
     tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateWithoutEmergencyReportsInput = {
@@ -21168,6 +23739,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
   export type UserUpsertWithoutEmergencyReportsInput = {
@@ -21202,6 +23774,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEmergencyReportsInput = {
@@ -21225,6 +23798,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUpsertWithoutHandledEmergencyReportsInput = {
@@ -21259,6 +23833,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHandledEmergencyReportsInput = {
@@ -21282,6 +23857,52 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+  }
+
+  export type AlertUpsertWithoutEmergencyReportInput = {
+    update: XOR<AlertUpdateWithoutEmergencyReportInput, AlertUncheckedUpdateWithoutEmergencyReportInput>
+    create: XOR<AlertCreateWithoutEmergencyReportInput, AlertUncheckedCreateWithoutEmergencyReportInput>
+    where?: AlertWhereInput
+  }
+
+  export type AlertUpdateToOneWithWhereWithoutEmergencyReportInput = {
+    where?: AlertWhereInput
+    data: XOR<AlertUpdateWithoutEmergencyReportInput, AlertUncheckedUpdateWithoutEmergencyReportInput>
+  }
+
+  export type AlertUpdateWithoutEmergencyReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneWithoutAlertsNestedInput
+    acknowledgedBy?: UserUpdateOneWithoutAcknowledgedAlertsNestedInput
+  }
+
+  export type AlertUncheckedUpdateWithoutEmergencyReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    destinationId?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WeatherLogCreateWithoutLocationInput = {
@@ -21344,6 +23965,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     emergencyReports?: EmergencyReportCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportCreateNestedManyWithoutDestinationInput
+    alerts?: AlertCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUncheckedCreateWithoutLocationInput = {
@@ -21362,6 +23984,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput
     tripReports?: TripReportUncheckedCreateNestedManyWithoutDestinationInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteCreateOrConnectWithoutLocationInput = {
@@ -21694,6 +24317,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutTripReportsAsGuideInput = {
@@ -21717,6 +24341,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutTripReportsAsGuideInput = {
@@ -21740,6 +24365,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutTourismSitesInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutDestinationInput
+    alerts?: AlertCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteUncheckedCreateWithoutTripReportsInput = {
@@ -21758,6 +24384,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutDestinationInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutDestinationInput
   }
 
   export type TourismSiteCreateOrConnectWithoutTripReportsInput = {
@@ -21786,6 +24413,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutTripReportsReviewedInput = {
@@ -21809,6 +24437,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutTripReportsReviewedInput = {
@@ -21898,6 +24527,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTripReportsAsGuideInput = {
@@ -21921,6 +24551,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type TourismSiteUpsertWithoutTripReportsInput = {
@@ -21950,6 +24581,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutTourismSitesNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateWithoutTripReportsInput = {
@@ -21968,6 +24600,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
   export type UserUpsertWithoutTripReportsReviewedInput = {
@@ -22002,6 +24635,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTripReportsReviewedInput = {
@@ -22025,6 +24659,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type TripReportPhotoUpsertWithWhereUniqueWithoutTripReportInput = {
@@ -22268,6 +24903,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutTripReportReviewHistoryInput = {
@@ -22291,6 +24927,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutTripReportReviewHistoryInput = {
@@ -22389,6 +25026,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTripReportReviewHistoryInput = {
@@ -22412,6 +25050,7 @@ export namespace Prisma {
     tripReportsReviewed?: TripReportUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type LocationCreateWithoutTourismSitesInput = {
@@ -22461,6 +25100,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     reporter: UserCreateNestedOneWithoutEmergencyReportsInput
     handler?: UserCreateNestedOneWithoutHandledEmergencyReportsInput
+    alert?: AlertCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportUncheckedCreateWithoutDestinationInput = {
@@ -22481,6 +25121,7 @@ export namespace Prisma {
     closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    alert?: AlertUncheckedCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportCreateOrConnectWithoutDestinationInput = {
@@ -22548,6 +25189,50 @@ export namespace Prisma {
 
   export type TripReportCreateManyDestinationInputEnvelope = {
     data: TripReportCreateManyDestinationInput | TripReportCreateManyDestinationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AlertCreateWithoutDestinationInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    emergencyReport?: EmergencyReportCreateNestedOneWithoutAlertInput
+    acknowledgedBy?: UserCreateNestedOneWithoutAcknowledgedAlertsInput
+  }
+
+  export type AlertUncheckedCreateWithoutDestinationInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    emergencyReportId?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AlertCreateOrConnectWithoutDestinationInput = {
+    where: AlertWhereUniqueInput
+    create: XOR<AlertCreateWithoutDestinationInput, AlertUncheckedCreateWithoutDestinationInput>
+  }
+
+  export type AlertCreateManyDestinationInputEnvelope = {
+    data: AlertCreateManyDestinationInput | AlertCreateManyDestinationInput[]
     skipDuplicates?: boolean
   }
 
@@ -22668,6 +25353,43 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TripReport"> | Date | string
   }
 
+  export type AlertUpsertWithWhereUniqueWithoutDestinationInput = {
+    where: AlertWhereUniqueInput
+    update: XOR<AlertUpdateWithoutDestinationInput, AlertUncheckedUpdateWithoutDestinationInput>
+    create: XOR<AlertCreateWithoutDestinationInput, AlertUncheckedCreateWithoutDestinationInput>
+  }
+
+  export type AlertUpdateWithWhereUniqueWithoutDestinationInput = {
+    where: AlertWhereUniqueInput
+    data: XOR<AlertUpdateWithoutDestinationInput, AlertUncheckedUpdateWithoutDestinationInput>
+  }
+
+  export type AlertUpdateManyWithWhereWithoutDestinationInput = {
+    where: AlertScalarWhereInput
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyWithoutDestinationInput>
+  }
+
+  export type AlertScalarWhereInput = {
+    AND?: AlertScalarWhereInput | AlertScalarWhereInput[]
+    OR?: AlertScalarWhereInput[]
+    NOT?: AlertScalarWhereInput | AlertScalarWhereInput[]
+    id?: UuidFilter<"Alert"> | string
+    alertCode?: StringFilter<"Alert"> | string
+    type?: EnumAlertTypeFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringFilter<"Alert"> | string
+    message?: StringFilter<"Alert"> | string
+    source?: StringFilter<"Alert"> | string
+    status?: EnumAlertStatusFilter<"Alert"> | $Enums.AlertStatus
+    destinationId?: UuidNullableFilter<"Alert"> | string | null
+    emergencyReportId?: UuidNullableFilter<"Alert"> | string | null
+    acknowledgedById?: StringNullableFilter<"Alert"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"Alert"> | Date | string | null
+    resolvedAt?: DateTimeNullableFilter<"Alert"> | Date | string | null
+    createdAt?: DateTimeFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeFilter<"Alert"> | Date | string
+  }
+
   export type UserCreateWithoutCreatedUsersInput = {
     id?: string
     role?: $Enums.UserRole
@@ -22689,6 +25411,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutCreatedUsersInput = {
@@ -22712,6 +25435,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutCreatedUsersInput = {
@@ -22740,6 +25464,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutCreatorInput = {
@@ -22763,6 +25488,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutCreatorInput = {
@@ -22796,6 +25522,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutUpdatedUsersInput = {
@@ -22819,6 +25546,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutUpdatedUsersInput = {
@@ -22847,6 +25575,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserUncheckedCreateWithoutUpdaterInput = {
@@ -22870,6 +25599,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedCreateNestedManyWithoutReviewerInput
     emergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutReporterInput
     handledEmergencyReports?: EmergencyReportUncheckedCreateNestedManyWithoutHandlerInput
+    acknowledgedAlerts?: AlertUncheckedCreateNestedManyWithoutAcknowledgedByInput
   }
 
   export type UserCreateOrConnectWithoutUpdaterInput = {
@@ -23042,6 +25772,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     destination: TourismSiteCreateNestedOneWithoutEmergencyReportsInput
     handler?: UserCreateNestedOneWithoutHandledEmergencyReportsInput
+    alert?: AlertCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportUncheckedCreateWithoutReporterInput = {
@@ -23062,6 +25793,7 @@ export namespace Prisma {
     closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    alert?: AlertUncheckedCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportCreateOrConnectWithoutReporterInput = {
@@ -23092,6 +25824,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     destination: TourismSiteCreateNestedOneWithoutEmergencyReportsInput
     reporter: UserCreateNestedOneWithoutEmergencyReportsInput
+    alert?: AlertCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportUncheckedCreateWithoutHandlerInput = {
@@ -23112,6 +25845,7 @@ export namespace Prisma {
     closedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    alert?: AlertUncheckedCreateNestedOneWithoutEmergencyReportInput
   }
 
   export type EmergencyReportCreateOrConnectWithoutHandlerInput = {
@@ -23121,6 +25855,50 @@ export namespace Prisma {
 
   export type EmergencyReportCreateManyHandlerInputEnvelope = {
     data: EmergencyReportCreateManyHandlerInput | EmergencyReportCreateManyHandlerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AlertCreateWithoutAcknowledgedByInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    destination?: TourismSiteCreateNestedOneWithoutAlertsInput
+    emergencyReport?: EmergencyReportCreateNestedOneWithoutAlertInput
+  }
+
+  export type AlertUncheckedCreateWithoutAcknowledgedByInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    destinationId?: string | null
+    emergencyReportId?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AlertCreateOrConnectWithoutAcknowledgedByInput = {
+    where: AlertWhereUniqueInput
+    create: XOR<AlertCreateWithoutAcknowledgedByInput, AlertUncheckedCreateWithoutAcknowledgedByInput>
+  }
+
+  export type AlertCreateManyAcknowledgedByInputEnvelope = {
+    data: AlertCreateManyAcknowledgedByInput | AlertCreateManyAcknowledgedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -23156,6 +25934,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedUsersInput = {
@@ -23179,6 +25958,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutCreatorInput = {
@@ -23249,6 +26029,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUpdatedUsersInput = {
@@ -23272,6 +26053,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutUpdaterInput = {
@@ -23368,6 +26150,22 @@ export namespace Prisma {
   export type EmergencyReportUpdateManyWithWhereWithoutHandlerInput = {
     where: EmergencyReportScalarWhereInput
     data: XOR<EmergencyReportUpdateManyMutationInput, EmergencyReportUncheckedUpdateManyWithoutHandlerInput>
+  }
+
+  export type AlertUpsertWithWhereUniqueWithoutAcknowledgedByInput = {
+    where: AlertWhereUniqueInput
+    update: XOR<AlertUpdateWithoutAcknowledgedByInput, AlertUncheckedUpdateWithoutAcknowledgedByInput>
+    create: XOR<AlertCreateWithoutAcknowledgedByInput, AlertUncheckedCreateWithoutAcknowledgedByInput>
+  }
+
+  export type AlertUpdateWithWhereUniqueWithoutAcknowledgedByInput = {
+    where: AlertWhereUniqueInput
+    data: XOR<AlertUpdateWithoutAcknowledgedByInput, AlertUncheckedUpdateWithoutAcknowledgedByInput>
+  }
+
+  export type AlertUpdateManyWithWhereWithoutAcknowledgedByInput = {
+    where: AlertScalarWhereInput
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyWithoutAcknowledgedByInput>
   }
 
   export type WeatherLogCreateManyLocationInput = {
@@ -23470,6 +26268,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emergencyReports?: EmergencyReportUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateWithoutLocationInput = {
@@ -23488,6 +26287,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutDestinationNestedInput
     tripReports?: TripReportUncheckedUpdateManyWithoutDestinationNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutDestinationNestedInput
   }
 
   export type TourismSiteUncheckedUpdateManyWithoutLocationInput = {
@@ -23675,6 +26475,23 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type AlertCreateManyDestinationInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    emergencyReportId?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type EmergencyReportUpdateWithoutDestinationInput = {
     id?: StringFieldUpdateOperationsInput | string
     reportCode?: StringFieldUpdateOperationsInput | string
@@ -23693,6 +26510,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reporter?: UserUpdateOneRequiredWithoutEmergencyReportsNestedInput
     handler?: UserUpdateOneWithoutHandledEmergencyReportsNestedInput
+    alert?: AlertUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportUncheckedUpdateWithoutDestinationInput = {
@@ -23713,6 +26531,7 @@ export namespace Prisma {
     closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    alert?: AlertUncheckedUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportUncheckedUpdateManyWithoutDestinationInput = {
@@ -23801,6 +26620,57 @@ export namespace Prisma {
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviewerId?: NullableStringFieldUpdateOperationsInput | string | null
     reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUpdateWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    emergencyReport?: EmergencyReportUpdateOneWithoutAlertNestedInput
+    acknowledgedBy?: UserUpdateOneWithoutAcknowledgedAlertsNestedInput
+  }
+
+  export type AlertUncheckedUpdateWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    emergencyReportId?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUncheckedUpdateManyWithoutDestinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    emergencyReportId?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23929,6 +26799,23 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type AlertCreateManyAcknowledgedByInput = {
+    id?: string
+    alertCode: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    source: string
+    status?: $Enums.AlertStatus
+    destinationId?: string | null
+    emergencyReportId?: string | null
+    acknowledgedAt?: Date | string | null
+    resolvedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserUpdateWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
@@ -23950,6 +26837,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatorInput = {
@@ -23973,6 +26861,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCreatorInput = {
@@ -24012,6 +26901,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutUpdaterInput = {
@@ -24035,6 +26925,7 @@ export namespace Prisma {
     tripReportReviewHistory?: TripReportReviewUncheckedUpdateManyWithoutReviewerNestedInput
     emergencyReports?: EmergencyReportUncheckedUpdateManyWithoutReporterNestedInput
     handledEmergencyReports?: EmergencyReportUncheckedUpdateManyWithoutHandlerNestedInput
+    acknowledgedAlerts?: AlertUncheckedUpdateManyWithoutAcknowledgedByNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutUpdaterInput = {
@@ -24235,6 +27126,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     destination?: TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput
     handler?: UserUpdateOneWithoutHandledEmergencyReportsNestedInput
+    alert?: AlertUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportUncheckedUpdateWithoutReporterInput = {
@@ -24255,6 +27147,7 @@ export namespace Prisma {
     closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    alert?: AlertUncheckedUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportUncheckedUpdateManyWithoutReporterInput = {
@@ -24295,6 +27188,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     destination?: TourismSiteUpdateOneRequiredWithoutEmergencyReportsNestedInput
     reporter?: UserUpdateOneRequiredWithoutEmergencyReportsNestedInput
+    alert?: AlertUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportUncheckedUpdateWithoutHandlerInput = {
@@ -24315,6 +27209,7 @@ export namespace Prisma {
     closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    alert?: AlertUncheckedUpdateOneWithoutEmergencyReportNestedInput
   }
 
   export type EmergencyReportUncheckedUpdateManyWithoutHandlerInput = {
@@ -24333,6 +27228,57 @@ export namespace Prisma {
     acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUpdateWithoutAcknowledgedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    destination?: TourismSiteUpdateOneWithoutAlertsNestedInput
+    emergencyReport?: EmergencyReportUpdateOneWithoutAlertNestedInput
+  }
+
+  export type AlertUncheckedUpdateWithoutAcknowledgedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    destinationId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyReportId?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUncheckedUpdateManyWithoutAcknowledgedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    alertCode?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
+    destinationId?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyReportId?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

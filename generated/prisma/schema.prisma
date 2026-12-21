@@ -1,3 +1,59 @@
+enum AlertType {
+  EMERGENCY
+  WEATHER
+  SECURITY
+  ENVIRONMENT
+  DEVICE
+  SYSTEM
+  OTHER
+}
+
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum AlertStatus {
+  NEW
+  ACKNOWLEDGED
+  RESOLVED
+  DISMISSED
+}
+
+model Alert {
+  id        String        @id @default(uuid()) @db.Uuid
+  alertCode String        @unique
+  type      AlertType
+  severity  AlertSeverity
+  title     String
+  message   String
+  source    String
+  status    AlertStatus   @default(NEW)
+
+  destinationId     String? @db.Uuid
+  emergencyReportId String? @unique @db.Uuid
+  acknowledgedById  String?
+
+  acknowledgedAt DateTime?
+  resolvedAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  destination     TourismSite?     @relation(fields: [destinationId], references: [id])
+  emergencyReport EmergencyReport? @relation(fields: [emergencyReportId], references: [id])
+  acknowledgedBy  User?            @relation("AlertAcknowledgedBy", fields: [acknowledgedById], references: [id])
+
+  @@index([type])
+  @@index([severity])
+  @@index([status])
+  @@index([destinationId])
+  @@index([createdAt])
+  @@map("alerts")
+}
+
 enum EmergencyCategory {
   MEDICAL_ACCIDENT
   NATURAL_CONDITION
@@ -55,6 +111,8 @@ model EmergencyReport {
   destination TourismSite @relation(fields: [destinationId], references: [id])
   reporter    User        @relation("EmergencyReporter", fields: [reporterId], references: [id])
   handler     User?       @relation("EmergencyHandler", fields: [handledById], references: [id])
+
+  alert Alert?
 
   @@index([destinationId])
   @@index([reporterId])
@@ -341,6 +399,8 @@ model TourismSite {
 
   tripReports TripReport[]
 
+  alerts Alert[]
+
   @@index([locationId])
   @@index([status])
   @@index([operationalStatus])
@@ -383,6 +443,8 @@ model User {
 
   emergencyReports        EmergencyReport[] @relation("EmergencyReporter")
   handledEmergencyReports EmergencyReport[] @relation("EmergencyHandler")
+
+  acknowledgedAlerts Alert[] @relation("AlertAcknowledgedBy")
 
   @@index([role])
   @@index([createdBy])
