@@ -10,36 +10,36 @@ import { PORT, FRONTEND_URL } from "./utils/env";
 const server = http.createServer(app);
 
 const io = new Server(server, {
-  cors: {
-    origin: FRONTEND_URL,
-    methods: ["GET", "POST"],
-  },
+	cors: {
+		origin: FRONTEND_URL,
+		methods: ["GET", "POST"],
+	},
 });
 
 app.set("io", io);
 
 io.on("connection", (socket) => {
-  console.log(`Client ${socket.id} connected`);
+	console.log(`Client ${socket.id} connected`);
 
-  socket.emit("hello", {
-    message: "Halo dari Marine Tourism Backend",
-  });
+	socket.emit("hello", {
+		message: "Halo dari Marine Tourism Backend",
+	});
 
-  socket.on("disconnect", () => {
-    console.log(`Client ${socket.id} disconnected`);
-  });
+	socket.on("disconnect", () => {
+		console.log(`Client ${socket.id} disconnected`);
+	});
 });
 
 server.listen(PORT, () => {
-  console.log(`API is ready on port ${PORT}`);
+	console.log(`API is ready on port ${PORT}`);
 });
 
 async function shutdown() {
-  io.close(async () => {
-    await prisma.$disconnect();
-    console.log("PostgreSQL disconnected");
-    process.exit(0);	
-  });
+	io.close(async () => {
+		await prisma.$disconnect();
+		console.log("PostgreSQL disconnected");
+		process.exit(0);
+	});
 }
 
 process.on("SIGINT", shutdown);
